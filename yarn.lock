@@ -9398,8 +9398,8 @@ __metadata:
     react-native-keyboard-controller: 1.22.7
     react-native-keychain: ^10.0.0
     react-native-linear-gradient: ^2.8.3
-    react-native-mmkv: ^4.3.0
-    react-native-nitro-modules: ^0.35.3
+    react-native-mmkv: 4.3.2
+    react-native-nitro-modules: 0.35.9
     react-native-pager-view: 9.0.7
     react-native-permissions: ^5.5.1
     react-native-reanimated: 4.7.1
@@ -10524,34 +10524,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-mmkv@npm:^4.3.0":
-  version: 4.3.0
-  resolution: "react-native-mmkv@npm:4.3.0"
+"react-native-mmkv@npm:4.3.2":
+  version: 4.3.2
+  resolution: "react-native-mmkv@npm:4.3.2"
   peerDependencies:
     react: "*"
     react-native: "*"
     react-native-nitro-modules: "*"
-  checksum: 191841ad0347a223694ef0cd945d3c8139c4cb300df523b8856659c9103e29f460a0cb3f125fb987559d7d6b1f944a2ead5a7e400d6c9580c0f3e60078b50309
+  checksum: d77e4547a4564149cbc18b9b1502c73e65b8a8994df636b82e4b2d232adce2d2f3d8a85d75041087a1c2c77166a45a16463bb6500405d33847e933a81281cb77
   languageName: node
   linkType: hard
 
-"react-native-nitro-modules@npm:0.35.3":
-  version: 0.35.3
-  resolution: "react-native-nitro-modules@npm:0.35.3"
+"react-native-nitro-modules@npm:0.35.9":
+  version: 0.35.9
+  resolution: "react-native-nitro-modules@npm:0.35.9"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 3dbc4ce64bd7443dfb73e841e7d6cba67449fae6fc3b9bdb398c80ae3b5af744ffe323656b9ced107e3ee2d6ed7e7223dd29d5e58bd72d7dc961f229a77897c8
+  checksum: 2c04481b132ae2fb247ae1658b426c04ddfb73ff7622716db2f5d316bc831ffb5c87fdedf65f39d5d8724daf5a56277d838936b49ec308f2e14f7208bbed130c
   languageName: node
   linkType: hard
 
-"react-native-nitro-modules@patch:react-native-nitro-modules@npm%3A0.35.3#./.yarn/patches/react-native-nitro-modules-npm-0.35.3-c06c3fc192.patch::locator=moneykeeper%40workspace%3A.":
-  version: 0.35.3
-  resolution: "react-native-nitro-modules@patch:react-native-nitro-modules@npm%3A0.35.3#./.yarn/patches/react-native-nitro-modules-npm-0.35.3-c06c3fc192.patch::version=0.35.3&hash=d32e59&locator=moneykeeper%40workspace%3A."
+"react-native-nitro-modules@patch:react-native-nitro-modules@npm%3A0.35.9#./.yarn/patches/react-native-nitro-modules-npm-0.35.9-5fb3261e78.patch::locator=moneykeeper%40workspace%3A.":
+  version: 0.35.9
+  resolution: "react-native-nitro-modules@patch:react-native-nitro-modules@npm%3A0.35.9#./.yarn/patches/react-native-nitro-modules-npm-0.35.9-5fb3261e78.patch::version=0.35.9&hash=d32e59&locator=moneykeeper%40workspace%3A."
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 71fcd3cd6d6bc9aa6b4f4b452f856b8cc1c87dfafdbd466e11b5e80e23f1d158737d6476b75ef1cdf5098bc628531dc1241092dfb1126703e848fd4c3f61158c
+  checksum: bda6aa0c0f65537896912485b30ec6bfdd0d647ac69a5dd8b3ab60db39365f2eae23ff4071034c800f38dbc1d70a000bee7099d5ab498394dd6e54cb23d8600c
   languageName: node
   linkType: hard
 

@@ -62,8 +62,8 @@
     "react-native-keyboard-controller": "1.22.7",
     "react-native-keychain": "^10.0.0",
     "react-native-linear-gradient": "^2.8.3",
-    "react-native-mmkv": "^4.3.0",
-    "react-native-nitro-modules": "^0.35.3",
+    "react-native-mmkv": "4.3.2",
+    "react-native-nitro-modules": "0.35.9",
     "react-native-pager-view": "9.0.7",
     "react-native-permissions": "^5.5.1",
     "react-native-reanimated": "4.7.1",
@@ -122,6 +122,6 @@
     "@nozbe/watermelondb@^0.28.0": "patch:@nozbe/watermelondb@npm%3A0.28.0#./.yarn/patches/@nozbe-watermelondb-npm-0.28.0-94a7b112f2.patch",
     "react-native-draggable-flatlist@^4.0.3": "patch:react-native-draggable-flatlist@npm%3A4.0.3#./.yarn/patches/react-native-draggable-flatlist-npm-4.0.3-4f5f75341e.patch",
     "@d11/react-native-fast-image@^8.13.0": "patch:@d11/react-native-fast-image@npm%3A8.13.0#./.yarn/patches/@d11-react-native-fast-image-npm-8.13.0-1ba5757ff5.patch",
-    "react-native-nitro-modules@^0.35.3": "patch:react-native-nitro-modules@npm%3A0.35.3#./.yarn/patches/react-native-nitro-modules-npm-0.35.3-c06c3fc192.patch"
+    "react-native-nitro-modules@0.35.9": "patch:react-native-nitro-modules@npm%3A0.35.9#./.yarn/patches/react-native-nitro-modules-npm-0.35.9-5fb3261e78.patch"
   }
 }
