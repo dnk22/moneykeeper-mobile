@@ -33,9 +33,9 @@ function FinancialStatement() {
 
   const hello = useMemo(() => {
     const currentTime = new Date().getHours();
-    if (currentTime < 12) return 'Good morning';
-    if (currentTime < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (currentTime < 12) return 'Buổi sáng tốt lành';
+    if (currentTime < 17) return 'Chào buổi chiều';
+    return 'Buổi tối tốt lành';
   }, [isFocused]);
 
   const onHideMoney = () => {
