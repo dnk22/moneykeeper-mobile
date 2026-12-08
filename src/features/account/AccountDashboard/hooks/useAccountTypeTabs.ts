@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LayoutChangeEvent, ScrollView } from 'react-native';
+import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native';
 
 type UseAccountTypeTabsParams = {
   pageIndex: number;
 };
 
 export default function useAccountTypeTabs({ pageIndex }: UseAccountTypeTabsParams) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const tabLayoutsRef = useRef<Record<number, { x: number; width: number }>>({});
   const [viewportWidth, setViewportWidth] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);

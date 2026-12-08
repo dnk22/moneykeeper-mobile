@@ -7,7 +7,7 @@ import RNText from 'components/Text';
 import { ROUTES } from 'navigation/constants/routes';
 import { formatNumber } from 'utils/math';
 import { useCustomTheme } from 'resources/theme';
-import { FlatList } from 'react-native-gesture-handler';
+import { LegacyFlatList } from 'react-native-gesture-handler';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import { TAccount } from 'database/types';
 import DemoAccount from './DemoAccount';
@@ -81,7 +81,7 @@ function Wallets({ title }: { title: string }) {
         </View>
       )}
 
-      {!!accounts.length && <FlatList horizontal data={accounts} renderItem={renderItem} />}
+      {!!accounts.length && <LegacyFlatList horizontal data={accounts} renderItem={renderItem} />}
     </View>
   );
 }

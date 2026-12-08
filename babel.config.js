@@ -1,5 +1,12 @@
 module.exports = {
   presets: ['module:@react-native/babel-preset'],
+  overrides: [
+    {
+      // Legacy WatermelonDB decorators need class field lowering before TypeScript stripping.
+      test: /[/\\]src[/\\]database[/\\]models[/\\].*\.ts$/,
+      presets: [['module:@react-native/babel-preset', { unstable_transformProfile: 'default' }]],
+    },
+  ],
   plugins: [
     [
       'module:react-native-dotenv',
@@ -33,7 +40,7 @@ module.exports = {
     ],
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     [
-      'react-native-reanimated/plugin',
+      'react-native-worklets/plugin',
       {
         relativeSourceLocation: true,
       },

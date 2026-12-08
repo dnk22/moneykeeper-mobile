@@ -83,9 +83,7 @@ export function CustomKeyboardPortal() {
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-  },
+  backdrop: StyleSheet.absoluteFill,
   keyboardContainer: {
     position: 'absolute',
     left: 0,

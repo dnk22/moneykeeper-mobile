@@ -1,17 +1,20 @@
 import React from 'react';
+import { Alert } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Provider } from 'react-redux';
 import { NavigationContainer } from '@react-navigation/native';
 import configureStore from 'redux-mock-store';
+import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import AddAccount from '../index';
 
 const mockStore = configureStore([]);
 const mockNavigation = {
   goBack: jest.fn(),
+  canGoBack: () => true,
   setOptions: jest.fn(),
 };
-const mockRoute = {
-  params: {},
+const mockRoute: { params: { accountId?: string; accountTypeId: number } } = {
+  params: { accountTypeId: ACCOUNT_CATEGORY_ID.MONEY },
 };
 
 jest.mock('@react-navigation/native', () => ({
@@ -21,10 +24,23 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 jest.mock('database/querying', () => ({
-  accountLocalQuery: jest.fn(() => Promise.resolve(null)),
-  queryGetBankById: jest.fn(() =>
-    Promise.resolve({ id: '1', icon: 'bank-icon', bankName: 'Test Bank' }),
-  ),
+  accountLocalQuery: {
+    getAccountById: jest.fn(async (id: string) => ({ id, accountName: 'Test Account' })),
+  },
+}));
+
+jest.mock('services/api/banks', () => ({
+  fetchBankList: jest.fn(async () => ({
+    data: [{ id: '1', icon: 'bank-icon', bankName: 'Test Bank' }],
+  })),
+}));
+
+jest.mock('store/index', () => ({ useAppDispatch: require('react-redux').useDispatch }));
+jest.mock('store/app/app.slice', () => ({
+  updateAppLoading: (payload: boolean) => ({ type: 'appConfig/updateAppLoading', payload }),
+}));
+jest.mock('libs/custom-keyboard/useCustomKeyboard', () => ({
+  useCustomKeyboard: () => ({ showKeyboard: jest.fn(), hideKeyboard: jest.fn() }),
 }));
 
 jest.mock('services/api/accounts', () => ({
@@ -33,9 +49,10 @@ jest.mock('services/api/accounts', () => ({
 }));
 
 describe('AddAccount Component', () => {
-  let store;
+  let store: ReturnType<typeof mockStore>;
 
   beforeEach(() => {
+    mockRoute.params = { accountTypeId: ACCOUNT_CATEGORY_ID.MONEY };
     store = mockStore({
       account: {
         statements: {},
@@ -43,6 +60,8 @@ describe('AddAccount Component', () => {
     });
     jest.clearAllMocks();
   });
+
+  afterEach(() => jest.restoreAllMocks());
 
   const renderComponent = () =>
     render(
@@ -77,7 +96,7 @@ describe('AddAccount Component', () => {
     fireEvent.press(accountTypeButton);
 
     // Select bank account type
-    const bankAccountOption = getByText('Tài khoản ngân hàng');
+    const bankAccountOption = getByText('Ngân hàng');
     fireEvent.press(bankAccountOption);
 
     await waitFor(() => {
@@ -117,15 +136,17 @@ describe('AddAccount Component', () => {
   });
 
   it('handles account deletion in edit mode', async () => {
-    mockRoute.params = { accountId: 'test-account-id' };
-    const { getByText } = renderComponent();
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    mockRoute.params.accountId = 'test-account-id';
+    const { getByText, findByDisplayValue } = renderComponent();
+    await findByDisplayValue('Test Account');
 
     const deleteButton = getByText('Xóa');
     fireEvent.press(deleteButton);
 
     // Confirm deletion
-    const confirmButton = getByText('Đồng ý');
-    fireEvent.press(confirmButton);
+    alert.mock.calls[0]?.[2]?.find((button) => button.text === 'Tiếp tục')?.onPress?.();
+    alert.mock.calls[1]?.[2]?.find((button) => button.text === 'Đồng ý')?.onPress?.();
 
     await waitFor(() => {
       expect(mockNavigation.goBack).toHaveBeenCalled();

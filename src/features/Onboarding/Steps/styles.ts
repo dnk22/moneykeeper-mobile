@@ -14,7 +14,7 @@ export const commonStyle = StyleSheet.create({
 
 export const welComeStyles = StyleSheet.create({
   image: {
-    width: '100%',
+    width: '100%' as const,
     height: 260,
   },
   note: {

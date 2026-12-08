@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, ScrollView, Dimensions, Animated } from 'react-native';
+import { View, type ScrollViewInstance, Dimensions, Animated } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import PressableHaptic from 'components/PressableHaptic';
 import RNText from 'components/Text';
@@ -43,7 +43,7 @@ const DemoAccount: React.FC<DemoAccountProps> = ({ colors }) => {
   const navigation = useNavigation<any>();
   const [activeIndex, setActiveIndex] = useState(DEFAULT_ACTIVE_INDEX);
   const scrollX = useRef(new Animated.Value(0)).current;
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollViewInstance>(null);
 
   // Scroll đến card ở giữa khi component mount
   useEffect(() => {

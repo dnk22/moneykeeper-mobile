@@ -2,7 +2,11 @@ import { memo, useCallback } from 'react';
 import { VirtualizedList, VirtualizedListProps } from 'react-native';
 import isEqual from 'react-fast-compare';
 
-type VirtualizedListComponentProps = VirtualizedListProps<any> & { id?: string };
+type VirtualizedListComponentProps = Omit<VirtualizedListProps, 'getItem' | 'getItemCount'> & {
+  id?: string;
+  getItem?: VirtualizedListProps['getItem'];
+  getItemCount?: VirtualizedListProps['getItemCount'];
+};
 
 function VirtualizedListComponent({
   id = 'id',

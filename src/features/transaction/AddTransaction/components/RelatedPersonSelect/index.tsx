@@ -3,6 +3,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import Contact from 'features/common/Contact';
 import InputSelection from 'components/InputSelection';
 import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
+import type FlatListComponent from 'components/FlatList';
 
 function RelatedPersonSelect({
   title,
@@ -15,6 +16,7 @@ function RelatedPersonSelect({
 }) {
   const { setValue, control } = useFormContext<any>();
   const bottomSheetModalRef = useRef<TrueSheet>(null);
+  const scrollableRef = useRef<React.ComponentRef<typeof FlatListComponent>>(null);
 
   const fieldValue = useWatch({
     control,
@@ -42,8 +44,8 @@ function RelatedPersonSelect({
         onSelect={handleOnSelectContact}
         onDelete={() => setValue(fieldName, '')}
       />
-      <BottomSheet ref={bottomSheetModalRef}>
-        <Contact onItemPress={onSelectContact} readOnly />
+      <BottomSheet ref={bottomSheetModalRef} scrollableRef={scrollableRef}>
+        <Contact onItemPress={onSelectContact} readOnly scrollableRef={scrollableRef} />
       </BottomSheet>
     </>
   );

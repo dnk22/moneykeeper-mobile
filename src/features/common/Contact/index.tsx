@@ -22,9 +22,11 @@ import styles from './styles';
 function Contact({
   onItemPress,
   readOnly = false,
+  scrollableRef,
 }: {
   onItemPress: (name: string) => void;
   readOnly?: boolean;
+  scrollableRef?: React.Ref<React.ComponentRef<typeof FlatListComponent>>;
 }) {
   const { colors } = useCustomTheme();
   const [searchText, setSearchText] = useState('');
@@ -143,7 +145,7 @@ function Contact({
         </TouchableHighlightComponent>
       )}
       <View style={[styles.listContainer, { backgroundColor: colors.surface }]}>
-        <FlatListComponent data={data} renderItem={renderContactItem} />
+        <FlatListComponent ref={scrollableRef} data={data} renderItem={renderContactItem} />
         {!isHaveDataInit && <Empty text="Chưa có liên hệ nào, thêm mới ngay" />}
       </View>
     </View>

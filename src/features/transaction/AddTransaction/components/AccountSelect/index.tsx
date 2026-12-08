@@ -8,6 +8,7 @@ import { showToast } from 'utils/system';
 import AccountList from './AccountList';
 import InputSelection from 'components/InputSelection';
 import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
+import type FlatListComponent from 'components/FlatList';
 import { accountLocalQuery } from 'database/querying';
 
 type AccountProp = {
@@ -33,6 +34,7 @@ function AccountSelect({
   const { control, setValue, getValues } = useFormContext<any>();
 
   const bottomSheetModalRef = useRef<TrueSheet>(null);
+  const scrollableRef = useRef<React.ComponentRef<typeof FlatListComponent>>(null);
   const [accountSelected, setAccountSelected] = useState<AccountProp | undefined>(undefined);
 
   const accountId = useWatch({
@@ -101,8 +103,9 @@ function AccountSelect({
         subTitle={subTitle}
         onSelect={handleOnSelectAccount}
       />
-      <BottomSheet ref={bottomSheetModalRef}>
+      <BottomSheet ref={bottomSheetModalRef} scrollableRef={scrollableRef}>
         <AccountList
+          scrollableRef={scrollableRef}
           excludeId={getValues(excludeId)}
           isItemSelected={getValues(name)}
           onItemPress={onAccountItemPress}

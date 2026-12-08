@@ -147,7 +147,7 @@ function ForgotPassword() {
         )}
 
         <TouchableHighlightComponent
-          onPress={handleSubmit(onSubmit)}
+          onPress={() => handleSubmit(onSubmit)()}
           underlayColor={colors.primaryVariant}
           style={[styles.formInput, styles.submit, { backgroundColor: colors.primary }]}
         >

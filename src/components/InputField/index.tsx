@@ -1,5 +1,5 @@
 import React, { memo, forwardRef } from 'react';
-import { StyleProp, TextInput, TextInputProps, TextStyle } from 'react-native';
+import { StyleProp, TextInput, type TextInputInstance, TextInputProps, TextStyle } from 'react-native';
 import { RegisterOptions, useController, useFormContext } from 'react-hook-form';
 import RNText from 'components/Text';
 import isEqual from 'react-fast-compare';
@@ -17,7 +17,7 @@ export interface IInputField extends TextInputProps {
   label?: string;
 }
 
-const InputField = forwardRef<TextInput, IInputField>(function InputField(
+const InputField = forwardRef<TextInputInstance, IInputField>(function InputField(
   { name, rules, style, clearButtonMode = 'always', label, ...rest },
   ref,
 ) {

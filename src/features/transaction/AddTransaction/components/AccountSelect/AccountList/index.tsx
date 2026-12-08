@@ -18,9 +18,10 @@ type AccountListProps = {
   onItemPress?: (account: TAccount) => void;
   accountsObservables?: Observable<AccountModel[]>;
   excludeId?: string;
+  scrollableRef?: React.Ref<React.ComponentRef<typeof FlatListComponent>>;
 };
 
-function AccountList({ isItemSelected, onItemPress, excludeId }: AccountListProps) {
+function AccountList({ isItemSelected, onItemPress, excludeId, scrollableRef }: AccountListProps) {
   const { colors } = useCustomTheme();
   const [accounts, setAccounts] = useState<SectionListData<TAccount, any>>([]);
 
@@ -61,6 +62,7 @@ function AccountList({ isItemSelected, onItemPress, excludeId }: AccountListProp
         </View>
       </View>
       <FlatListComponent
+        ref={scrollableRef}
         gap={5}
         data={accounts}
         renderItem={renderItem}

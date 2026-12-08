@@ -1,9 +1,9 @@
 import React from 'react';
-import { ActivityIndicator, ActivityIndicatorIOSProps, ColorValue, View } from 'react-native';
+import { ActivityIndicator, type ActivityIndicatorProps, ColorValue, View } from 'react-native';
 import { CustomTheme } from 'resources/theme';
 import styles from './styles';
 
-interface ILoadingProps extends ActivityIndicatorIOSProps {
+interface ILoadingProps extends ActivityIndicatorProps {
   size?: 'small' | 'large' | undefined;
   color?: ColorValue | undefined;
 }

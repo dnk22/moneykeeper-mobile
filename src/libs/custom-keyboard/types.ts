@@ -1,5 +1,5 @@
 import { RefObject } from 'react';
-import { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 export type CustomKeyboardType = 'calculator';
 
@@ -8,7 +8,7 @@ export type ActiveKeyboardInput = {
   name: string;
   value: string;
   onChange: (nextValue: string) => void;
-  inputRef?: RefObject<TextInput | null>;
+  inputRef?: RefObject<TextInputInstance | null>;
   keyboardType: CustomKeyboardType;
   replaceOnFirstKeyPress: boolean;
   hasPressedKeySinceFocus: boolean;
@@ -21,7 +21,7 @@ export type ShowKeyboardPayload = {
   name: string;
   value: string | number;
   onChange: (nextValue: string) => void;
-  inputRef?: RefObject<TextInput | null>;
+  inputRef?: RefObject<TextInputInstance | null>;
   keyboardType?: CustomKeyboardType;
   replaceOnFirstKeyPress?: boolean;
   onDone?: () => void;

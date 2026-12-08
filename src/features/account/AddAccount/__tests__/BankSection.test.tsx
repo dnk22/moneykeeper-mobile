@@ -1,10 +1,13 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, render, fireEvent, waitFor } from '@testing-library/react-native';
 import { FormProvider, useForm } from 'react-hook-form';
+import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
+import { fetchBankList } from 'services/api/banks';
 import BankSection from '../BankSection';
 
 const mockNavigation = {
   navigate: jest.fn(),
+  dispatch: jest.fn(),
 };
 
 jest.mock('@react-navigation/native', () => ({
@@ -13,40 +16,51 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
-jest.mock('database/querying', () => ({
-  queryGetBankById: jest.fn(() =>
-    Promise.resolve({ id: '1', icon: 'test-icon', bankName: 'Test Bank' }),
-  ),
+jest.mock('services/api/banks', () => ({
+  fetchBankList: jest.fn(async () => ({
+    data: [{ id: '1', icon: 'test-icon', bankName: 'Test Bank' }],
+  })),
 }));
 
 describe('BankSection Component', () => {
-  const FormWrapper = ({ children }) => {
+  const FormWrapper = ({ children }: React.PropsWithChildren) => {
     const methods = useForm({
       defaultValues: {
         accountTypeId: 1,
         bankId: '',
       },
     });
-    return <FormProvider {...methods}>{children}</FormProvider>;
+    return (
+      <NavigationContainer>
+        <FormProvider {...methods}>{children}</FormProvider>
+      </NavigationContainer>
+    );
   };
 
-  it('renders with placeholder text', () => {
+  const waitForBankList = () =>
+    act(async () => {
+      await jest.mocked(fetchBankList).mock.results.at(-1)?.value;
+    });
+
+  it('renders with placeholder text', async () => {
     const { getByText } = render(
       <FormWrapper>
         <BankSection />
       </FormWrapper>,
     );
 
+    await waitForBankList();
     expect(getByText('Chọn ngân hàng')).toBeTruthy();
   });
 
-  it('navigates to bank selection screen when pressed', () => {
+  it('navigates to bank selection screen when pressed', async () => {
     const { getByText } = render(
       <FormWrapper>
         <BankSection />
       </FormWrapper>,
     );
 
+    await waitForBankList();
     fireEvent.press(getByText('Chọn ngân hàng'));
 
     expect(mockNavigation.navigate).toHaveBeenCalledWith(
@@ -58,11 +72,22 @@ describe('BankSection Component', () => {
   });
 
   it('displays selected bank when bankId is provided', async () => {
-    const { getByText } = render(
+    const { getByText, rerender } = render(
+      <FormWrapper>
+        <BankSection />
+      </FormWrapper>,
+    );
+    await waitForBankList();
+
+    rerender(
       <FormWrapper>
         <BankSection bankIdParam="1" />
       </FormWrapper>,
     );
+    const focusCallback = jest.mocked(useFocusEffect).mock.calls.at(-1)?.[0];
+    act(() => {
+      focusCallback?.();
+    });
 
     await waitFor(() => {
       expect(getByText('Test Bank')).toBeTruthy();

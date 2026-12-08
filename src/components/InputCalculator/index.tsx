@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import isEqual from 'react-fast-compare';
-import { Keyboard, TextInput, TextInputProps, View } from 'react-native';
+import { Keyboard, TextInput, type TextInputInstance, TextInputProps, View } from 'react-native';
 import RNText from 'components/Text';
 import { RegisterOptions, useController, useFormContext } from 'react-hook-form';
 import { useCustomKeyboard } from 'libs/custom-keyboard/useCustomKeyboard';
@@ -34,7 +34,7 @@ function InputCalculator({
   const { colors } = useCustomTheme();
   const { control } = useFormContext();
   const isScreenFocused = useIsFocused();
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const [isInputFocused, setIsInputFocused] = useState(false);
   const activeInputIdRef = useRef<string | undefined>(undefined);
   const { showKeyboard, hideKeyboard, activeInput } = useCustomKeyboard();

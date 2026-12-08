@@ -9,7 +9,7 @@ end
 node_require('react-native/scripts/react_native_pods.rb')
 node_require('react-native-permissions/scripts/setup.rb')
 
-platform :ios, '15.1' # Đảm bảo min iOS phù hợp với RN 0.83
+platform :ios, [Gem::Version.new('16.4'), Gem::Version.new(min_ios_version_supported)].max.to_s
 prepare_react_native_project!
 
 # 1. Cấu hình Firebase Static Framework
@@ -29,9 +29,7 @@ target 'moneykeeper' do
   # 3. Cấu hình React Native với New Arch
   use_react_native!(
     :path => config[:reactNativePath],
-    :app_path => "#{Pod::Config.instance.installation_root}/..",
-    :hermes_enabled => true,
-    :fabric_enabled => true # Bật để sửa lỗi "No such module 'ReactAppDependencyProvider'"
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
   # 4. Các thư viện đặc thù không autolink hoàn toàn hoặc cần config riêng
@@ -44,6 +42,14 @@ target 'moneykeeper' do
       config[:reactNativePath],
       :mac_catalyst_enabled => false
     )
+
+    # CocoaPods may remove RN's marker while retaining a Release XCFramework.
+    # Ask RN's build phase to select the correct archive on the next build.
+    rn_core = installer.sandbox.root + 'React-Core-prebuilt'
+    configuration_marker = rn_core + '.last_build_configuration'
+    if rn_core.directory? && !configuration_marker.exist?
+      configuration_marker.write('in-progress')
+    end
     
     # Fix lỗi build "Double quoted include" thường gặp khi dùng Swift + Static Frameworks
     installer.pods_project.targets.each do |target|

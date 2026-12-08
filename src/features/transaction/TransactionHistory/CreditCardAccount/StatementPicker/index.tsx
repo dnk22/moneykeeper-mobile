@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, type FlatListInstance, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import RNText from 'components/Text';
 import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
@@ -24,6 +24,7 @@ const defaultStatement = {
 
 function StatementPicker({ onChange }: StatementPickerProps) {
   const bottomSheetModalRef = useRef<TrueSheet>(null);
+  const scrollableRef = useRef<FlatListInstance>(null);
   const { colors, accountId, statementInfo, refreshData } = useContext(TransactionHistoryContext);
   const [viewStatementList, setViewStatementList] = useState<StatementViewProps[]>([
     defaultStatement,
@@ -108,8 +109,9 @@ function StatementPicker({ onChange }: StatementPickerProps) {
           <RNText color="white">Xem sao kê</RNText>
         </PressableHaptic>
       </View>
-      <BottomSheet ref={bottomSheetModalRef}>
+      <BottomSheet ref={bottomSheetModalRef} scrollableRef={scrollableRef}>
         <FlatList
+          ref={scrollableRef}
           data={viewStatementList}
           initialNumToRender={8}
           renderItem={renderItemStatement}

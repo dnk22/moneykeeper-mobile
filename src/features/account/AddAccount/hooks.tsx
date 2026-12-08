@@ -107,7 +107,7 @@ const useFormHooks = ({
   // Use `setOptions` to update account
   useEffect(() => {
     navigation.setOptions({
-      headerRight: () => <Button title="Lưu" onPress={handleSubmit(handleFormSubmit)} />,
+      headerRight: () => <Button title="Lưu" onPress={() => handleSubmit(handleFormSubmit)()} />,
     });
     return () => {
       navigation.setOptions({

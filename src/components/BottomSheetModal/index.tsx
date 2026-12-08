@@ -3,17 +3,17 @@ import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import type { TrueSheetProps } from '@lodev09/react-native-true-sheet';
 import { useCustomTheme } from 'resources/theme';
 import { styles } from './styles';
-import { StyleProp, View } from 'react-native';
+import { StyleProp, View, type ViewStyle } from 'react-native';
 
 type BottomSheetProps = {
   children: React.ReactElement;
   backgroundColor?: string;
   onDismiss?: () => void;
-  modalContainerStyle?: StyleProp<any>;
+  modalContainerStyle?: StyleProp<ViewStyle>;
 } & Partial<TrueSheetProps>;
 
 const BottomSheetComponent = forwardRef<TrueSheet, BottomSheetProps>(
-  ({ children, backgroundColor, onDismiss, modalContainerStyle, ...rest }, ref) => {
+  ({ children, backgroundColor, onDismiss, modalContainerStyle, scrollableRef, style, ...rest }, ref) => {
     const { colors } = useCustomTheme();
 
     return (
@@ -23,6 +23,8 @@ const BottomSheetComponent = forwardRef<TrueSheet, BottomSheetProps>(
         onDidDismiss={onDismiss}
         {...rest}
         backgroundColor={backgroundColor || colors.background}
+        scrollableRef={scrollableRef}
+        style={[scrollableRef && styles.scrollableSheet, style]}
       >
         <View style={[styles.modalContainer, modalContainerStyle]}>{children}</View>
       </TrueSheet>

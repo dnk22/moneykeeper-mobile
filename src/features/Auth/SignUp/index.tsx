@@ -129,7 +129,7 @@ function SignUpScreen() {
             </RNText>
           </View>
           <TouchableHighlightComponent
-            onPress={methods.handleSubmit(onSubmit)}
+            onPress={() => methods.handleSubmit(onSubmit)()}
             underlayColor={colors.primaryVariant}
             disabled={!isAcceptTerm}
             style={[

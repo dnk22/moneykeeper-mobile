@@ -150,7 +150,7 @@ function SignInScreen() {
             </PressableHaptic>
           </View>
           <TouchableHighlightComponent
-            onPress={methods.handleSubmit(onSubmit)}
+            onPress={() => methods.handleSubmit(onSubmit)()}
             underlayColor={colors.primaryVariant}
             style={[styles.formInput, styles.submit, { backgroundColor: colors.primary }]}
           >
