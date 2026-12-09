@@ -1,0 +1,13 @@
+path	phase	purpose	condition
+src/modules/account/screens/index.ts	3.4	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/auth/screens/index.ts	3.6	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/bank/screens/index.ts	3.3	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/category/screens/index.ts	3.3	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/contact/screens/index.ts	3.3	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/dashboard/screens/index.ts	3.5	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/onboarding/screens/index.ts	3.6	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/report/screens/index.ts	3.5	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/settings/screens/index.ts	3.3	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/transaction/screens/index.ts	3.4	Explicit public screen exports	When required by composition; preserve screen registration
+src/modules/bank/repositories/index.ts	3.3	Controlled local and remote data access	When required by another module
+src/modules/category/repositories/index.ts	3.3	Controlled local and remote data access	When required by another module

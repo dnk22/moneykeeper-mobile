@@ -1,0 +1,130 @@
+scope	group	count
+repository	tracked	784
+src	all	605
+src	assets	195
+src	mapped	410
+repository tree	.agents	63
+repository tree	.eslintrc.js	1
+repository tree	.gitignore	1
+repository tree	.prettierignore	1
+repository tree	.prettierrc.json	1
+repository tree	.vscode	1
+repository tree	.watchmanconfig	1
+repository tree	.yarn	5
+repository tree	.yarnrc.yml	1
+repository tree	AGENTS.md	1
+repository tree	Gemfile	1
+repository tree	Gemfile.lock	1
+repository tree	README.md	1
+repository tree	android	26
+repository tree	app.json	1
+repository tree	babel.config.js	1
+repository tree	data	2
+repository tree	declarations.d.ts	1
+repository tree	docs	2
+repository tree	index.js	1
+repository tree	ios	56
+repository tree	jest.config.js	1
+repository tree	jest.setup.js	1
+repository tree	logic.md	1
+repository tree	metro.config.js	1
+repository tree	package.json	1
+repository tree	scripts	2
+repository tree	skills-lock.json	1
+repository tree	src	605
+repository tree	tsconfig.json	1
+repository tree	yarn.lock	1
+src group	assets	195
+src group	components	49
+src group	database/constants.ts	1
+src group	database/index.ts	1
+src group	database/migrations	1
+src group	database/models	8
+src group	database/querying	10
+src group	database/schema	1
+src group	database/sync	1
+src group	database/types.ts	1
+src group	features/Auth	8
+src group	features/Dashboard	17
+src group	features/Onboarding	14
+src group	features/Report	41
+src group	features/Settings	10
+src group	features/account	40
+src group	features/common/AppLoading	1
+src group	features/common/BankList	2
+src group	features/common/BlurScreen	1
+src group	features/common/Contact	4
+src group	features/common/Notifications	1
+src group	features/transaction	51
+src group	features/transaction/TransactionCategory	18
+src group	libs	5
+src group	navigation	43
+src group	resources	12
+src group	services/api	9
+src group	services/auth	4
+src group	services/axios	5
+src group	services/firebase	16
+src group	services/initialization	6
+src group	services/notifications	2
+src group	services/storage	3
+src group	share/dimensions	1
+src group	share/notifee	1
+src group	share/requestPermission	1
+src group	src entry	1
+src group	store	3
+src group	utils/algorithm	1
+src group	utils/constants	5
+src group	utils/data	1
+src group	utils/date	2
+src group	utils/math	1
+src group	utils/string	1
+src group	utils/system	1
+src group	utils/types	4
+src group	utils/validations	1
+kind	declaration	1
+kind	documentation	2
+kind	entry/barrel	143
+kind	extensionless example	2
+kind	registered placeholder	1
+kind	source	254
+kind	test	7
+phase/action	3.1 MOVE	63
+phase/action	3.1 MOVE_RENAME	1
+phase/action	3.1 MOVE_SPLIT	1
+phase/action	3.1–3.5 MOVE_SPLIT	2
+phase/action	3.1–3.7 KEEP	12
+phase/action	3.1–3.7 MOVE_SPLIT	1
+phase/action	3.2 MOVE	24
+phase/action	3.2 MOVE_RENAME	7
+phase/action	3.2 REVIEW_RETAIN	3
+phase/action	3.2–3.6 MOVE_SPLIT	2
+phase/action	3.3 MOVE	26
+phase/action	3.3 MOVE_RENAME	18
+phase/action	3.3 MOVE_SPLIT	1
+phase/action	3.3–3.4 MOVE_SPLIT	1
+phase/action	3.3–3.5 MOVE_SPLIT	1
+phase/action	3.3–3.6 MOVE_SPLIT	1
+phase/action	3.4 MOVE	85
+phase/action	3.4 MOVE_RENAME	16
+phase/action	3.4 MOVE_SPLIT	1
+phase/action	3.5 MOVE	52
+phase/action	3.5 MOVE_RENAME	8
+phase/action	3.5 REVIEW_RETAIN	1
+phase/action	3.6 MOVE	66
+phase/action	3.6 MOVE_RENAME	14
+phase/action	3.6 MOVE_SPLIT	3
+target owner (primary)	account	48
+target owner (primary)	app	54
+target owner (primary)	auth	13
+target owner (primary)	balance	1
+target owner (primary)	bank	4
+target owner (primary)	category	23
+target owner (primary)	contact	6
+target owner (primary)	core	46
+target owner (primary)	dashboard	18
+target owner (primary)	onboarding	14
+target owner (primary)	report	43
+target owner (primary)	resources	12
+target owner (primary)	settings	12
+target owner (primary)	transaction	56
+target owner (primary)	ui	60
