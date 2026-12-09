@@ -1,0 +1,167 @@
+# MoneyKeeper — Engineering Instructions
+
+## 1. Project Context and Scope
+
+MoneyKeeper is a personal finance mobile application for accounts, transactions, balances, credit cards, savings, debts, and financial reports. Prioritize financial correctness, reliable local persistence, privacy, and native mobile usability.
+
+- Treat offline-first, local-first operation as a product direction; do not assume unfinished legacy flows already satisfy it.
+- Read the relevant implementation and existing documentation before changing behavior. Use `package.json`, `yarn.lock`, and native configuration as the source of truth for installed versions and build settings.
+- React Native, TypeScript, React Navigation, StyleSheet, Yarn, and manually maintained iOS and Android projects are the established foundation. Preserve existing integrations unless the task authorizes changes.
+- Approved future directions include selective Expo SDK 58 integration, replacing WatermelonDB with a SQLite-based data layer, and a custom cloud synchronization engine. These are separate migrations, not descriptions of features already implemented.
+- Do not initiate a framework, database, authentication, or cloud migration merely because a target architecture is documented here.
+- Preserve platform compatibility. Treat iOS and Android differences explicitly; do not claim support for an untested platform.
+
+## 2. Engineering Principles and Scope Control
+
+- Prefer the simplest maintainable solution that meets the requirements. Apply separation of concerns, composition, and single responsibility pragmatically.
+- Preserve existing behavior unless a change is explicitly requested or necessary to fix the scoped defect.
+- Inspect adjacent implementations and reusable abstractions before creating new ones. Avoid duplicated business rules and speculative abstractions.
+- Refactor incrementally. Do not combine unrelated cleanup, dependency upgrades, formatting changes, or UI redesigns with a focused task.
+- Do not invent product requirements or financial rules. Identify ambiguous behavior, state assumptions, and obtain approval before material changes to business semantics or data contracts.
+- Prefer explicit, testable logic over hidden side effects. Handle failures rather than silently swallowing them.
+
+## 3. Architecture and Dependency Boundaries
+
+Follow the existing feature-based structure and evolve it incrementally. The following boundaries describe the intended responsibilities, not a mandate to reorganize legacy files in unrelated tasks.
+
+| Area | Responsibility |
+| --- | --- |
+| `src/features/` | Feature screens, components, hooks, and feature-specific logic |
+| `src/components/` | Reusable UI primitives and shared components |
+| `src/navigation/` | Routes, navigators, typed route parameters, and navigation helpers |
+| `src/services/` | Business orchestration and integration boundaries |
+| `src/database/` | Persistence models, schema, queries, migrations, and data access |
+| `src/libs/` | Reusable technical infrastructure, including the custom keyboard |
+| `src/resources/` | Theme, localization, and shared animation resources |
+| `src/utils/` | General utilities, constants, and shared types where appropriate |
+
+- Keep screens focused on presentation and orchestration. Do not embed SQL, remote database calls, or financial calculations directly in UI components.
+- Put reusable business rules in testable functions or services, and persistence details behind established data-access boundaries.
+- Keep shared components independent of feature internals. Reuse existing primitives before adding alternatives.
+- Avoid circular dependencies and unnecessary deep imports across features. Use explicit module interfaces when useful.
+- Keep platform-specific code isolated where practical. Preserve existing native customizations.
+- Follow nearby file and directory conventions. Introduce consistent naming within new modules without performing repository-wide renames.
+
+## 4. Code Quality and TypeScript
+
+- Use English identifiers, technical documentation, and meaningful comments. Explain non-obvious decisions and invariants rather than restating the code.
+- Use PascalCase for components and types, camelCase for functions and variables, `use` prefixes for hooks, and UPPER_SNAKE_CASE for true constants.
+- Maintain type safety. Prefer explicit domain types, `unknown` with narrowing at untrusted boundaries, and validated input where appropriate.
+- Avoid unnecessary `any`, unsafe assertions, non-null assertions, and TypeScript suppression directives. Document narrowly scoped exceptions when unavoidable.
+- Do not weaken compiler, lint, or test settings to conceal errors introduced by a change.
+- Extract components, hooks, utilities, constants, styles, and types when they have distinct responsibilities. Do not split files merely to satisfy arbitrary line counts.
+- Keep functions focused, name intermediate values clearly, and avoid unnecessary classes, generic abstractions, or wrapper layers.
+- Remove obsolete imports and temporary debugging code introduced by the task. Avoid unrelated formatting churn.
+
+## 5. Components, Hooks, and Native UI
+
+- Reuse existing shared inputs, lists, modals, text, icons, and theme infrastructure before creating new components.
+- Define clear component contracts and use controlled inputs when appropriate. Keep complex form validation consistent with the existing form infrastructure.
+- Extract reusable interaction and lifecycle logic into focused hooks. Follow the Rules of Hooks and clean up subscriptions, listeners, and timers.
+- Avoid effects for values that can be derived during rendering. Do not introduce memoization without a clear correctness or performance reason.
+- Use the existing design system, semantic theme colors, typography, and spacing. Support light and dark appearance where applicable.
+- Localize new user-facing text through the existing localization infrastructure; preserve financial formatting, locale, and currency semantics.
+- Account for safe areas, keyboard interactions, modal dismissal, accessibility labels, touch targets, and screen-reader behavior.
+- Provide appropriate loading, empty, error, and success feedback. Prevent accidental duplicate submissions; do not report success before the relevant operation succeeds.
+- Preserve existing UI/UX unless redesign is in scope. Maintain native interaction patterns on each platform.
+
+## 6. Financial Data Integrity
+
+Financial correctness takes precedence over convenience, cosmetic improvements, or framework upgrades.
+
+- Treat persisted financial records as authoritative. Do not create independent, conflicting financial totals or silently alter financial history.
+- Ensure related changes to transactions, balances, and required synchronization records are atomic wherever the applicable data layer supports it. Flag legacy gaps rather than claiming guarantees that do not exist.
+- Use explicit amount units and currency codes. Preserve the current storage representation until an approved migration; avoid uncontrolled floating-point arithmetic and define rounding at appropriate financial boundaries.
+- Never aggregate different currencies without an explicit, approved conversion rule.
+- Internal transfers between accounts must not be counted as ordinary income or expense. Handle both account movements and any separately defined fees correctly.
+- Balance calculations must be deterministic, including transactions with identical timestamps, backdated changes, edits, deletions, and account reassignment.
+- Do not invent accounting rules for credit cards, lending, borrowing, savings, refunds, fees, or adjustments. Follow verified domain rules and flag ambiguities.
+- Ensure retries and repeated submissions cannot silently duplicate financial operations. Preserve pending changes when connectivity fails.
+- Add regression coverage for changed financial rules, including relevant edge cases, not only happy paths.
+
+## 7. Database and Synchronization Safety
+
+- Preserve the current database and cloud contracts unless migration or synchronization changes are explicitly in scope.
+- Never reset, drop, or destructively recreate user databases as a shortcut to fix schema or build errors. Use isolated disposable fixtures for destructive test operations.
+- Schema changes require an explicit versioned migration, a data preservation strategy, and migration verification. Preserve record identifiers and relationships unless an approved migration maps them safely.
+- Use parameterized queries where supported. Avoid unsafe interpolation of untrusted values.
+- Keep local transaction boundaries explicit. Do not place network requests inside local database transactions.
+- Do not delete pending synchronization records or overwrite unsynchronized local edits without an approved reconciliation policy.
+- For future synchronization work, define durable outbox behavior, idempotency, retry, ordering, deletion semantics, and conflict resolution before implementation.
+- Protect offline records during logout, account switching, initialization, and restore. Report unsafe legacy behavior discovered during an audit.
+- Do not modify production data, cloud security rules, or remote schemas as an incidental part of a mobile task.
+
+## 8. Performance
+
+- Use relevant React Native performance guidance and measure meaningful changes rather than relying on assumptions.
+- Avoid unnecessary full-history reads, unbounded lists, repeated queries, N+1 access patterns, and heavy synchronous work on the JavaScript thread.
+- Prefer suitable database-side aggregation and list virtualization for large financial datasets; preserve correctness and deterministic ordering.
+- Profile startup, memory, rendering, database queries, and interaction responsiveness in release builds when performance is in scope.
+- Compare equivalent devices, datasets, and build configurations. Report observed measurements separately from estimates.
+- Do not trade financial accuracy, accessibility, or reliable persistence for unverified performance gains.
+
+## 9. Security and Privacy
+
+- Do not commit secrets, private signing keys, tokens, or personal financial data. Do not expose them through logs, screenshots, test fixtures, analytics, or reports.
+- Use appropriate secure native storage for sensitive credentials and encryption keys. Do not treat bundled environment variables as confidential secrets.
+- Request only permissions needed by the feature and handle denial gracefully.
+- Preserve authentication boundaries and user isolation. Do not bypass security checks to make tests or builds pass.
+- Use synthetic or sanitized financial data for testing. Avoid destructive actions against real user accounts and cloud environments.
+- Treat encryption, backup, restore, and key lifecycle changes as sensitive migrations requiring explicit design and validation.
+
+## 10. Dependencies and Native Build
+
+- Use Yarn and the repository's existing package-manager configuration. Update the relevant lockfiles when changing dependencies; do not introduce competing package-manager lockfiles.
+- Verify the installed and target versions, peer dependencies, upstream compatibility guidance, and breaking changes before upgrades. Prefer supported stable releases and reproducible version resolution.
+- Do not perform blanket dependency upgrades. Add libraries only when justified and existing functionality cannot reasonably meet the need.
+- Preserve the React Native CLI and local native build workflow using Xcode, CocoaPods, and Gradle. Keep `ios/` and `android/` under manual version control.
+- Expo Modules may be integrated only in an explicitly scoped task. Do not run Expo Prebuild or regenerate native projects. Do not introduce Expo Router, Expo Go, or cloud-build requirements without approval.
+- Follow the official native template and integration documentation for the exact target version. Preserve app identifiers, native lifecycle integrations, permissions, entitlements, and existing user data paths.
+- Keep native patches reproducible and version-controlled using the repository's patch mechanism. Never rely on untracked edits to `node_modules`.
+- Do not disable JSI, Hermes, or other important runtime capabilities as a silent workaround. Disclose the trade-off and obtain approval when the change is material.
+- Do not routinely delete `Podfile.lock` or other lockfiles. Distinguish normal builds from deliberate dependency resolution.
+- Validate both supported native platforms when changing native code. If local tooling is unavailable, explicitly report which builds remain unverified.
+
+## 11. Testing and Validation
+
+- Inspect existing scripts and test conventions before running or adding checks. Use relevant installed skills when useful.
+- Establish the baseline for the changed area when practical, particularly for framework upgrades and financial migrations. Distinguish pre-existing failures from regressions.
+- Run relevant type checking, lint, and tests. Add focused tests for changed behavior and regression-prone code.
+- For financial changes, cover precision, transfers, balance recalculation, invalid inputs, and failure paths as applicable.
+- For database changes, verify migration, persistence after restart, and atomicity. For synchronization changes, cover offline failures, retries, duplicate prevention, and reconciliation.
+- For native changes, run applicable iOS and Android debug/release builds and runtime smoke tests. Compilation alone does not prove database or native module runtime compatibility.
+- Do not claim a check passed unless it was executed successfully. Report blocked, skipped, failed, and unverified checks with reasons and concrete reproduction commands where possible.
+- Do not declare a migration ready to merge when a required compatibility or data-integrity gate remains unresolved.
+
+## 12. Agent Workflow and Skills
+
+- Read the task, inspect the relevant source files, check existing changes, and identify constraints before editing.
+- Use a concise implementation plan for complex or cross-cutting work. For small changes, proceed directly with the scoped fix.
+- Load only relevant installed skills; do not read every skill by default. Useful examples include React Native best practices, React Native upgrades, React Navigation, and React Native testing when installed.
+- Treat skills as technical guidance, not authorization to broaden scope or override repository constraints. Verify current upstream documentation when compatibility matters.
+- Preserve completed work when continuing a session. Avoid repeating completed analysis or builds unless verification requires it.
+- Inspect the final diff for unrelated changes, security issues, and regressions before reporting completion.
+
+## 13. Git and Collaboration
+
+- Use `dev` as the development integration branch and `main` as the release branch unless the user explicitly directs otherwise.
+- For authorized implementation tasks requiring a new branch, use descriptive names such as `feature/...`, `fix/...`, `refactor/...`, `upgrade/...`, or `spike/...`.
+- Preserve user changes and work from other sessions. Do not stage unrelated files, skill installations, or documentation changes accidentally. Prefer explicit staging over blanket `git add .`.
+- Do not force-push, hard-reset, clean untracked files, or rewrite shared history without explicit authorization.
+- Do not modify, commit, or push code for audit-only or discussion-only tasks.
+- When commits or pull requests are requested, keep the scope focused, use English Conventional Commit messages, and target `dev` unless instructed otherwise.
+- Do not automatically merge pull requests. Report the branch, commit, and PR link when created.
+
+## 14. Completion Report
+
+Report implementation results in Vietnamese unless the user requests another language. Keep reports proportional to the task and use English for code identifiers and commit/PR metadata.
+
+Include the following when applicable:
+
+- **Summary:** What changed and why.
+- **Changes:** Key files, implementation decisions, and any assumptions.
+- **Validation:** Commands executed, actual results, and checks not run.
+- **Risks and blockers:** Known limitations, remaining compatibility issues, or data risks.
+- **Git:** Branch, commits, and pull request link, if authorized and created.
+
+A task is complete only to the extent supported by actual implementation and verification. Do not conceal uncertainty or mark unfinished work as complete.
