@@ -1,5 +1,5 @@
-import { TTransactionsCategory } from 'database/types';
-import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import type { TTransactionsCategory } from 'modules/category/types';
+import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 
 export const LendAndBorrowData: TTransactionsCategory[] = [
   {
