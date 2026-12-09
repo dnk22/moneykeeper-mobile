@@ -13,6 +13,7 @@ import initializeAppData, {
 } from 'services/initialization/helper';
 import { clearAllData } from 'database/index';
 import { FirebaseError } from 'services/firebase/types';
+import { showToast } from 'utils/system';
 
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => {
@@ -66,7 +67,7 @@ let emit: (user: { uid: string } | null) => void;
 const afterQueue = () => new Promise<void>((resolve) => setImmediate(resolve));
 let stop: () => void;
 let session: AuthSession;
-let error: jest.Mock;
+const toast = jest.mocked(showToast);
 const user = (uid: string) => ({ uid } as NonNullable<ReturnType<typeof firebase.getCurrentUser>>);
 
 function changeIdentity(uid: string | null) {
@@ -97,8 +98,11 @@ beforeEach(() => {
   init.mockResolvedValue(undefined);
   jest.mocked(restoreCategoryMapping).mockResolvedValue(undefined);
   jest.mocked(clearAllData).mockResolvedValue(undefined);
-  error = jest.fn();
-  session = new AuthSession(error);
+  firebase.signOut.mockImplementation(async () => {
+    changeIdentity(null);
+    return { data: null, error: null };
+  });
+  session = new AuthSession();
   stop = session.start();
 });
 afterEach(() => stop());
@@ -125,12 +129,14 @@ it('gates Main during login and retries after failed initialization and restart'
   });
   await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
   expect(useAuthStore.getState()).toMatchObject({
-    status: 'initializing',
+    status: 'unauthenticated',
     localData: { userId: 'A', isReady: false },
   });
   expect(useAppStore.getState().appLoading).toBe(false);
+  expect(activeUid).toBeNull();
+  expect(clearAllData).not.toHaveBeenCalled();
   stop();
-  session = new AuthSession(error);
+  session = new AuthSession();
   stop = session.start();
   changeIdentity('A');
   await afterQueue();
@@ -156,18 +162,18 @@ it('invalidates stale initialization and refuses another UID while the data is o
   await afterQueue();
   expect(init).toHaveBeenCalledTimes(1);
   expect(useAuthStore.getState()).toMatchObject({
-    status: 'initializing',
+    status: 'unauthenticated',
     localData: { userId: 'A', isReady: false },
   });
   expect(clearAllData).not.toHaveBeenCalled();
-  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('xác minh'));
+  expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('xác minh') }));
 });
 
 it('refuses a populated unowned database without initializing or clearing it', async () => {
   occupied.mockResolvedValue(true);
   changeIdentity('A');
   await afterQueue();
-  expect(useAuthStore.getState().status).toBe('initializing');
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
   expect(init).not.toHaveBeenCalled();
   expect(clearAllData).not.toHaveBeenCalled();
 });
@@ -180,25 +186,32 @@ it('keeps navigation gated if explicit sign-out fails after database cleanup', a
   await session.appLogout();
   expect(clearAllData).toHaveBeenCalledTimes(1);
   expect(useAuthStore.getState()).toMatchObject({
-    status: 'initializing',
+    status: 'unauthenticated',
     localData: { userId: 'A', cleanupPending: true, dataCleared: true },
   });
   expect(useAppStore.getState().appLoading).toBe(false);
-  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Đăng xuất'));
+  expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('Đăng xuất') }));
   stop();
-  session = new AuthSession(error);
+  session = new AuthSession();
   stop = session.start();
   changeIdentity('A');
   await afterQueue();
-  expect(useAuthStore.getState().status).toBe('initializing');
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
   expect(init).not.toHaveBeenCalled();
   firebase.signOut.mockImplementationOnce(async () => {
     changeIdentity(null);
     return { data: null, error: null };
   });
-  await session.appLogout();
+  firebase.signInWithEmailAndPassword.mockImplementationOnce(async () => {
+    changeIdentity('A');
+    return { data: { isOnBoard: true, uid: 'A' }, error: null };
+  });
+  await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
   expect(clearAllData).toHaveBeenCalledTimes(1);
-  expect(useAuthStore.getState()).toMatchObject({ status: 'unauthenticated', localData: null });
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'authenticated',
+    localData: { userId: 'A', isReady: true },
+  });
 });
 
 it('applies category preferences only when the cloud write succeeds for the active session', async () => {
@@ -251,10 +264,10 @@ it('releases bootstrap loading if an unresolved offline profile read times out',
     profile.mockImplementationOnce(() => new Promise(() => {}));
     changeIdentity('A');
     await jest.advanceTimersByTimeAsync(30000);
-    expect(useAuthStore.getState().status).toBe('initializing');
+    expect(useAuthStore.getState().status).toBe('unauthenticated');
     expect(useAppStore.getState().appLoading).toBe(false);
     expect(init).not.toHaveBeenCalled();
-    expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Firebase không phản hồi'));
+    expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('Firebase không phản hồi') }));
   } finally {
     jest.useRealTimers();
   }
@@ -284,12 +297,15 @@ it('holds Main until onboarding settings, cloud completion and local initializat
   await session.completeOnboarding();
   expect(steps).toEqual(['settings', 'cloud', 'local']);
   expect(useAuthStore.getState()).toMatchObject({
-    status: 'initializing',
+    status: 'unauthenticated',
     onboarding: { isCompleted: false },
     localData: { isReady: false },
   });
-  session.retry();
-  await afterQueue();
+  firebase.signInWithEmailAndPassword.mockImplementationOnce(async () => {
+    changeIdentity('A');
+    return { data: { isOnBoard: true, uid: 'A' }, error: null };
+  });
+  await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
   expect(useAuthStore.getState()).toMatchObject({
     status: 'authenticated',
     onboarding: { isCompleted: true },
@@ -302,9 +318,9 @@ it('exposes the failing bootstrap stage without exposing the underlying payload'
   occupied.mockRejectedValueOnce(new Error('private diagnostic details'));
   changeIdentity('A');
   await afterQueue();
-  expect(useAuthStore.getState().status).toBe('initializing');
-  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Kiểm tra dữ liệu trên thiết bị'));
-  expect(error.mock.lastCall?.[0]).not.toContain('private diagnostic details');
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
+  expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('Kiểm tra dữ liệu trên thiết bị') }));
+  expect(toast.mock.lastCall?.[0].text2).not.toContain('private diagnostic details');
   expect(init).not.toHaveBeenCalled();
   expect(clearAllData).not.toHaveBeenCalled();
 });
@@ -328,7 +344,7 @@ it('reports a missing profile without claiming database ownership', async () => 
   profile.mockResolvedValueOnce(null);
   changeIdentity('A');
   await afterQueue();
-  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Không tìm thấy hồ sơ'));
+  expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('Không tìm thấy hồ sơ') }));
   expect(init).not.toHaveBeenCalled();
   expect(useAuthStore.getState().localData).toBeNull();
 });
@@ -341,6 +357,28 @@ it('reports permission errors on the explicit login path', async () => {
     return { data: null, error: new FirebaseError('database/permission-denied', 'private details') };
   });
   await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
-  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Firebase từ chối quyền đọc hồ sơ'));
+  expect(toast).toHaveBeenLastCalledWith(expect.objectContaining({ text2: expect.stringContaining('Firebase từ chối quyền đọc hồ sơ') }));
   expect(init).not.toHaveBeenCalled();
+});
+
+
+it('returns to login even if failed initialization cannot sign out, and retries sign-out before credentials', async () => {
+  init.mockRejectedValueOnce(new Error('offline'));
+  firebase.signOut.mockResolvedValueOnce({ data: null, error: new FirebaseError('test', 'failed') });
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
+  expect(useAppStore.getState().appLoading).toBe(false);
+  expect(activeUid).toBe('A');
+  expect(clearAllData).not.toHaveBeenCalled();
+
+  firebase.signInWithEmailAndPassword.mockImplementationOnce(async () => {
+    expect(activeUid).toBeNull();
+    changeIdentity('A');
+    return { data: { isOnBoard: true, uid: 'A' }, error: null };
+  });
+  await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
+  expect(firebase.signOut).toHaveBeenCalledTimes(2);
+  expect(useAuthStore.getState().status).toBe('authenticated');
+  expect(clearAllData).not.toHaveBeenCalled();
 });

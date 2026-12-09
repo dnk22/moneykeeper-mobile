@@ -1,8 +1,5 @@
 import React, { createContext, useEffect, useState, type PropsWithChildren } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
-import { LoadingIndicatorContainer } from 'components/Loading';
 import { useAuthStore } from 'features/Auth/store/auth.store';
-import { useAppStore } from 'store/app.store';
 import { AuthSession } from './session';
 
 type AuthContextType = {
@@ -23,25 +20,12 @@ export function useAuth() {
 }
 
 export function AuthProvider({ children }: PropsWithChildren) {
-  const [error, setError] = useState<string | null>(null);
-  const [session] = useState(() => new AuthSession(setError));
+  const [session] = useState(() => new AuthSession());
   const status = useAuthStore((state) => state.status);
   const userId = useAuthStore((state) => state.userId);
   const onboarding = useAuthStore((state) => state.onboarding);
-  const loading = useAppStore((state) => state.appLoading);
 
   useEffect(session.start, [session]);
-
-  if (error) {
-    return (
-      <View style={styles.recovery}>
-        <Text accessibilityRole="alert">{error}</Text>
-        <Button title="Thử lại" onPress={session.retry} disabled={loading} />
-        <Button title="Đăng xuất" onPress={session.appLogout} disabled={loading} />
-      </View>
-    );
-  }
-  if (status === 'initializing') return <LoadingIndicatorContainer />;
 
   const isLoggedIn = status === 'authenticated';
   const isOnboarded = isLoggedIn && onboarding?.userId === userId && onboarding.isCompleted;
@@ -59,6 +43,3 @@ export function AuthProvider({ children }: PropsWithChildren) {
   );
 }
 
-const styles = StyleSheet.create({
-  recovery: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
-});

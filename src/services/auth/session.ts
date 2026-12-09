@@ -19,7 +19,8 @@ import { resetUserState } from 'store/reset-user-state';
 import { showToast } from 'utils/system';
 import type { TLogin, TRegister } from 'utils/types/auth';
 
-const recoveryMessage = 'Không thể chuẩn bị dữ liệu. Vui lòng thử lại hoặc đăng xuất.';
+const recoveryMessage = 'Không thể chuẩn bị dữ liệu. Vui lòng thử lại.';
+const cleanupMessage = 'Đăng xuất chưa hoàn tất. Vui lòng thử lại.';
 const ownershipMessage = 'Không thể xác minh dữ liệu trên thiết bị thuộc tài khoản này.';
 const currentUid = () => firebase.getCurrentUser()?.uid ?? null;
 const authState = useAuthStore.getState;
@@ -38,8 +39,6 @@ export class AuthSession {
   private active = false;
   private interactive = false;
   private observedUid: string | null | undefined;
-
-  constructor(private readonly setError: (message: string | null) => void) {}
 
   start = () => {
     this.active = true;
@@ -75,7 +74,6 @@ export class AuthSession {
   private begin(status: 'authenticating' | 'initializing', uid: string | null = null) {
     const generation = ++this.generation;
     authState().transition(status, uid);
-    this.setError(null);
     setLoading(true);
     return generation;
   }
@@ -92,7 +90,7 @@ export class AuthSession {
     const { localData, onboarding } = authState();
     if (localData && localData.userId !== uid) throw new Error(ownershipMessage);
     if (localData?.cleanupPending)
-      throw new Error('Đăng xuất chưa hoàn tất. Vui lòng đăng xuất lại.');
+      throw new Error(cleanupMessage);
     if (useSettingsStore.getState().ownerId !== uid) {
       resetUserState(localData);
       authState().transition('initializing', uid);
@@ -139,45 +137,45 @@ export class AuthSession {
     const generation = this.begin('initializing', uid);
     const assertActive = this.guard(generation, uid);
     return inOrder(async () => {
-      assertActive();
-      if (previousUid && previousUid !== uid) {
-        const preserved = authState().localData;
-        resetUserState(preserved);
-        authState().transition('initializing', uid);
+      try {
+        assertActive();
+        if (previousUid && previousUid !== uid) {
+          const preserved = authState().localData;
+          resetUserState(preserved);
+          authState().transition('initializing', uid);
+        }
+        if (uid) {
+          await this.prepare(uid, assertActive);
+        } else {
+          const preserved = authState().localData;
+          resetUserState(preserved);
+          authState().transition('unauthenticated');
+          if (!preserved) useAuthStore.persist.clearStorage();
+        }
+      } catch (error) {
+        if (this.valid(generation) && currentUid() === uid) {
+          await this.endFailedSession(generation, error);
+        }
+      } finally {
+        this.finish(generation);
       }
-      if (uid) {
-        await this.prepare(uid, assertActive);
-      } else {
-        const preserved = authState().localData;
-        resetUserState(preserved);
-        authState().transition('unauthenticated');
-        if (!preserved) useAuthStore.persist.clearStorage();
-      }
-    })
-      .catch((error: unknown) => {
-        if (this.valid(generation) && currentUid() === uid) this.showRecovery(error);
-      })
-      .finally(() => this.finish(generation));
+    });
   }
 
-  retry = () => {
-    if (!this.interactive && this.active) void this.restore(currentUid());
-  };
-
-  private showRecovery(error: unknown) {
+  private errorMessage(error: unknown) {
     const controlledMessages = [
       ownershipMessage,
-      'Đăng xuất chưa hoàn tất. Vui lòng đăng xuất lại.',
+      cleanupMessage,
     ];
     const message =
       error instanceof Error && controlledMessages.includes(error.message)
         ? error.message
         : error instanceof InitializationStageError
-          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. ${error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''}Vui lòng thử lại hoặc đăng xuất.`
+          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. ${error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''}Vui lòng thử lại.`
           : recoveryMessage;
     if (__DEV__) {
       const original = error instanceof InitializationStageError ? error.original : error;
-      console.warn('[AuthSession] Recovery', {
+      console.warn('[AuthSession] Failed', {
         stage: error instanceof InitializationStageError ? error.stage : 'Session',
         errorType: original instanceof Error ? original.name : typeof original,
         errorCode: original instanceof FirebaseError && /^[a-z0-9/_-]{1,80}$/i.test(original.code)
@@ -185,7 +183,51 @@ export class AuthSession {
           : undefined,
       });
     }
-    this.setError(message);
+    return message;
+  }
+
+  /**
+   * End a failed authentication attempt without running destructive logout cleanup.
+   * A failed sign-out is retried before the next credential request.
+   */
+  private async endFailedSession(generation: number, error: unknown) {
+    if (!this.valid(generation)) return;
+    this.interactive = true;
+    const message = this.errorMessage(error);
+    let signOutFailed = false;
+    try {
+      await this.signOutIdentity(generation);
+    } catch {
+      signOutFailed = true;
+    }
+    if (!this.valid(generation)) return;
+    this.observedUid = currentUid();
+    authState().transition('unauthenticated');
+    setLoading(false);
+    showToast({
+      type: 'error',
+      text2: signOutFailed ? `${message} Không thể kết thúc phiên Firebase; hãy đăng nhập lại.` : message,
+      visibilityTime: 5000,
+    });
+  }
+
+  // This helper never deletes WatermelonDB rows or resets feature stores.
+  private async signOutIdentity(generation: number) {
+    if (!this.valid(generation)) throw new Error('Session changed');
+    const uid = currentUid();
+    if (uid) {
+      const { error } = await firebase.signOut();
+      if (error) throw error;
+      if (!this.valid(generation) || currentUid()) throw new Error('Session changed');
+    }
+
+    // An earlier explicit logout may already have finished its database cleanup.
+    // Release only a verified completed marker, never a partially cleaned database.
+    const owner = authState().localData;
+    if (owner?.cleanupPending && owner.dataCleared && (!uid || owner.userId === uid)) {
+      authState().setLocalData(null);
+    }
+    this.observedUid = null;
   }
 
   private async authenticate<T>(
@@ -193,39 +235,46 @@ export class AuthSession {
     onboarding: (data: T) => boolean,
     responseUid: (data: T) => string,
   ) {
-    if (!this.active || this.interactive) {
+    if (!this.active || this.interactive || authState().status !== 'unauthenticated') {
       return { data: null, error: new FirebaseError('session/busy', recoveryMessage) };
     }
     this.interactive = true;
     const generation = this.begin('authenticating');
     return inOrder(async () => {
-      this.guard(generation, null)();
-      const result = await request();
-      if (!this.valid(generation)) throw new Error('Session changed');
-      const uid = currentUid();
-      this.observedUid = uid;
-      if (result.error) {
-        showToast({ type: 'error', text2: result.error.message });
-        if (uid) this.showRecovery(new InitializationStageError('Hồ sơ tài khoản', result.error));
-        else authState().transition('unauthenticated');
+      try {
+        // A previous failed sign-out can leave Firebase authenticated while the UI
+        // is on SignIn. End that identity before accepting new credentials.
+        await this.signOutIdentity(generation);
+        this.guard(generation, null)();
+        const result = await request();
+        if (!this.valid(generation)) throw new Error('Session changed');
+        const uid = currentUid();
+        this.observedUid = uid;
+        if (result.error) {
+          if (uid) {
+            await this.endFailedSession(generation, new InitializationStageError('Hồ sơ tài khoản', result.error));
+          } else {
+            authState().transition('unauthenticated');
+            setLoading(false);
+            showToast({ type: 'error', text2: result.error.message });
+          }
+          return result;
+        }
+        if (!uid || !result.data) throw new Error(recoveryMessage);
+        if (responseUid(result.data) !== uid) {
+          throw new Error('Session changed');
+        }
+        authState().transition('initializing', uid);
+        await this.prepare(uid, this.guard(generation, uid), onboarding(result.data));
         return result;
-      }
-      if (!uid || !result.data) throw new Error(recoveryMessage);
-      if (responseUid(result.data) !== uid) {
-        throw new Error('Session changed');
-      }
-      authState().transition('initializing', uid);
-      await this.prepare(uid, this.guard(generation, uid), onboarding(result.data));
-      return result;
-    })
-      .catch((error: unknown) => {
-        if (this.valid(generation)) this.showRecovery(error);
+      } catch (error) {
+        if (this.valid(generation)) await this.endFailedSession(generation, error);
         return { data: null, error: new FirebaseError('session/not-ready', recoveryMessage) };
-      })
-      .finally(() => {
+      } finally {
         this.finish(generation);
         this.reconcileIdentity();
-      });
+      }
+    });
   }
 
   appLogin = (input: TLogin) =>
@@ -272,7 +321,7 @@ export class AuthSession {
     } catch (error) {
       if (this.valid(generation) && currentUid() === userId) {
         authState().transition('initializing', userId);
-        this.showRecovery(error);
+        await this.endFailedSession(generation, error);
       }
     } finally {
       this.finish(generation);
@@ -326,7 +375,10 @@ export class AuthSession {
       });
     } catch (error) {
       if (this.valid(generation)) {
-        this.setError('Đăng xuất chưa hoàn tất. Vui lòng đăng xuất lại.');
+        this.observedUid = currentUid();
+        authState().transition('unauthenticated');
+        setLoading(false);
+        showToast({ type: 'error', text2: cleanupMessage, visibilityTime: 5000 });
       }
     } finally {
       this.finish(generation);
