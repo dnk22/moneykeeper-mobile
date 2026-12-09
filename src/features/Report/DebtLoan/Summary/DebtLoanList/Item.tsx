@@ -19,6 +19,7 @@ import PressableHaptic from 'components/PressableHaptic';
 import SvgIcon from 'components/SvgIcon';
 import TouchableHighlightComponent from 'components/TouchableHighlight';
 import styles from './styles';
+import { showToast } from 'utils/system';
 
 function Item({ data, index }: { data: DebtLoanTypes; index: number }) {
   const navigation =
@@ -52,6 +53,10 @@ function Item({ data, index }: { data: DebtLoanTypes; index: number }) {
     const categoryId = Object.keys(lendBorrowData).find(
       (key) => lendBorrowData[key] === categoryNameTarget,
     );
+    if (!categoryId) {
+      showToast({ type: 'error', text2: 'Danh mục thu nợ hoặc trả nợ chưa có dữ liệu.' });
+      return;
+    }
     navigation.navigate(ROUTES.CREATE_TRANSACTION_FROM_ACCOUNT, {
       amount: +event,
       categoryId,

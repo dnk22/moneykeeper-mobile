@@ -81,6 +81,10 @@ export default function DebtLoanDetail({
     const categoryId = Object.keys(lendBorrowData).find(
       (key) => lendBorrowData[key] === categoryNameTarget,
     );
+    if (!categoryId) {
+      showToast({ type: 'error', text2: 'Danh mục thu nợ hoặc trả nợ chưa có dữ liệu.' });
+      return;
+    }
     navigation.navigate(ROUTES.CREATE_TRANSACTION_FROM_ACCOUNT, {
       amount: +remain,
       categoryId,

@@ -8,6 +8,7 @@ import { mergeSettings, withoutPin } from 'features/Settings/store/settings.util
 import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 import AppInitService from './index';
+import { withInitializationStage } from './stage';
 
 export async function hasLocalData() {
   const tables = [ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE, TRANSACTION_CATEGORY, TRANSACTIONS];
@@ -31,17 +32,19 @@ export async function restoreCategoryMapping(assertActive: () => void) {
   const rows = await categoriesLocalQuery.getLendBorrowData();
   const mapping = Object.fromEntries(rows.map((row) => [row.id, row.categoryName]));
   assertActive();
-  if (!names.every((name) => Object.values(mapping).includes(name))) {
-    throw new Error('Dữ liệu danh mục vay và cho vay chưa đầy đủ. Vui lòng thử lại.');
-  }
+  // Missing debt categories affect only the corresponding transaction actions.
   store.setLendBorrowData(mapping);
 }
 
 export default async function initializeAppData(assertActive: () => void) {
   const dataSource = new FirebaseDataSource(assertActive);
   await AppInitService.initializeApp(dataSource, assertActive);
-  const settings = await dataSource.getAppSettings();
-  await restoreCategoryMapping(assertActive);
+  const settings = await withInitializationStage('Thiết lập ứng dụng', () =>
+    dataSource.getAppSettings(),
+  );
+  await withInitializationStage('Danh mục vay và cho vay', () =>
+    restoreCategoryMapping(assertActive),
+  );
   assertActive();
   const previous = useSettingsStore.getState().settings;
   useSettingsStore.getState().updateSettings(withoutPin(mergeSettings(previous, settings)));

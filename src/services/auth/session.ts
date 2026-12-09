@@ -13,6 +13,7 @@ import initializeAppData, {
   restoreCategoryMapping,
 } from 'services/initialization/helper';
 import { useAppStore } from 'store/app.store';
+import { InitializationStageError, withInitializationStage } from 'services/initialization/stage';
 import { resetUserState } from 'store/reset-user-state';
 import { showToast } from 'utils/system';
 import type { TLogin, TRegister } from 'utils/types/auth';
@@ -101,22 +102,31 @@ export class AuthSession {
       cloudOnboarded ??
       (onboarding?.userId === uid && localData?.isReady ? onboarding.isCompleted : undefined);
     if (isCompleted === undefined) {
-      const profile = await readSessionData(userService.getUserProfile());
+      const profile = await withInitializationStage('Hồ sơ tài khoản', () =>
+        readSessionData(userService.getUserProfile()),
+      );
       assertActive();
-      if (typeof profile?.isOnboarded !== 'boolean') throw new Error(recoveryMessage);
+      if (typeof profile?.isOnboarded !== 'boolean') {
+        throw new InitializationStageError('Hồ sơ tài khoản', new Error('Invalid onboarding status'));
+      }
       isCompleted = profile.isOnboarded;
     }
 
     if (!localData) {
-      const occupied = await hasLocalData();
+      const occupied = await withInitializationStage('Kiểm tra dữ liệu trên thiết bị', hasLocalData);
       assertActive();
       if (occupied) throw new Error(ownershipMessage);
       authState().setLocalData({ userId: uid, isReady: false });
     }
 
     if (isCompleted) {
-      if (localData?.isReady) await restoreCategoryMapping(assertActive);
-      else await initializeAppData(assertActive);
+      if (localData?.isReady) {
+        await withInitializationStage('Danh mục vay và cho vay', () =>
+          restoreCategoryMapping(assertActive),
+        );
+      } else {
+        await withInitializationStage('Khởi tạo dữ liệu', () => initializeAppData(assertActive));
+      }
       assertActive();
       authState().setLocalData({ userId: uid, isReady: true });
     }
@@ -164,7 +174,16 @@ export class AuthSession {
     const message =
       error instanceof Error && controlledMessages.includes(error.message)
         ? error.message
-        : recoveryMessage;
+        : error instanceof InitializationStageError
+          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. Vui lòng thử lại hoặc đăng xuất.`
+          : recoveryMessage;
+    if (__DEV__) {
+      const original = error instanceof InitializationStageError ? error.original : error;
+      console.warn('[AuthSession] Recovery', {
+        stage: error instanceof InitializationStageError ? error.stage : 'Session',
+        errorType: original instanceof Error ? original.name : typeof original,
+      });
+    }
     this.setError(message);
   }
 
@@ -186,7 +205,7 @@ export class AuthSession {
       this.observedUid = uid;
       if (result.error) {
         showToast({ type: 'error', text2: result.error.message });
-        if (uid) this.showRecovery(result.error);
+        if (uid) this.showRecovery(new InitializationStageError('Hồ sơ tài khoản', result.error));
         else authState().transition('unauthenticated');
         return result;
       }

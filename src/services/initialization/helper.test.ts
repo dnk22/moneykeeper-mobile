@@ -56,8 +56,22 @@ it('uses the canonical category IDs and applies settings without a dispatch argu
   for (const row of rows) expect(mapping[row.id]).toBe(row.categoryName);
 });
 
-it('rejects an incomplete lend/borrow mapping', async () => {
-  query.mockResolvedValue(rows.slice(1));
-  await expect(restoreCategoryMapping(jest.fn())).rejects.toThrow();
+it('restores available debt categories without blocking startup when one is missing', async () => {
+  const available = rows.slice(1);
+  query.mockResolvedValue(available);
+  await expect(restoreCategoryMapping(jest.fn())).resolves.toBeUndefined();
+  expect(useCategoryStore.getState().lendBorrowData).toEqual(
+    Object.fromEntries(available.map((row) => [row.id, row.categoryName])),
+  );
+});
+
+it('allows an empty debt category mapping without fabricating IDs', async () => {
+  query.mockResolvedValue([]);
+  await expect(restoreCategoryMapping(jest.fn())).resolves.toBeUndefined();
   expect(useCategoryStore.getState().lendBorrowData).toEqual({});
+});
+
+it('still propagates a real database query failure', async () => {
+  query.mockRejectedValue(new Error('database unavailable'));
+  await expect(restoreCategoryMapping(jest.fn())).rejects.toThrow('database unavailable');
 });

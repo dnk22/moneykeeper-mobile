@@ -6,6 +6,7 @@ import { balanceLocalQuery } from 'database/querying';
 import { TAccount, TTransactions } from 'database/types';
 import { Q } from '@nozbe/watermelondb';
 import size from 'lodash/size';
+import { withInitializationStage } from './stage';
 
 export class Initializer implements TInitializer {
   private dataSource: InitializerDataSource;
@@ -17,9 +18,11 @@ export class Initializer implements TInitializer {
   }
 
   async initialize(): Promise<void> {
-    await this.bankInitialize();
-    await this.categoriesInitialize();
-    await this.accountDataInitialize();
+    await withInitializationStage('Ngân hàng', () => this.bankInitialize());
+    await withInitializationStage('Danh mục giao dịch', () => this.categoriesInitialize());
+    await withInitializationStage('Tài khoản, giao dịch và số dư', () =>
+      this.accountDataInitialize(),
+    );
   }
 
   private uniqueById<T extends { id: string }>(items: T[]): T[] {

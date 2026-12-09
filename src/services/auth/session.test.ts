@@ -296,3 +296,15 @@ it('holds Main until onboarding settings, cloud completion and local initializat
     localData: { isReady: true },
   });
 });
+
+
+it('exposes the failing bootstrap stage without exposing the underlying payload', async () => {
+  occupied.mockRejectedValueOnce(new Error('private diagnostic details'));
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState().status).toBe('initializing');
+  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Kiểm tra dữ liệu trên thiết bị'));
+  expect(error.mock.lastCall?.[0]).not.toContain('private diagnostic details');
+  expect(init).not.toHaveBeenCalled();
+  expect(clearAllData).not.toHaveBeenCalled();
+});

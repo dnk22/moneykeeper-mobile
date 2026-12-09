@@ -5,6 +5,7 @@ import { TTransactionType } from 'utils/types/request.type';
 import { ROUTES } from 'navigation/constants/routes';
 import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
 import { getKeyByValue } from 'utils/algorithm';
+import { showToast } from 'utils/system';
 import SelectTransactionType from '../components/SelectTransactionType';
 
 interface Props {
@@ -42,8 +43,13 @@ export const useHeaderOption = ({
   const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
 
   const handleOnTransactionTypeSelect = (item: TTransactionType) => {
+    const categoryId = getKeyByValue(lendBorrowData, item.categoryType);
+    if (item.categoryType && !categoryId) {
+      showToast({ type: 'error', text2: 'Danh mục vay hoặc cho vay chưa có dữ liệu.' });
+      return;
+    }
     setValue('transactionType', item.value);
-    setValue('categoryId', getKeyByValue(lendBorrowData, item.categoryType));
+    setValue('categoryId', categoryId);
     resetFormAfterChangeTransactionType(item);
   };
 
