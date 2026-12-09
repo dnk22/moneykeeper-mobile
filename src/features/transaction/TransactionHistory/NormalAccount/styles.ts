@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { CONTAINER_PADDING } from 'share/dimensions';
+import { CONTAINER_PADDING } from 'modules/transaction/constants/transaction-history.dimensions';
 
 const styles = StyleSheet.create({
   container: {

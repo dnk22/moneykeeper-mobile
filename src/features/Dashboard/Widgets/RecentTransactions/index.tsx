@@ -3,13 +3,13 @@ import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import isEqual from 'react-fast-compare';
 import { useCustomTheme } from 'resources/theme';
-import RNText from 'components/Text';
-import ImageComponent from 'components/ImageComponent';
+import RNText from 'ui/components/Text';
+import ImageComponent from 'ui/components/ImageComponent';
 import { transactionLocalQuery } from 'database/querying';
 import { TTransactions } from 'database/types';
 import { isToday, isYesterday } from 'date-fns';
-import { formatDateLocal } from 'utils/date';
-import { formatNumber } from 'utils/math';
+import { formatDateLocal } from 'core/utils/date';
+import { formatNumber } from 'core/utils/math';
 import { TRANSACTION_TYPE } from 'utils/constants';
 import { styles } from './styles';
 

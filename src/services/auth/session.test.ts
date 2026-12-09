@@ -13,7 +13,7 @@ import initializeAppData, {
 } from 'services/initialization/helper';
 import { clearAllData } from 'database/index';
 import { FirebaseError } from 'services/firebase/types';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => {
@@ -50,7 +50,7 @@ jest.mock('services/api/user', () => ({
   markUserAsOnboarded: jest.fn(async () => ({ success: true })),
 }));
 jest.mock('database/index', () => ({ clearAllData: jest.fn() }));
-jest.mock('utils/system', () => ({ showToast: jest.fn() }));
+jest.mock('ui/utils/toast', () => ({ showToast: jest.fn() }));
 jest.mock('services/initialization/helper', () => ({
   __esModule: true,
   default: jest.fn(),

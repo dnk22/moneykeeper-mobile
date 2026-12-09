@@ -1,5 +1,5 @@
 import { ROUTES } from 'navigation/constants/routes';
-import { SCREEN_WIDTH } from 'share/dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
 
 export const ITEM_WIDTH = (SCREEN_WIDTH - 40 - 4 * 4) / 4;

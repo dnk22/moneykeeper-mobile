@@ -2,11 +2,11 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 
 import { queryGetExpenseIncomeReportByCurrentDate } from 'database/querying';
-import { showToast } from 'utils/system';
-import { formatNumber } from 'utils/math';
+import { showToast } from 'ui/utils/toast';
+import { formatNumber } from 'core/utils/math';
 import styles from '../styles';
 
 function Item({

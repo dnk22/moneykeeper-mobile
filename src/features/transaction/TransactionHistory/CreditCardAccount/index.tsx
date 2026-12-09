@@ -6,15 +6,15 @@ import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
 import { AccountParamListProps } from 'navigation/types';
-import ButtonText from 'navigation/components/ButtonText';
+import ButtonText from 'ui/navigation/ButtonText';
 import { StatementViewProps } from 'utils/types';
 import { TransactionHistoryContext } from './context';
 import Summary from './Summary';
 import StatementPicker from './StatementPicker';
 import TransactionList from './TransactionList';
 import HeaderBarConfig from '../HeaderBarConfig';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
 import styles from './styles';
 
 function CreditCardAccount({

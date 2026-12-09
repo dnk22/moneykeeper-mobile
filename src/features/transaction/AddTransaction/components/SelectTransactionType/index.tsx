@@ -1,11 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import ImageComponent from 'components/ImageComponent';
-import CheckboxComponent from 'components/Checkbox';
-import PressableHaptic from 'components/PressableHaptic';
-import RNText from 'components/Text';
-import ModalComponent from 'components/Modal';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import ImageComponent from 'ui/components/ImageComponent';
+import CheckboxComponent from 'ui/components/Checkbox';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import RNText from 'ui/components/Text';
+import ModalComponent from 'ui/components/Modal';
 import { TRANSACTION_TYPE_DATA } from 'utils/constants/transactions';
 import { TTransactionType } from 'utils/types/request.type';
 import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';

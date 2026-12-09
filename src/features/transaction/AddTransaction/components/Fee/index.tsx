@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import Switch from 'components/Switch';
-import RNText from 'components/Text';
+import Switch from 'ui/components/Switch';
+import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
 import Collapsible from 'react-native-collapsible';
 import Animated, { StretchInY } from 'react-native-reanimated';

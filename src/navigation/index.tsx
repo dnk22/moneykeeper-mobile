@@ -15,7 +15,7 @@ import OnboardingNavigator from './stacks/Onboarding';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
-import { CustomKeyboardPortal } from 'libs/custom-keyboard/CustomKeyboardPortal';
+import { CustomKeyboardPortal } from 'ui/keyboard/CustomKeyboardPortal';
 import { PortalProvider } from '@gorhom/portal';
 
 //set up routes

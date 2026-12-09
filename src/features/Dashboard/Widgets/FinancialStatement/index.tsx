@@ -2,12 +2,12 @@ import { useFinancialStatementStore } from 'features/Report/FinancialStatement/s
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import isEqual from 'react-fast-compare';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
 import { getCurrentBalanceAllAccount, queryGetAllBalance } from 'database/querying';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { ArrowRight2, NotificationBing, Repeat } from 'iconsax-react-native';
 import { styles } from './styles';
 import { ROUTES } from 'navigation/constants/routes';

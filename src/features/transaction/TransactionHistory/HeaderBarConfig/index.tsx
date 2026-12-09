@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import DisplayModal from './DisplayModal';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import SvgIcon from 'components/SvgIcon';
-import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import SvgIcon from 'ui/components/SvgIcon';
+import BottomSheet, { TrueSheet } from 'ui/components/BottomSheetModal';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 function HeaderBarConfig({ onPressSelectMode }: { onPressSelectMode: () => void }) {

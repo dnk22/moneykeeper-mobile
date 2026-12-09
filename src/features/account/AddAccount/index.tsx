@@ -3,11 +3,11 @@ import { View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { useCustomTheme } from 'resources/theme';
 
-import InputField from 'components/InputField';
-import FormAction from 'components/common/FormAction';
-import SwitchField from 'components/Switch/SwitchField';
-import RNText from 'components/Text';
-import InputCalculator from 'components/InputCalculator';
+import InputField from 'ui/components/InputField';
+import FormAction from 'ui/components/FormAction';
+import SwitchField from 'ui/components/Switch/SwitchField';
+import RNText from 'ui/components/Text';
+import InputCalculator from 'ui/components/InputCalculator';
 import { Autobrightness, Stickynote } from 'iconsax-react-native';
 
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';

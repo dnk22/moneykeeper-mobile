@@ -7,7 +7,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { ACCOUNT_CATEGORY_ID, ADD_ACCOUNT_DEFAULT_VALUES } from 'utils/constants/account';
 import { formatDataBeforeSubmit, formatDataDetail } from './utility';
 import { requestDeleteAccount, requestUpdateAccount } from 'services/api/accounts';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { Alert, Button } from 'react-native';
 import { accountLocalQuery } from 'database/querying';
 

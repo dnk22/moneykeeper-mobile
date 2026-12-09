@@ -1,5 +1,5 @@
 import { TTransactions } from 'database/types';
-import { formatNumberGroups } from 'utils/math';
+import { formatNumberGroups } from 'core/utils/math';
 
 export const formatDataDetail = (data: TTransactions) => ({
   ...data,

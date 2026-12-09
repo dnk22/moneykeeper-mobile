@@ -1,8 +1,8 @@
 import React, { memo, useContext } from 'react';
 import { View } from 'react-native';
 import isEqual from 'react-fast-compare';
-import RNText from 'components/Text';
-import { formatNumber } from 'utils/math';
+import RNText from 'ui/components/Text';
+import { formatNumber } from 'core/utils/math';
 import { TransactionHistoryContext } from '../context';
 import CurrentBalance from './CurrentBalance';
 import PaymentDue from './PaymentDue';

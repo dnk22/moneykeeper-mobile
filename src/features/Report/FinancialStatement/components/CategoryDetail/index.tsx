@@ -2,7 +2,7 @@ import { useFinancialStatementStore } from 'features/Report/FinancialStatement/s
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { SceneMap, TabView } from 'react-native-tab-view';
-import { SCREEN_WIDTH } from 'share/dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import Summary from './Summary';
 import Detail from './Detail';
 import styles from './styles';

@@ -1,10 +1,10 @@
 import { memo } from 'react';
 import { View } from 'react-native';
 import isEqual from 'react-fast-compare';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { TAccount } from 'database/types';
 import { useCustomTheme } from 'resources/theme';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import AccountList from '../AccountList';
 import { bankAccountListStyles } from './styles';
 

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { TTransactionsCategory } from 'database/types';
 import ParentItem from '../ExpenseIncomeTab/ParentItem';
-import FlatListComponent from 'components/FlatList';
+import FlatListComponent from 'ui/components/FlatList';
 import { categoriesLocalQuery } from 'database/querying/categories';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { TransactionCategoryParamProps } from 'navigation/types';

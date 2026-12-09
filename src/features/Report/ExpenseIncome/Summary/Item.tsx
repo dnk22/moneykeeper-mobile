@@ -2,10 +2,10 @@ import { memo } from 'react';
 import { View } from 'react-native';
 import isEqual from 'react-fast-compare';
 import { useCustomTheme } from 'resources/theme';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 
-import { formatNumber } from 'utils/math';
-import { formatDateLocal } from 'utils/date';
+import { formatNumber } from 'core/utils/math';
+import { formatDateLocal } from 'core/utils/date';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from 'utils/constants';
 import styles from '../styles';
 

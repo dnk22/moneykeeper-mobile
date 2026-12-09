@@ -1,12 +1,12 @@
 import { Pressable, View } from 'react-native';
-import RNText from 'components/Text';
-import { formatDateLocal, formatDayOfTheWeek } from 'utils/date';
+import RNText from 'ui/components/Text';
+import { formatDateLocal, formatDayOfTheWeek } from 'core/utils/date';
 import { TGetDebtLoanDetailByPerson } from 'utils/types/request.type';
 import { useCustomTheme } from 'resources/theme';
-import { MATERIAL_COLOR } from 'utils/constants';
-import { formatNumber } from 'utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
+import { formatNumber } from 'core/utils/math';
 import { useNavigation } from '@react-navigation/native';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import { ROUTES } from 'navigation/constants/routes';
 import styles from './styles';
 

@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import styles from './styles';
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from 'share/dimensions';
+import { SCREEN_HEIGHT, SCREEN_WIDTH } from 'ui/utils/dimensions';
 import { useCustomTheme } from 'resources/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

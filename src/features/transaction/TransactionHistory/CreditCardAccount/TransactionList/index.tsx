@@ -7,7 +7,7 @@ import { groupTransactionsByDay } from 'utils/algorithm';
 import { GroupedTransactionProps } from 'utils/types';
 import HeaderItem from './HeaderItem';
 import { TransactionHistoryContext } from '../context';
-import VirtualizedListComponent from 'components/VirtualizedList';
+import VirtualizedListComponent from 'ui/components/VirtualizedList';
 
 function TransactionList() {
   const {

@@ -1,6 +1,6 @@
 import { ScrollView, View } from 'react-native';
-import RNText from 'components/Text';
-import PressableHaptic from 'components/PressableHaptic';
+import RNText from 'ui/components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import { ACCOUNT_TYPE_ALL, ACCOUNT_TYPE_LIST } from 'utils/constants/account';
 import useAccountTypeTabs from '../../hooks/useAccountTypeTabs';
 import { accountTypeTabsStyles as styles } from './styles';

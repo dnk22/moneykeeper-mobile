@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 const Savings = ({}) => {

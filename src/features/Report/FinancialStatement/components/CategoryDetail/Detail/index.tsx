@@ -1,8 +1,8 @@
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import FlatListComponent from 'components/FlatList';
-import RNText from 'components/Text';
+import FlatListComponent from 'ui/components/FlatList';
+import RNText from 'ui/components/Text';
 import { getTotalAmount } from 'utils/algorithm';
 import ItemSettingsModal from 'features/account/AccountDashboard/components/ItemSettingsModal';
 import { TAccount } from 'database/types';

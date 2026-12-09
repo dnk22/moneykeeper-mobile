@@ -2,7 +2,7 @@ import React from 'react';
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import Text from 'components/Text';
+import Text from 'ui/components/Text';
 import styles from './styles';
 import { CustomTheme } from 'resources/theme';
 

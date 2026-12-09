@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
+import RNText from 'ui/components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
 import { Eye, EyeSlash } from 'iconsax-react-native';
 import { overviewCardStyles as styles } from './styles';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { useNavigation } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
 

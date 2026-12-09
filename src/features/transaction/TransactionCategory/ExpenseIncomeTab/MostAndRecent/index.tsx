@@ -1,16 +1,16 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { updateCategoriesConfig } from 'features/Settings/store/settings.service';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import isEqual from 'react-fast-compare';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { MenuView, NativeActionEvent } from '@react-native-menu/menu';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import ImageComponent from 'components/ImageComponent';
-import Empty from 'components/Empty';
-import RNText from 'components/Text';
-import FlatListComponent from 'components/FlatList';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import ImageComponent from 'ui/components/ImageComponent';
+import Empty from 'ui/components/Empty';
+import RNText from 'ui/components/Text';
+import FlatListComponent from 'ui/components/FlatList';
 
 import { useCustomTheme } from 'resources/theme';
 import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';

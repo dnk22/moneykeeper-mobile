@@ -3,7 +3,7 @@ import { accountLocalQuery } from 'database/querying';
 import { TAccount } from 'database/types';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import PagerView from 'react-native-pager-view';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 
 export default function useAccountDashboard() {
   const currentAccountPressed = useRef<TAccount | null>(null);

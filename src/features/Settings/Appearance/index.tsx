@@ -1,10 +1,10 @@
 import { useShallow } from 'zustand/react/shallow';
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { GestureResponderEvent, Image, View } from 'react-native';
-import Text from 'components/Text';
-import Switch from 'components/Switch';
-import CheckboxComponent from 'components/Checkbox';
-import PressableHaptic from 'components/PressableHaptic';
+import Text from 'ui/components/Text';
+import Switch from 'ui/components/Switch';
+import CheckboxComponent from 'ui/components/Checkbox';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import switchTheme from 'react-native-theme-switch-animation';
 import { useCustomTheme } from 'resources/theme';
 import { light, dark } from 'assets/images/common';

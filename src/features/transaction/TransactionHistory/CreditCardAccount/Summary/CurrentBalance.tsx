@@ -2,8 +2,8 @@ import { View } from 'react-native';
 import { useCallback, useContext, useMemo, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetCurrentBalanceCreditCardByAccountId } from 'database/querying';
-import RNText from 'components/Text';
-import { formatNumber } from 'utils/math';
+import RNText from 'ui/components/Text';
+import { formatNumber } from 'core/utils/math';
 import { TransactionHistoryContext } from '../context';
 import styles from './styles';
 

@@ -10,13 +10,13 @@ import { openSettings } from 'react-native-permissions';
 import { queryAllContact } from 'database/querying';
 import NormalItem from './Item';
 import ContactItem from './ContactItem';
-import Empty from 'components/Empty';
-import InputSearch from 'components/InputSearch';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import FlatListComponent from 'components/FlatList';
-import RNText from 'components/Text';
+import Empty from 'ui/components/Empty';
+import InputSearch from 'ui/components/InputSearch';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import FlatListComponent from 'ui/components/FlatList';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 function Contact({

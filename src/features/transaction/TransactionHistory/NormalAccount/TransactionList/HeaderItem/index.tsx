@@ -1,22 +1,22 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import isArray from 'lodash/isArray';
 import isEmpty from 'lodash/isEmpty';
 import isEqualLodash from 'lodash/isEqual';
 import size from 'lodash/size';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { TTransactions } from 'database/types';
 import { TRANSACTION_TYPE } from 'utils/constants';
-import { formatDateStringLocal, formatDayOfTheWeek } from 'utils/date';
+import { formatDateStringLocal, formatDayOfTheWeek } from 'core/utils/date';
 import {
   PARENT_ITEM_TRANSACTION_HEIGHT,
   MARGIN_TOP,
   CHILD_ITEM_TRANSACTION_HEIGHT,
-} from 'share/dimensions';
+} from 'modules/transaction/constants/transaction-history.dimensions';
 import TransactionItem from '../TransactionItem';
 import { transactionLocalQuery } from 'database/querying';
 import styles from './styles';

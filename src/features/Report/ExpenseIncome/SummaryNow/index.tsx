@@ -10,8 +10,8 @@ import {
   startOfYear,
 } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { formatDateLocal } from 'utils/date';
-import RNText from 'components/Text';
+import { formatDateLocal } from 'core/utils/date';
+import RNText from 'ui/components/Text';
 
 import { LineChart } from 'react-native-gifted-charts';
 import Item from './Item';

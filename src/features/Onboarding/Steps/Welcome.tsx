@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import Text from 'components/Text';
+import Text from 'ui/components/Text';
 import FastImage from '@d11/react-native-fast-image';
 import { welcome } from 'assets/images/Illustration';
 import { commonStyle, welComeStyles } from './styles';

@@ -5,8 +5,8 @@ import {
   MARGIN_LEFT,
   MARGIN_TOP,
   CHILD_ITEM_TRANSACTION_HEIGHT,
-} from 'share/dimensions';
-import { SCREEN_WIDTH } from 'share/dimensions';
+} from 'modules/transaction/constants/transaction-history.dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 
 const styles = StyleSheet.create({
   container: {

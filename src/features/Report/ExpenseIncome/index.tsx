@@ -1,6 +1,6 @@
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from 'utils/constants';
-import { SCREEN_WIDTH } from 'share/dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import Summary from './Summary';
 import SummaryNow from './SummaryNow';
 import { ROUTES } from 'navigation/constants/routes';

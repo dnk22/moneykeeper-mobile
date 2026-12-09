@@ -1,23 +1,23 @@
 import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import FlatListComponent from 'components/FlatList';
+import RNText from 'ui/components/Text';
+import FlatListComponent from 'ui/components/FlatList';
 import { useFocusEffect } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes'; 
 import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 import { queryGetDebtLoanDetailByPerson } from 'database/querying';
 import { TGetDebtLoanDetailByPerson } from 'utils/types/request.type';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { useCustomTheme } from 'resources/theme';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { ReportParamListProps } from 'navigation/types';
-import { formatDateLocal } from 'utils/date';
+import { formatDateLocal } from 'core/utils/date';
 import DebtLoanItemDetail from './DebtLoanItemDetail';
 import styles from './styles';
-import PressableHaptic from 'components/PressableHaptic';
-import ProgressLineChart from 'components/ProgressLineChart';
-import SvgIcon from 'components/SvgIcon';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import ProgressLineChart from 'ui/components/ProgressLineChart';
+import SvgIcon from 'ui/components/SvgIcon';
 
 export default function DebtLoanDetail({
   navigation,

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { bottomBarStickyHeight } from 'share/dimensions';
+import { bottomBarStickyHeight } from 'app/navigation/constants/bottom-bar.constants';
 
 const styles = StyleSheet.create({
   bottomBarContainer: {

@@ -1,10 +1,10 @@
 import React, { memo } from 'react';
 import { Pressable, View } from 'react-native';
-import ModalComponent from 'components/Modal';
-import RNText from 'components/Text';
+import ModalComponent from 'ui/components/Modal';
+import RNText from 'ui/components/Text';
 import { Picker } from '@react-native-picker/picker';
 import { useCustomTheme } from 'resources/theme';
-import { DAY_IN_MONTH } from 'utils/constants';
+import { DAY_IN_MONTH } from 'core/utils/calendar.constants';
 import styles from './styles';
 
 type ModalType = 'paymentDate' | 'statementDay';

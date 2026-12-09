@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { SCREEN_WIDTH, bottomBarFlatHeight } from 'share/dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
+import { bottomBarFlatHeight } from 'app/navigation/constants/bottom-bar.constants';
 
 const styles = StyleSheet.create({
   tabBar: {

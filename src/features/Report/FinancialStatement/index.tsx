@@ -3,7 +3,7 @@ import { useFinancialStatementStore } from 'features/Report/FinancialStatement/s
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import RNSegmentedControl from 'components/SegmentedControl';
+import RNSegmentedControl from 'ui/components/SegmentedControl';
 import { useCustomTheme } from 'resources/theme';
 import { reportLocalQuery } from 'database/querying/report';
 import { convertDebtLoanData, convertFinancialData } from './helper';

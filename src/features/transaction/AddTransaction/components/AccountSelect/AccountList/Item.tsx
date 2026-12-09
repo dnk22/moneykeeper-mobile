@@ -3,11 +3,11 @@ import { TAccount } from 'database/types';
 import { useNavigation } from '@react-navigation/native';
 import { useCustomTheme } from 'resources/theme';
 import { AccountParamListProps } from 'navigation/types';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import styles from './styles';
-import CheckboxComponent from 'components/Checkbox';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import RNText from 'components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import RNText from 'ui/components/Text';
 import { ROUTES } from 'navigation/constants/routes';
 import FastImage from '@d11/react-native-fast-image';
 

@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, type ScrollViewInstance, Dimensions, Animated } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import PressableHaptic from 'components/PressableHaptic';
-import RNText from 'components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import RNText from 'ui/components/Text';
 import { ROUTES } from 'navigation/constants/routes';
 import { AddSquare } from 'iconsax-react-native';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import { demoStyles } from './styles';
 
 // Lấy chiều rộng màn hình cho carousel

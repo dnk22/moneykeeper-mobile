@@ -8,8 +8,11 @@
     "baseUrl": ".",
     "strict": true,
     "paths": {
+      "app/*": ["src/app/*"],
+      "modules/*": ["src/modules/*"],
+      "core/*": ["src/core/*"],
+      "ui/*": ["src/ui/*"],
       "assets/*": ["src/assets/*"],
-      "components/*": ["src/components/*"],
       "features/*": ["src/features/*"],
       "navigation/*": ["src/navigation/*"],
       "resources/*": ["src/resources/*"],
@@ -17,8 +20,7 @@
       "share/*": ["src/share/*"],
       "store/*": ["src/store/*"],
       "utils/*": ["src/utils/*"],
-      "database/*": ["src/database/*"],
-      "libs/*": ["src/libs/*"]
+      "database/*": ["src/database/*"]
     },
     "typeRoots": ["./src/utils/types", "./node_modules/@types"],
   },

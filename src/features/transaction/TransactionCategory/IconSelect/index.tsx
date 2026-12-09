@@ -1,11 +1,11 @@
 import { View } from 'react-native';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import * as transactionCategoryIcon from 'assets/images/transactionCategory';
 import { useNavigation } from '@react-navigation/native';
 import { TransactionCategoryParamProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
-import ImageComponent from 'components/ImageComponent';
-import FlatListComponent from 'components/FlatList';
+import ImageComponent from 'ui/components/ImageComponent';
+import FlatListComponent from 'ui/components/FlatList';
 import styles from './styles';
 
 const IMAGES = Object.entries(transactionCategoryIcon);

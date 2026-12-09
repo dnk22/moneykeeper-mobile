@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { View, ImageBackground } from 'react-native';
 import { FormProvider, useForm } from 'react-hook-form';
-import RNText from 'components/Text';
-import CheckboxComponent from 'components/Checkbox';
-import InputField from 'components/InputField';
-import PressableHaptic from 'components/PressableHaptic';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
+import RNText from 'ui/components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
+import InputField from 'ui/components/InputField';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import { useCustomTheme } from 'resources/theme';
 import { Nexo } from 'iconsax-react-native';
 import { useNavigation } from '@react-navigation/native';

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { SCREEN_HEIGHT } from 'share/dimensions';
+import { SCREEN_HEIGHT } from 'ui/utils/dimensions';
 
 export const styles = StyleSheet.create({
   container: {

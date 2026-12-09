@@ -1,10 +1,10 @@
-import { IconProps } from 'components/SvgIcon/const';
+import type { SvgIconName } from 'ui/components/SvgIcon';
 import { ROUTES } from 'navigation/constants/routes';
 
 interface ISettingsRouteItem {
   link: string;
   name: string;
-  icon: IconProps;
+  icon: SvgIconName;
 }
 export interface ISettingRoutes {
   [key: string]: { key: string; child: ISettingsRouteItem[] };

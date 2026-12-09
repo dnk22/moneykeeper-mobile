@@ -8,14 +8,14 @@ import { ROUTES } from 'navigation/constants/routes';
 import { useCustomTheme } from 'resources/theme';
 import { TTransactions } from 'database/types';
 import { deleteTransactionById } from 'services/api/transactions';
-import { formatNumber } from 'utils/math';
-import { showToast } from 'utils/system';
+import { formatNumber } from 'core/utils/math';
+import { showToast } from 'ui/utils/toast';
 import { TRANSACTION_TYPE } from 'utils/constants';
 import { TransactionHistoryContext } from '../../context';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import SwipeableComponent from 'components/SwipeableComponent';
-import ImageComponent from 'components/ImageComponent';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import SwipeableComponent from 'ui/components/SwipeableComponent';
+import ImageComponent from 'ui/components/ImageComponent';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 function TransactionItem({

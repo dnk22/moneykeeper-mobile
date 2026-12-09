@@ -7,7 +7,7 @@ import { CategoriesModel } from 'database/models';
 import { deleteCategoryById, updateTransactionCategory } from 'services/api/transactionsCategory';
 import { categoriesLocalQuery } from 'database/querying/categories';
 import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 
 function useHook({
   route,

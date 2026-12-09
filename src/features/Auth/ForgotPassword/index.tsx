@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { View, ActivityIndicator } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import styles from './styles';
-import InputField from 'components/InputField';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import PressableScale from 'components/PressableHaptic';
+import InputField from 'ui/components/InputField';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import PressableScale from 'ui/components/PressableHaptic';
 import { Google, Messages1 } from 'iconsax-react-native';
 
 function ForgotPassword() {

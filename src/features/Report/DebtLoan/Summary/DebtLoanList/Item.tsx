@@ -1,25 +1,22 @@
 import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 
 import { ReportParamListProps } from 'navigation/types';
-import {
-  MATERIAL_COLOR,
-  TRANSACTION_CATEGORY_TYPE,
-  TRANSACTION_LEND_BORROW_NAME,
-} from 'utils/constants';
-import { formatNumber } from 'utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
+import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import { formatNumber } from 'core/utils/math';
 import { DebtLoanTypes } from 'utils/types';
 import { ROUTES } from 'navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import styles from './styles';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 
 function Item({ data, index }: { data: DebtLoanTypes; index: number }) {
   const navigation =

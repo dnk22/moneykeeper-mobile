@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
-import PressableHaptic from 'components/PressableHaptic';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import isEqual from 'react-fast-compare';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 type ITabBarProps = {

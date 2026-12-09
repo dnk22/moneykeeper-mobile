@@ -1,7 +1,7 @@
 import { GestureResponderEvent, View } from 'react-native';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { AddSquare } from 'iconsax-react-native';
-import PressableHaptic from 'components/PressableHaptic';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import { useNavigation } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
 import { styles } from '../styles';

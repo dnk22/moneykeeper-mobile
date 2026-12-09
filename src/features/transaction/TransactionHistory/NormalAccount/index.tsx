@@ -1,10 +1,10 @@
 import React, { useLayoutEffect, useState } from 'react';
 import { View } from 'react-native';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
 import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
-import ButtonText from 'navigation/components/ButtonText';
+import ButtonText from 'ui/navigation/ButtonText';
 import { AccountParamListProps } from 'navigation/types';
 import Summary from './Summary';
 import TransactionList from './TransactionList';

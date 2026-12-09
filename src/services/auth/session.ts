@@ -16,7 +16,7 @@ import initializeAppData, {
 import { useAppStore } from 'store/app.store';
 import { InitializationStageError, withInitializationStage } from 'services/initialization/stage';
 import { resetUserState } from 'store/reset-user-state';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import type { TLogin, TRegister } from 'utils/types/auth';
 
 const recoveryMessage = 'Không thể chuẩn bị dữ liệu. Vui lòng thử lại.';

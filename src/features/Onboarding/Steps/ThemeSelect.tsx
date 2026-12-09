@@ -1,8 +1,8 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { GestureResponderEvent, Pressable, View } from 'react-native';
-import Text from 'components/Text';
-import CheckboxComponent from 'components/Checkbox';
-import Switch from 'components/Switch';
+import Text from 'ui/components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
+import Switch from 'ui/components/Switch';
 import FastImage from '@d11/react-native-fast-image';
 import switchTheme from 'react-native-theme-switch-animation';
 import { useCustomTheme } from 'resources/theme';

@@ -1,5 +1,5 @@
 import { TTransactionsCategory } from 'database/types';
-import { normalizeText } from 'utils/algorithm';
+import { normalizeText } from 'core/utils/algorithm';
 
 export function filterAndBuildParentChild({
   data,

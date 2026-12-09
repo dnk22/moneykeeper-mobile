@@ -1,9 +1,9 @@
 import React, { useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import Contact from 'features/common/Contact';
-import InputSelection from 'components/InputSelection';
-import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
-import type FlatListComponent from 'components/FlatList';
+import InputSelection from 'ui/components/InputSelection';
+import BottomSheet, { TrueSheet } from 'ui/components/BottomSheetModal';
+import type FlatListComponent from 'ui/components/FlatList';
 
 function RelatedPersonSelect({
   title,

@@ -3,10 +3,10 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { useFocusEffect } from '@react-navigation/native';
 import debounce from 'lodash/debounce';
 import isEqual from 'lodash/isEqual';
-import InputSelection from 'components/InputSelection';
+import InputSelection from 'ui/components/InputSelection';
 import { TTransactionsCategory } from 'database/types';
 import { TRANSACTION_TYPE } from 'utils/constants';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { categoriesLocalQuery } from 'database/querying/categories';
 
 type CategorySelectProps = {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import InputSelection from 'components/InputSelection';
+import InputSelection from 'ui/components/InputSelection';
 import { useFormContext } from 'react-hook-form';
 import {
   ACCOUNT_CATEGORY_ID,
@@ -7,13 +7,13 @@ import {
   getAccountTypeById,
 } from 'utils/constants/account';
 import { TAccountType } from 'database/types';
-import ModalComponent from 'components/Modal';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
+import ModalComponent from 'ui/components/Modal';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import CheckboxComponent from 'components/Checkbox';
+import RNText from 'ui/components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
 import { useCustomTheme } from 'resources/theme';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import styles from './styles';
 
 const BANK_ACCOUNT_TYPE = [ACCOUNT_CATEGORY_ID.BANK, ACCOUNT_CATEGORY_ID.CREDITCARD];

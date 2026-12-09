@@ -1,7 +1,7 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import HeaderIcon from 'navigation/components/HeaderIcon';
+import HeaderIcon from 'ui/navigation/HeaderIcon';
 import { useCustomTheme } from 'resources/theme';
 import DraggableFlatList, {
   RenderItemParams,
@@ -9,10 +9,10 @@ import DraggableFlatList, {
 } from 'react-native-draggable-flatlist';
 import { WidgetOrderListProps } from '../constants';
 import styles from './styles';
-import CheckboxComponent from 'components/Checkbox';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
-import RNText from 'components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
+import RNText from 'ui/components/Text';
 
 function WidgetSettings({ navigation }: any) {
   const { colors } = useCustomTheme();

@@ -1,12 +1,12 @@
 import { memo } from 'react';
 import { ScrollView, View } from 'react-native';
-import PressableHaptic from 'components/PressableHaptic';
-import ProgressLineChart from 'components/ProgressLineChart';
-import RNText from 'components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import ProgressLineChart from 'ui/components/ProgressLineChart';
+import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
 import { MenuView } from '@react-native-menu/menu';
-import { formatNumber } from 'utils/math';
-import { MATERIAL_COLOR } from 'utils/constants';
+import { formatNumber } from 'core/utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import isEqual from 'react-fast-compare';
 import EmptyData from './components/EmptyData';
 import { useExpenseAndIncomeHook } from './hook';

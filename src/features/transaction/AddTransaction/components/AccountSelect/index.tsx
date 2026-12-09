@@ -4,11 +4,11 @@ import isEqual from 'lodash/isEqual';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useFocusEffect } from '@react-navigation/native';
 import { TAccount } from 'database/types';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import AccountList from './AccountList';
-import InputSelection from 'components/InputSelection';
-import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
-import type FlatListComponent from 'components/FlatList';
+import InputSelection from 'ui/components/InputSelection';
+import BottomSheet, { TrueSheet } from 'ui/components/BottomSheetModal';
+import type FlatListComponent from 'ui/components/FlatList';
 import { accountLocalQuery } from 'database/querying';
 
 type AccountProp = {

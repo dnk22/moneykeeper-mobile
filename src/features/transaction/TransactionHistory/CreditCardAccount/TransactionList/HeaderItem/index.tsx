@@ -1,18 +1,18 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
-import { formatDateStringLocal, formatDayOfTheWeek } from 'utils/date';
+import { formatDateStringLocal, formatDayOfTheWeek } from 'core/utils/date';
 import isArray from 'lodash/isArray';
 import size from 'lodash/size';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { TRANSACTION_TYPE } from 'utils/constants';
 import {
   PARENT_ITEM_TRANSACTION_HEIGHT,
   MARGIN_TOP,
   CHILD_ITEM_TRANSACTION_HEIGHT,
-} from 'share/dimensions';
+} from 'modules/transaction/constants/transaction-history.dimensions';
 import { GroupedTransactionProps } from 'utils/types';
 import TransactionItem from '../TransactionItem';
 import styles from './styles';

@@ -2,11 +2,11 @@ import { View } from 'react-native';
 import { useCallback, useContext, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetPaymentDueCreditCardByAccountId } from 'database/querying';
-import RNText from 'components/Text';
-import { formatNumber } from 'utils/math';
+import RNText from 'ui/components/Text';
+import { formatNumber } from 'core/utils/math';
 import { TransactionHistoryContext } from '../context';
 import { addDays } from 'date-fns';
-import { formatDateLocal } from 'utils/date';
+import { formatDateLocal } from 'core/utils/date';
 import styles from './styles';
 
 function PaymentDue() {

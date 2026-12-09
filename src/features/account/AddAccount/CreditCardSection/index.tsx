@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import StatementModalPicker from './StatementModalPicker';
-import SvgIcon from 'components/SvgIcon';
-import RNText from 'components/Text';
-import SwitchField from 'components/Switch/SwitchField';
+import SvgIcon from 'ui/components/SvgIcon';
+import RNText from 'ui/components/Text';
+import SwitchField from 'ui/components/Switch/SwitchField';
 import Collapsible from 'react-native-collapsible';
 import { useFormContext, useWatch } from 'react-hook-form';
 import Notifications from './Notifications';

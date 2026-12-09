@@ -1,14 +1,14 @@
 import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { FlatList, type FlatListInstance, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import RNText from 'components/Text';
-import BottomSheet, { TrueSheet } from 'components/BottomSheetModal';
-import PressableHaptic from 'components/PressableHaptic';
-import Empty from 'components/Empty';
-import SvgIcon from 'components/SvgIcon';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
+import RNText from 'ui/components/Text';
+import BottomSheet, { TrueSheet } from 'ui/components/BottomSheetModal';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import Empty from 'ui/components/Empty';
+import SvgIcon from 'ui/components/SvgIcon';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 
-import { formatDateLocal } from 'utils/date';
+import { formatDateLocal } from 'core/utils/date';
 import { transactionLocalQuery } from 'database/querying';
 import { generateMonthlyStatements } from 'utils/algorithm';
 import { StatementViewProps } from 'utils/types';

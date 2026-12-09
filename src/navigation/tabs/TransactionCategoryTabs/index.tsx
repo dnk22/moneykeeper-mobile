@@ -7,7 +7,7 @@ import { TransactionCategoryParamProps, TransactionCategoryTabsParams } from 'na
 import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
 import LendAndBorrowTab from 'features/transaction/TransactionCategory/LendAndBorrowTab';
 import ExpenseIncomeTab from 'features/transaction/TransactionCategory/ExpenseIncomeTab';
-import Loading from 'components/Loading';
+import Loading from 'ui/components/Loading';
 
 const TabBar = createMaterialTopTabNavigator<TransactionCategoryTabsParams>();
 

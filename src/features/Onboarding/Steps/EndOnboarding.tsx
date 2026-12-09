@@ -1,7 +1,7 @@
 import { useAuth } from 'services/auth/AuthProvider';
 import { useEffect, useState } from 'react';
 import { View, Dimensions } from 'react-native';
-import Text from 'components/Text';
+import Text from 'ui/components/Text';
 import { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
 import Animated from 'react-native-reanimated';
 import { useCustomTheme } from 'resources/theme';

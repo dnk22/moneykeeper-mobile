@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { Pressable } from 'react-native';
-import CheckboxComponent from 'components/Checkbox';
-import RNText from 'components/Text';
+import CheckboxComponent from 'ui/components/Checkbox';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 interface NotificationOption {

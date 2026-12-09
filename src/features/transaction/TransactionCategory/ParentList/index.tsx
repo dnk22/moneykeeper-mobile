@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import Empty from 'components/Empty';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import FlatListComponent from 'components/FlatList';
-import RNText from 'components/Text';
+import Empty from 'ui/components/Empty';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import FlatListComponent from 'ui/components/FlatList';
+import RNText from 'ui/components/Text';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
 import { TTransactionsCategory } from 'database/types';
 import { TransactionCategoryParamProps } from 'navigation/types';
 import { categoriesLocalQuery } from 'database/querying/categories';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import styles from './styles';
 
 function ParentList() {

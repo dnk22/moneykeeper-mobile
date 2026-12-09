@@ -1,0 +1,14 @@
+component	members	source	line	target	syntax	mode
+R1	4	src/features/transaction/TransactionCategory/ExpenseIncomeTab/ParentItem/index.tsx	11	src/navigation/tabs/TransactionCategoryTabs/index.tsx	import	runtime
+R1	4	src/features/transaction/TransactionCategory/ExpenseIncomeTab/index.tsx	14	src/navigation/tabs/TransactionCategoryTabs/index.tsx	import	runtime
+R1	4	src/features/transaction/TransactionCategory/ExpenseIncomeTab/index.tsx	18	src/features/transaction/TransactionCategory/ExpenseIncomeTab/ParentItem/index.tsx	import	runtime
+R1	4	src/features/transaction/TransactionCategory/LendAndBorrowTab/index.tsx	4	src/features/transaction/TransactionCategory/ExpenseIncomeTab/ParentItem/index.tsx	import	runtime
+R1	4	src/navigation/tabs/TransactionCategoryTabs/index.tsx	8	src/features/transaction/TransactionCategory/LendAndBorrowTab/index.tsx	import	runtime
+R1	4	src/navigation/tabs/TransactionCategoryTabs/index.tsx	9	src/features/transaction/TransactionCategory/ExpenseIncomeTab/index.tsx	import	runtime
+R2	4	src/services/firebase/db/appSettings.ts	4	src/services/firebase/services/database.ts	import	runtime
+R2	4	src/services/firebase/services/auth.ts	44	src/services/firebase/services/user.ts	import	runtime
+R2	4	src/services/firebase/services/auth.ts	46	src/services/firebase/db/appSettings.ts	import	runtime
+R2	4	src/services/firebase/services/database.ts	3	src/services/firebase/services/auth.ts	import	runtime
+R2	4	src/services/firebase/services/user.ts	2	src/services/firebase/services/database.ts	import	runtime
+T1	2	src/database/types.ts	2	src/utils/constants/account.ts	import	type-or-unused-elided
+T1	2	src/utils/constants/account.ts	1	src/database/types.ts	import	type-or-unused-elided

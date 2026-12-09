@@ -1,12 +1,13 @@
 import { useShallow } from 'zustand/react/shallow';
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { memo, useMemo } from 'react';
-import Empty from 'components/Empty';
-import RNText from 'components/Text';
-import FlatListComponent from 'components/FlatList';
+import Empty from 'ui/components/Empty';
+import RNText from 'ui/components/Text';
+import FlatListComponent from 'ui/components/FlatList';
 import { TAccount } from 'database/types';
 import { useCustomTheme } from 'resources/theme';
-import { groupAccountDataByKey, sortDataByKey } from 'utils/algorithm';
+import { groupAccountDataByKey } from 'utils/algorithm';
+import { sortDataByKey } from 'core/utils/algorithm';
 import { MAP_SUBTITLE } from 'features/account/AccountDashboard/constants';
 import isEqual from 'react-fast-compare';
 import AccountItem from './Item';

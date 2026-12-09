@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 import { PieChart as PieChartComponent } from 'react-native-gifted-charts';
-import RNText from 'components/Text';
-import Empty from 'components/Empty';
+import RNText from 'ui/components/Text';
+import Empty from 'ui/components/Empty';
 import { useCustomTheme } from 'resources/theme';
-import { formatNumber } from 'utils/math';
-import { MATERIAL_COLOR } from 'utils/constants';
+import { formatNumber } from 'core/utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import { DebtLoanTypes } from 'utils/types';
 import styles from './styles';
 

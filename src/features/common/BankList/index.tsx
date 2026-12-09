@@ -5,12 +5,12 @@ import { TBank } from 'database/types';
 import { fetchBankList } from 'services/api/banks';
 import { ROUTES } from 'navigation/constants/routes';
 import { BankStackRouteProps } from 'navigation/types';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import InputSearch from 'components/InputSearch';
-import FlatListComponent from 'components/FlatList';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import InputSearch from 'ui/components/InputSearch';
+import FlatListComponent from 'ui/components/FlatList';
+import RNText from 'ui/components/Text';
 import { BANK_TYPE } from 'utils/constants/account';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import styles from './styles';
 
 function BankList() {

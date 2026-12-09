@@ -1,12 +1,12 @@
 import { Alert, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import ModalComponent from 'components/Modal';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import RNText from 'components/Text';
+import ModalComponent from 'ui/components/Modal';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import RNText from 'ui/components/Text';
 import { ROUTES } from 'navigation/constants/routes';
 import { changeAccountStatusById, requestDeleteAccount } from 'services/api/accounts';
 import { TRANSACTION_TYPE } from 'utils/constants';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { TAccount } from 'database/types';
 import { CardEdit, Lock1, Unlock, Math, MoneySend, BagCross } from 'iconsax-react-native';
 import { useCustomTheme } from 'resources/theme';

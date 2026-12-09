@@ -1,8 +1,8 @@
 import { TouchableHighlight } from 'react-native';
 import Animated, { Layout, StretchInX } from 'react-native-reanimated';
 import { useNavigation } from '@react-navigation/native';
-import SvgIcon from 'components/SvgIcon';
-import { SCREEN_WIDTH } from 'share/dimensions';
+import SvgIcon from 'ui/components/SvgIcon';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import { useCustomTheme } from 'resources/theme';
 import styles from './styles';
 

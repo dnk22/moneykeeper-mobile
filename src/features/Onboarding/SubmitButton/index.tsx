@@ -7,9 +7,9 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { styles } from './styles';
-import PressableHaptic from 'components/PressableHaptic';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import { ArrowRight } from 'iconsax-react-native';
-import Text from 'components/Text';
+import Text from 'ui/components/Text';
 
 function SubmitButton({
   step,

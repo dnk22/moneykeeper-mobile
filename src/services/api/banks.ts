@@ -1,7 +1,7 @@
 import { banksLocalQuery } from 'database/querying/banks';
 import { TBank } from 'database/types';
 import { ApiResponse } from 'services/axios';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { TSearchBankParams } from 'utils/types/request.type';
 
 export async function fetchBankList(

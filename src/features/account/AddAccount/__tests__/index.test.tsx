@@ -33,7 +33,7 @@ jest.mock('services/api/banks', () => ({
   })),
 }));
 
-jest.mock('libs/custom-keyboard/useCustomKeyboard', () => ({
+jest.mock('ui/keyboard/useCustomKeyboard', () => ({
   useCustomKeyboard: () => ({ showKeyboard: jest.fn(), hideKeyboard: jest.fn() }),
 }));
 

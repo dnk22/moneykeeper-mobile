@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetDebtLoanStatementSummary } from 'database/querying';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import styles from './styles';
-import ProgressLineChart from 'components/ProgressLineChart';
+import ProgressLineChart from 'ui/components/ProgressLineChart';
 
 function DebtLoanStatement({ isDebt }: { isDebt: boolean }) {
   const { colors } = useCustomTheme();

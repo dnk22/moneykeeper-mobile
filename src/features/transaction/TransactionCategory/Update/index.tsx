@@ -1,11 +1,11 @@
 import React from 'react';
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
-import PressableHaptic from 'components/PressableHaptic';
-import FormAction from 'components/common/FormAction';
-import ImageComponent from 'components/ImageComponent';
-import InputField from 'components/InputField';
-import InputSelection from 'components/InputSelection';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import FormAction from 'ui/components/FormAction';
+import ImageComponent from 'ui/components/ImageComponent';
+import InputField from 'ui/components/InputField';
+import InputSelection from 'ui/components/InputSelection';
 import { TransactionCategoryParamProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 import { FormProvider, useWatch } from 'react-hook-form';

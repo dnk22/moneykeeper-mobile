@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import PressableHaptic from 'components/PressableHaptic';
-import DateTimeModalPicker from 'components/DateTimeModalPicker';
-import RNText from 'components/Text';
-import { formatDateLocal } from 'utils/date';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import DateTimeModalPicker from 'ui/components/DateTimeModalPicker';
+import RNText from 'ui/components/Text';
+import { formatDateLocal } from 'core/utils/date';
 import { Calendar2 } from 'iconsax-react-native';
 import styles from './styles';
 

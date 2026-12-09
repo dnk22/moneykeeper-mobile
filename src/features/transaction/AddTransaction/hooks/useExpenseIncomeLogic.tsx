@@ -4,11 +4,11 @@ import { TTransactions, TTransactionsCategory } from 'database/types';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
 import { TransactionParamListProps } from 'navigation/types';
-import HeaderIcon from 'navigation/components/HeaderIcon';
+import HeaderIcon from 'ui/navigation/HeaderIcon';
 import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
 import { updateTransaction } from 'services/api/transactions';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { INPUT_AMOUNT_COLOR } from '../constant';
 
 export default function useExpenseIncomeHook({ onSubmitSuccess }: { onSubmitSuccess: () => void }) {

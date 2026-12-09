@@ -7,7 +7,7 @@ import { ROUTES } from 'navigation/constants/routes';
 import { TransactionParamListProps } from 'navigation/types';
 import { accountLocalQuery, transactionLocalQuery } from 'database/querying';
 import { deleteTransactionById } from 'services/api/transactions';
-import { showToast } from 'utils/system';
+import { showToast } from 'ui/utils/toast';
 import { useHeaderOption } from './useHeaderOption';
 import { useTransactionParamsSync } from './useTransactionParamsSync';
 import { formatDataDetail } from './utility';

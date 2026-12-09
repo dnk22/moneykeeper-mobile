@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import Empty from 'components/Empty';
+import Empty from 'ui/components/Empty';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetDebtLoanList } from 'database/querying';
 import { DebtLoanTypes } from 'utils/types';

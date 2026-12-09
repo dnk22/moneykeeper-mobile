@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 function ContactItem({

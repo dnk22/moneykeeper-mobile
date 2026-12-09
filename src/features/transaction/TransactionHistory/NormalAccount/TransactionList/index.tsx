@@ -1,6 +1,6 @@
 import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import React, { useCallback, useState } from 'react';
-import VirtualizedListComponent from 'components/VirtualizedList';
+import VirtualizedListComponent from 'ui/components/VirtualizedList';
 import { useFocusEffect } from '@react-navigation/native';
 import { transactionLocalQuery } from 'database/querying';
 import HeaderItem from './HeaderItem';

@@ -1,17 +1,14 @@
 import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import ImageComponent from 'components/ImageComponent';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
+import RNText from 'ui/components/Text';
+import ImageComponent from 'ui/components/ImageComponent';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
 import { useNavigation } from '@react-navigation/native';
-import { formatNumber } from 'utils/math';
-import {
-  MATERIAL_COLOR,
-  TRANSACTION_CATEGORY_TYPE,
-  TRANSACTION_LEND_BORROW_NAME,
-} from 'utils/constants';
+import { formatNumber } from 'core/utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
+import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import { ROUTES } from 'navigation/constants/routes';

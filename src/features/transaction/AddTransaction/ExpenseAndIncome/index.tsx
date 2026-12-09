@@ -1,11 +1,11 @@
 import { memo } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
-import InputField from 'components/InputField';
-import SwitchField from 'components/Switch/SwitchField';
-import FormAction from 'components/common/FormAction';
-import RNText from 'components/Text';
-import InputCalculator from 'components/InputCalculator';
+import InputField from 'ui/components/InputField';
+import SwitchField from 'ui/components/Switch/SwitchField';
+import FormAction from 'ui/components/FormAction';
+import RNText from 'ui/components/Text';
+import InputCalculator from 'ui/components/InputCalculator';
 import isEqual from 'react-fast-compare';
 import { QuoteDownSquare, Map, Stickynote, DirectUp } from 'iconsax-react-native';
 import CategorySelect from '../components/CategorySelect';

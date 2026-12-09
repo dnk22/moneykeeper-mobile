@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import PressableHaptic from 'components/PressableHaptic';
-import ImageComponent from 'components/ImageComponent';
-import RNText from 'components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import ImageComponent from 'ui/components/ImageComponent';
+import RNText from 'ui/components/Text';
 import { ROUTES } from 'navigation/constants/routes';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { useCustomTheme } from 'resources/theme';
 import { LegacyFlatList } from 'react-native-gesture-handler';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';

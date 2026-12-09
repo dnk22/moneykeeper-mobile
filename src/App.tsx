@@ -4,7 +4,7 @@ import AppNavigators from 'navigation/index';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { AuthProvider } from 'services/auth/AuthProvider';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { CustomKeyboardProvider } from 'libs/custom-keyboard/CustomKeyboardProvider';
+import { CustomKeyboardProvider } from 'ui/keyboard/CustomKeyboardProvider';
 
 LogBox.ignoreAllLogs();
 

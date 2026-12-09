@@ -3,17 +3,17 @@ import { View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import PressableHaptic from 'components/PressableHaptic';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
-import { formatNumber } from 'utils/math';
+import { formatNumber } from 'core/utils/math';
 import { AccountParamListProps } from 'navigation/types';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import { AccountContext } from 'features/account/AccountDashboard/context';
 import { TAccount } from 'database/types';
 import { More } from 'iconsax-react-native';
-import ImageComponent from 'components/ImageComponent';
+import ImageComponent from 'ui/components/ImageComponent';
 import styles from './styles';
 
 type ItemProps = {

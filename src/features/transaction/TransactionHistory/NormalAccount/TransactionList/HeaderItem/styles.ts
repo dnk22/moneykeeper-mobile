@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { MARGIN_LEFT, CHILD_ITEM_TRANSACTION_HEIGHT } from 'share/dimensions';
+import { MARGIN_LEFT, CHILD_ITEM_TRANSACTION_HEIGHT } from 'modules/transaction/constants/transaction-history.dimensions';
 
 const styles = StyleSheet.create({
   item: {

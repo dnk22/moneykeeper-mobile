@@ -2,14 +2,14 @@ import React from 'react';
 import { View, SafeAreaView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useCustomTheme } from 'resources/theme';
-import Text from 'components/Text';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import SvgIcon from 'components/SvgIcon';
+import Text from 'ui/components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import SvgIcon from 'ui/components/SvgIcon';
 import { ROUTES } from 'navigation/constants/routes';
 import { useAuth } from 'services/auth/AuthProvider';
 import { settingRoutes } from './constants';
 import styles from './styles';
-import PressableHaptic from 'components/PressableHaptic';
+import PressableHaptic from 'ui/components/PressableHaptic';
 import { Logout } from 'iconsax-react-native';
 
 function Settings() {

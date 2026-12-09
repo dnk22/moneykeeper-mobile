@@ -3,12 +3,12 @@ import { useAuthStore } from 'features/Auth/store/auth.store';
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import CheckboxComponent from 'components/Checkbox';
-import PressableHaptic from 'components/PressableHaptic';
-import ModalComponent from 'components/Modal';
-import RNText from 'components/Text';
-import Switch from 'components/Switch';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import CheckboxComponent from 'ui/components/Checkbox';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import ModalComponent from 'ui/components/Modal';
+import RNText from 'ui/components/Text';
+import Switch from 'ui/components/Switch';
 
 import { appSettingsFb } from 'services/firebase/db/appSettings';
 import { FB_PATH } from 'services/firebase/config';

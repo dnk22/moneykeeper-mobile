@@ -2,10 +2,10 @@ import { useTransactionStore } from 'features/transaction/store/transaction.stor
 import { memo, useRef } from 'react';
 import { Alert, View } from 'react-native';
 import isEqual from 'react-fast-compare';
-import RNText from 'components/Text';
-import SwipeableComponent from 'components/SwipeableComponent';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import ImageComponent from 'components/ImageComponent';
+import RNText from 'ui/components/Text';
+import SwipeableComponent from 'ui/components/SwipeableComponent';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import ImageComponent from 'ui/components/ImageComponent';
 import { useNavigation } from '@react-navigation/native';
 import { AccountParamListProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
@@ -13,8 +13,8 @@ import { ROUTES } from 'navigation/constants/routes';
 import { useCustomTheme } from 'resources/theme';
 import { TTransactions } from 'database/types';
 import { deleteTransactionById } from 'services/api/transactions';
-import { formatNumber } from 'utils/math';
-import { showToast } from 'utils/system';
+import { formatNumber } from 'core/utils/math';
+import { showToast } from 'ui/utils/toast';
 import { TRANSACTION_TYPE } from 'utils/constants';
 import styles from './styles';
 

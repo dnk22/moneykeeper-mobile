@@ -1,8 +1,8 @@
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useMemo } from 'react';
 import { getTotalAmount } from 'utils/algorithm';
-import FlatListComponent from 'components/FlatList';
-import Empty from 'components/Empty';
+import FlatListComponent from 'ui/components/FlatList';
+import Empty from 'ui/components/Empty';
 import AccountSummaryItem from './Item';
 import { dataLevelProps } from '../types';
 

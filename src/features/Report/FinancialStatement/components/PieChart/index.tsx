@@ -2,10 +2,10 @@ import { useFinancialStatementStore } from 'features/Report/FinancialStatement/s
 import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 import { PieChart as PieChartComponent } from 'react-native-gifted-charts';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
-import { formatNumber } from 'utils/math';
-import { MATERIAL_COLOR } from 'utils/constants';
+import { formatNumber } from 'core/utils/math';
+import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import styles from './styles';
 
 function PieChart() {

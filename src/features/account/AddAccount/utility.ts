@@ -1,6 +1,6 @@
 import { TAccount } from 'database/types';
 import { DEFAULT_ACCOUNT_TYPE } from 'utils/constants/account';
-import { formatNumberGroups } from 'utils/math';
+import { formatNumberGroups } from 'core/utils/math';
 
 export const formatDataBeforeSubmit = (data: TAccount) => ({
   ...data,

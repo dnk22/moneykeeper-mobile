@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Button, Pressable, View } from 'react-native';
-import RNText from 'components/Text';
-import DateTimePicker from 'components/DateTimePicker';
-import SvgIcon from 'components/SvgIcon';
-import ModalComponent from 'components/Modal';
+import RNText from 'ui/components/Text';
+import DateTimePicker from 'ui/components/DateTimePicker';
+import SvgIcon from 'ui/components/SvgIcon';
+import ModalComponent from 'ui/components/Modal';
 
 import { Picker } from '@react-native-picker/picker';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from 'utils/constants';
-import { formatDateLocal } from 'utils/date';
+import { formatDateLocal } from 'core/utils/date';
 import styles from './styles';
 
 export type DateProps = { startDate: number | Date; endDate: number | Date };

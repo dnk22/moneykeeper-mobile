@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { SectionListData, TextInput, View } from 'react-native';
-import FlatListComponent from 'components/FlatList';
-import Empty from 'components/Empty';
-import RNText from 'components/Text';
+import FlatListComponent from 'ui/components/FlatList';
+import Empty from 'ui/components/Empty';
+import RNText from 'ui/components/Text';
 import { TAccount } from 'database/types';
 import { Observable } from '@nozbe/watermelondb/utils/rx';
 import { AccountModel } from 'database/models';

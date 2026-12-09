@@ -1,9 +1,9 @@
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import ImageComponent from 'components/ImageComponent';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import { formatNumber } from 'utils/math';
+import RNText from 'ui/components/Text';
+import ImageComponent from 'ui/components/ImageComponent';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import { formatNumber } from 'core/utils/math';
 import { dataLevelProps } from '../types';
 import styles from '../styles';
 

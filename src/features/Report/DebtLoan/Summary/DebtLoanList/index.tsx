@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import debounce from 'lodash/debounce';
-import RNText from 'components/Text';
-import FlatListComponent from 'components/FlatList';
+import RNText from 'ui/components/Text';
+import FlatListComponent from 'ui/components/FlatList';
 import { useCustomTheme } from 'resources/theme';
 import { DebtLoanTypes } from 'utils/types';
 import Item from './Item';
 import styles from './styles';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
 
 function DebtLoanList({ data }: { data: DebtLoanTypes[] }) {
   const { colors } = useCustomTheme();

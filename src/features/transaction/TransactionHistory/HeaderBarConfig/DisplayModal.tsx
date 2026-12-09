@@ -1,10 +1,10 @@
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { View } from 'react-native';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import CheckboxComponent from 'components/Checkbox';
-import SvgIcon from 'components/SvgIcon';
-import ModalComponent from 'components/Modal';
-import RNText from 'components/Text';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import CheckboxComponent from 'ui/components/Checkbox';
+import SvgIcon from 'ui/components/SvgIcon';
+import ModalComponent from 'ui/components/Modal';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 const displaySettings = [

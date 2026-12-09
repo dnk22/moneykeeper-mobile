@@ -3,11 +3,11 @@ import { Alert, GestureResponderEvent, TextInput, View } from 'react-native';
 import { TContact } from 'database/types';
 import { deleteContact, updateContact } from 'services/api/contacts';
 import styles from './styles';
-import PressableHaptic from 'components/PressableHaptic';
-import SvgIcon from 'components/SvgIcon';
-import SwipeableComponent from 'components/SwipeableComponent';
-import TouchableHighlightComponent from 'components/TouchableHighlight';
-import RNText from 'components/Text';
+import PressableHaptic from 'ui/components/PressableHaptic';
+import SvgIcon from 'ui/components/SvgIcon';
+import SwipeableComponent from 'ui/components/SwipeableComponent';
+import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
+import RNText from 'ui/components/Text';
 
 function NormalItem({
   item,

@@ -4,9 +4,9 @@ import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetSummaryAccountById } from 'database/querying';
-import { formatNumber } from 'utils/math';
-import SvgIcon from 'components/SvgIcon';
-import RNText from 'components/Text';
+import { formatNumber } from 'core/utils/math';
+import SvgIcon from 'ui/components/SvgIcon';
+import RNText from 'ui/components/Text';
 import styles from './styles';
 
 function Summary({ accountId }: { accountId: string }) {

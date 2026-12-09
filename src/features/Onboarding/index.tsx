@@ -1,9 +1,9 @@
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import StatusBar from 'components/StatusBar';
+import RNText from 'ui/components/Text';
+import StatusBar from 'ui/components/StatusBar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SceneMap, TabView } from 'react-native-tab-view';
-import { SCREEN_WIDTH } from 'share/dimensions';
+import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import StepIndicator from './StepIndicator';
 import SubmitButton from './SubmitButton';
 import Welcome from './Steps/Welcome';

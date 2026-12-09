@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { useLayoutEffect } from 'react';
 import AccountToolbar from '../components/AccountToolbar';
-import HeaderIconButton from 'navigation/components/HeaderIconButton';
+import HeaderIconButton from 'ui/navigation/HeaderIconButton';
 import { Add } from 'iconsax-react-native';
 import { ROUTES } from 'navigation/constants/routes';
 

@@ -2,11 +2,11 @@ import React from 'react';
 import { View } from 'react-native';
 import { BarChart } from 'react-native-gifted-charts';
 import { useCustomTheme } from 'resources/theme';
-import RNText from 'components/Text';
+import RNText from 'ui/components/Text';
 
 import { TQueryGetExpenseIncomeReportGroupByDate } from 'database/querying';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from 'utils/constants';
-import { formatDateLocal } from 'utils/date';
+import { formatDateLocal } from 'core/utils/date';
 import styles from './styles';
 
 function BarChartComponent({

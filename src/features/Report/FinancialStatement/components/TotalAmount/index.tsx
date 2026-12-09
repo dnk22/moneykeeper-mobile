@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import RNText from 'components/Text';
-import { formatNumber } from 'utils/math';
+import RNText from 'ui/components/Text';
+import { formatNumber } from 'core/utils/math';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
 import { reportLocalQuery } from 'database/querying/report';
