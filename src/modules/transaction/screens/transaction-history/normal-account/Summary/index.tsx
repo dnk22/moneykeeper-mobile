@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
-import { queryGetSummaryAccountById } from 'database/querying';
+import { queryGetSummaryAccountById } from 'modules/report/repositories/local';
 import { formatNumber } from 'core/utils/math';
 import SvgIcon from 'ui/components/SvgIcon';
 import RNText from 'ui/components/Text';

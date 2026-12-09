@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import ExpenseIncomeReport from 'features/Report/ExpenseIncome';
-import HomeReport from 'features/Report';
+import ExpenseIncomeReport from 'modules/report/screens/expense-income';
+import HomeReport from 'modules/report/screens/report-dashboard';
 import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
 import { ReportParamList } from 'navigation/types';

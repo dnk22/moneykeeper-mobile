@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useCallback, useContext, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { queryGetPaymentDueCreditCardByAccountId } from 'database/querying';
+import { queryGetPaymentDueCreditCardByAccountId } from 'modules/report/repositories/local';
 import RNText from 'ui/components/Text';
 import { formatNumber } from 'core/utils/math';
 import { TransactionHistoryContext } from '../context';

@@ -1,0 +1,93 @@
+before	after	action	note
+src/database/querying/report.query.ts	src/modules/report/repositories/local/report.query.ts	MOVE	path/type/naming adjustment
+src/database/querying/report.ts	src/modules/report/repositories/local/report.repository.ts	MOVE	path/type/naming adjustment
+src/features/Dashboard/WidgetSettings/index.tsx	src/modules/dashboard/screens/widget-settings/WidgetSettingsScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Dashboard/WidgetSettings/styles.ts	src/modules/dashboard/screens/widget-settings/styles.ts	MOVE	identical blob
+src/features/Dashboard/Widgets/ExpenseAndIncome/components/EmptyData.tsx	src/modules/dashboard/components/widgets/ExpenseAndIncome/components/EmptyData.tsx	MOVE	identical blob
+src/features/Dashboard/Widgets/ExpenseAndIncome/const.ts	src/modules/dashboard/components/widgets/ExpenseAndIncome/expense-income.constants.ts	MOVE	identical blob
+src/features/Dashboard/Widgets/ExpenseAndIncome/hook.tsx	src/modules/dashboard/components/widgets/ExpenseAndIncome/hooks/useExpenseAndIncome.ts	MOVE	path/type/naming adjustment
+src/features/Dashboard/Widgets/ExpenseAndIncome/index.tsx	src/modules/dashboard/components/widgets/ExpenseAndIncome/index.tsx	MOVE	path/type/naming adjustment
+src/features/Dashboard/Widgets/ExpenseAndIncome/styles.ts	src/modules/dashboard/components/widgets/ExpenseAndIncome/styles.ts	MOVE	identical blob
+src/features/Dashboard/Widgets/FinancialStatement/index.tsx	src/modules/dashboard/components/widgets/FinancialStatement/index.tsx	MOVE	path/type/naming adjustment
+src/features/Dashboard/Widgets/FinancialStatement/styles.ts	src/modules/dashboard/components/widgets/FinancialStatement/styles.ts	MOVE	identical blob
+src/features/Dashboard/Widgets/RecentTransactions/index.tsx	src/modules/dashboard/components/widgets/RecentTransactions/index.tsx	MOVE	identical blob
+src/features/Dashboard/Widgets/RecentTransactions/styles.ts	src/modules/dashboard/components/widgets/RecentTransactions/styles.ts	MOVE	identical blob
+src/features/Dashboard/Widgets/Wallets/DemoAccount.tsx	src/modules/dashboard/components/widgets/Wallets/DemoAccount.tsx	MOVE	identical blob
+src/features/Dashboard/Widgets/Wallets/index.tsx	src/modules/dashboard/components/widgets/Wallets/index.tsx	MOVE	identical blob
+src/features/Dashboard/Widgets/Wallets/styles.ts	src/modules/dashboard/components/widgets/Wallets/styles.ts	MOVE	identical blob
+src/features/Dashboard/constants.ts	src/modules/dashboard/constants/widgets.constants.ts	MOVE	path/type/naming adjustment
+src/features/Dashboard/index.tsx	src/modules/dashboard/screens/dashboard/DashboardScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Dashboard/styles.ts	src/modules/dashboard/screens/dashboard/styles.ts	MOVE	identical blob
+src/features/Report/Card.tsx	src/modules/report/screens/report-dashboard/components/ReportCard.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Detail/DebtLoanItemDetail.tsx	src/modules/report/screens/debt-loan/detail/components/DebtLoanItemDetail.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Detail/index.tsx	src/modules/report/screens/debt-loan/detail/DebtLoanDetailScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Detail/styles.ts	src/modules/report/screens/debt-loan/detail/styles.ts	MOVE	identical blob
+src/features/Report/DebtLoan/Summary/DebtLoanList/Item.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanList/Item.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Summary/DebtLoanList/index.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanList/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Summary/DebtLoanList/styles.ts	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanList/styles.ts	MOVE	identical blob
+src/features/Report/DebtLoan/Summary/DebtLoanStatement/index.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanStatement/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Summary/DebtLoanStatement/styles.ts	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanStatement/styles.ts	MOVE	identical blob
+src/features/Report/DebtLoan/Summary/PieChart/index.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/PieChart/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/Summary/PieChart/styles.ts	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/PieChart/styles.ts	MOVE	identical blob
+src/features/Report/DebtLoan/Summary/index.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/index.tsx	src/modules/report/screens/debt-loan/summary/DebtLoanSummaryScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Report/DebtLoan/styles.ts	src/modules/report/screens/debt-loan/summary/styles.ts	MOVE	identical blob
+src/features/Report/ExpenseIncome/Summary/BarChart/index.tsx	src/modules/report/screens/expense-income/components/Summary/BarChart/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/Summary/BarChart/styles.ts	src/modules/report/screens/expense-income/components/Summary/BarChart/styles.ts	MOVE	identical blob
+src/features/Report/ExpenseIncome/Summary/DateFilter/index.tsx	src/modules/report/screens/expense-income/components/Summary/DateFilter/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/Summary/DateFilter/styles.ts	src/modules/report/screens/expense-income/components/Summary/DateFilter/styles.ts	MOVE	identical blob
+src/features/Report/ExpenseIncome/Summary/Item.tsx	src/modules/report/screens/expense-income/components/Summary/Item.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/Summary/index.tsx	src/modules/report/screens/expense-income/components/Summary/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/SummaryNow/Item.tsx	src/modules/report/screens/expense-income/components/SummaryNow/Item.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/SummaryNow/index.tsx	src/modules/report/screens/expense-income/components/SummaryNow/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/index.tsx	src/modules/report/screens/expense-income/ExpenseIncomeReportScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Report/ExpenseIncome/styles.ts	src/modules/report/screens/expense-income/styles.ts	MOVE	identical blob
+src/features/Report/FinancialStatement/components/CategoryDetail/Detail/Item.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/Detail/Item.tsx	MOVE	identical blob
+src/features/Report/FinancialStatement/components/CategoryDetail/Detail/index.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/Detail/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/components/CategoryDetail/Summary/Item.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/Summary/Item.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/components/CategoryDetail/Summary/index.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/Summary/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/components/CategoryDetail/index.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/components/CategoryDetail/styles.ts	src/modules/report/screens/financial-statement/components/CategoryDetail/styles.ts	MOVE	identical blob
+src/features/Report/FinancialStatement/components/CategoryDetail/types.ts	src/modules/report/screens/financial-statement/components/CategoryDetail/types.ts	MOVE	identical blob
+src/features/Report/FinancialStatement/components/PieChart/index.tsx	src/modules/report/screens/financial-statement/components/PieChart/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/components/PieChart/styles.ts	src/modules/report/screens/financial-statement/components/PieChart/styles.ts	MOVE	identical blob
+src/features/Report/FinancialStatement/components/TotalAmount/index.tsx	src/modules/report/screens/financial-statement/components/TotalAmount/index.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/helper.ts	src/modules/report/screens/financial-statement/utils/financial-statement.ts	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/index.tsx	src/modules/report/screens/financial-statement/FinancialStatementScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/store/financial-statement.store.ts	src/modules/report/store/financial-statement.store.ts	MOVE	path/type/naming adjustment
+src/features/Report/FinancialStatement/styles.ts	src/modules/report/screens/financial-statement/styles.ts	MOVE	identical blob
+src/features/Report/FinancialStatement/types.ts	src/modules/report/types/financial-statement.types.ts	MOVE	identical blob
+src/features/Report/index.tsx	src/modules/report/screens/report-dashboard/ReportDashboardScreen.tsx	MOVE	path/type/naming adjustment
+src/features/Report/styles.ts	src/modules/report/screens/report-dashboard/styles.ts	MOVE	identical blob
+src/features/common/Notifications/index.tsx	src/modules/dashboard/screens/notifications/NotificationsScreen.tsx	MOVE	identical blob
+src/utils/algorithm/index.ts	src/modules/report/utils/report-totals.ts	MOVE	identical blob
+src/utils/types/index.ts	src/modules/report/types/debt-loan.types.ts	MOVE	identical blob
+src/utils/types/request.type.ts	src/modules/report/types/debt-loan-detail.types.ts	MOVE	identical blob
+src/share/dimensions/index.ts	src/modules/dashboard/constants/dashboard.dimensions.ts	MOVE	identical blob
+	src/modules/dashboard/index.ts	ADD	entry or extracted contract
+	src/modules/dashboard/screens/dashboard/index.ts	ADD	entry or extracted contract
+	src/modules/dashboard/screens/notifications/index.ts	ADD	entry or extracted contract
+	src/modules/dashboard/screens/widget-settings/index.ts	ADD	entry or extracted contract
+	src/modules/dashboard/types/widget.types.ts	ADD	entry or extracted contract
+	src/modules/report/__tests__/report-characterization.test.ts	ADD	unexecuted characterization cases
+	src/modules/report/constants/index.ts	ADD	entry or extracted contract
+	src/modules/report/constants/report.constants.ts	ADD	entry or extracted contract
+	src/modules/report/index.ts	ADD	entry or extracted contract
+	src/modules/report/repositories/local/index.ts	ADD	entry or extracted contract
+	src/modules/report/screens/debt-loan/detail/index.ts	ADD	entry or extracted contract
+	src/modules/report/screens/debt-loan/summary/index.ts	ADD	entry or extracted contract
+	src/modules/report/screens/expense-income/index.ts	ADD	entry or extracted contract
+	src/modules/report/screens/financial-statement/index.ts	ADD	entry or extracted contract
+	src/modules/report/screens/report-dashboard/index.ts	ADD	entry or extracted contract
+	src/modules/report/store/index.ts	ADD	entry or extracted contract
+	src/modules/report/types/index.ts	ADD	entry or extracted contract
+src/modules/transaction/screens/transaction-history/credit-card-account/Summary/CurrentBalance.tsx	src/modules/transaction/screens/transaction-history/credit-card-account/Summary/CurrentBalance.tsx	MODIFY	consumer or enum extraction
+src/modules/transaction/screens/transaction-history/credit-card-account/Summary/PaymentDue.tsx	src/modules/transaction/screens/transaction-history/credit-card-account/Summary/PaymentDue.tsx	MODIFY	consumer or enum extraction
+src/modules/transaction/screens/transaction-history/normal-account/Summary/index.tsx	src/modules/transaction/screens/transaction-history/normal-account/Summary/index.tsx	MODIFY	consumer or enum extraction
+src/navigation/stacks/DashboardStack.tsx	src/navigation/stacks/DashboardStack.tsx	MODIFY	consumer or enum extraction
+src/navigation/stacks/ReportStack.tsx	src/navigation/stacks/ReportStack.tsx	MODIFY	consumer or enum extraction
+src/navigation/stacks/SharedStacks/ShareStacksRegistry.tsx	src/navigation/stacks/SharedStacks/ShareStacksRegistry.tsx	MODIFY	consumer or enum extraction
+src/store/reset-user-state.ts	src/store/reset-user-state.ts	MODIFY	consumer or enum extraction
+src/store/state.test.ts	src/store/state.test.ts	MODIFY	consumer or enum extraction
+src/utils/constants/index.ts	src/utils/constants/index.ts	MODIFY	consumer or enum extraction
+src/database/querying/index.tsx		REMOVE	obsolete report-only barrel

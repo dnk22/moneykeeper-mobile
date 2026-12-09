@@ -5,7 +5,7 @@ import { useAuthStore } from 'features/Auth/store/auth.store';
 import { useAccountStore } from 'modules/account/store';
 import { useCategoryStore } from 'modules/category/store';
 import { useTransactionStore } from 'modules/transaction/store';
-import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
+import { useFinancialStatementStore } from 'modules/report/store';
 import { storageService } from 'core/storage';
 import { MMKV_KEY } from 'core/storage/const';
 import { useAppStore } from './app.store';

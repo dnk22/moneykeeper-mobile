@@ -1,0 +1,11 @@
+# Phase 3.5 report parity plan (not executed)
+
+Use the read-only [report probe](report-probe.fixture.js) in the isolated QA simulator seeded by Phase 3.4. The fixture requires the two synthetic marker accounts; it is not intended for normal app data. It does not write records or call Firebase. Preserve one identical database snapshot across the compared installations.
+
+1. On the reviewed Phase 3.4 checkout, copy this fixture to a temporary root entry. Replace only the three Report imports: enum from `./src/utils/constants`, functional queries from `./src/database/querying/report.query`, class singleton from `./src/database/querying/report`. Keep Account and Category imports unchanged.
+2. On Phase 3.5 copy the same fixture without import substitutions. Bundle each isolated entry for iOS and install it into the same disposable Release shell. Verify installed Hermes bytecode and keep the same timezone and local calendar date for relative dashboard range queries.
+3. Capture the JSON after `PHASE35_REPORT_SNAPSHOT` for each version. Compare each functional query with its own baseline and each class method with its own baseline, including array order, exact numbers, dates and errors. Do not compare the two different implementations with each other or classify matching errors as successful queries. Preserve source and destination identifiers, and record any nondeterministic order separately.
+4. Use a synthetic dataset with meaningful debt/loan categories, credit-card periods and report-excluded accounts/transactions for full coverage. The existing Phase 3.4 dataset covers ordinary transactions, transfer, balance and deletion; empty debt and credit-card outputs alone do not establish these behaviors. Extend the isolated fixture identically before both runs, not through user data or remote Firebase. Compare the database snapshot before and after to verify read-only use.
+5. Test the actual production application separately using an authorized development session. Record runtime results and baseline defects; no financial logic correction is authorized in this structural phase.
+
+No actual snapshots, bundle outputs, runtime parity or Jest results were produced during the connector-side implementation.

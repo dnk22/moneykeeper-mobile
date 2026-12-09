@@ -8,10 +8,10 @@ import AddAccount from 'modules/account/screens/add-account';
 import TransactionHistoryNormal from 'modules/transaction/screens/transaction-history/normal-account';
 import TransactionHistoryCreditCard from 'modules/transaction/screens/transaction-history/credit-card-account';
 import AddTransactions from 'modules/transaction/screens/add-transaction';
-import ExpenseIncome from 'features/Report/ExpenseIncome';
-import FinancialStatement from 'features/Report/FinancialStatement';
-import DebtLoanReport from 'features/Report/DebtLoan';
-import DebtLoanDetail from 'features/Report/DebtLoan/Detail';
+import ExpenseIncome from 'modules/report/screens/expense-income';
+import FinancialStatement from 'modules/report/screens/financial-statement';
+import DebtLoanReport from 'modules/report/screens/debt-loan/summary';
+import DebtLoanDetail from 'modules/report/screens/debt-loan/detail';
 import BankNavigation from '../BankStack';
 import TransactionCategoryNavigation from '../TransactionCategoryStack';
 

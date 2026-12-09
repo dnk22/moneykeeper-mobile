@@ -4,8 +4,8 @@ import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
 
 // import route component
-import Dashboard from 'features/Dashboard';
-import Notification from 'features/common/Notifications';
+import Dashboard from 'modules/dashboard/screens/dashboard';
+import Notification from 'modules/dashboard/screens/notifications';
 import SharedScreens from './SharedStacks';
 
 //set up routes
