@@ -14,7 +14,7 @@ import MoreDetail from '../MoreDetail';
 import AccountSelect from '../AccountSelect';
 import RelatedPersonSelect from '../RelatedPersonSelect';
 import Fee from '../Fee';
-import { AddTransactionType } from '../../type';
+import { AddTransactionType } from '../../add-transaction.types';
 import useExpenseIncomeHook from '../../hooks/useExpenseIncomeLogic';
 import styles from '../../styles';
 

@@ -11,7 +11,7 @@ import { TRANSACTION_TYPE } from '../../../constants/transaction.constants';
 import { updateTransaction } from '../../../services/transaction.service';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { showToast } from 'ui/utils/toast';
-import { INPUT_AMOUNT_COLOR } from '../constant';
+import { INPUT_AMOUNT_COLOR } from '../add-transaction.constants';
 
 export default function useExpenseIncomeHook({ onSubmitSuccess }: { onSubmitSuccess: () => void }) {
   const navigation =

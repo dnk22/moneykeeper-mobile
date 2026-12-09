@@ -18,7 +18,7 @@ import { ROUTES } from 'navigation/constants/routes';
 import AccountTypeSection from './components/AccountTypeSection';
 import BankSection from './components/BankSection';
 import CreditCardSection from './components/CreditCardSection';
-import useFormHooks from './hooks/useAccountForm';
+import useAccountForm from './hooks/useAccountForm';
 import styles from './styles';
 
 const ACCOUNT_TYPES_NOT_BANK = [ACCOUNT_CATEGORY_ID.MONEY];
@@ -28,7 +28,7 @@ function AddAccount({ onDeleteAccount }: Pick<AccountScreenActions, 'onDeleteAcc
   const { colors } = useCustomTheme();
 
   const { methods, onFormSubmit, isCreditCard, accountTypeId, onConfirmDeleteAccount } =
-    useFormHooks({
+    useAccountForm({
     onDeleteAccount,
       accountId: params?.accountId,
       accountTypeIdParam: params?.accountTypeId,

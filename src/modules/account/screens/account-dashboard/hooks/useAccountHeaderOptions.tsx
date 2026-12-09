@@ -5,7 +5,7 @@ import HeaderIconButton from 'ui/navigation/HeaderIconButton';
 import { Add } from 'iconsax-react-native';
 import { ROUTES } from 'navigation/constants/routes';
 
-export default function userHeaderOptions({
+export default function useAccountHeaderOptions({
   colors,
   pageIndex,
 }: {

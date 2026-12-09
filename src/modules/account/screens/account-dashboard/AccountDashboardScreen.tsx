@@ -12,7 +12,7 @@ import OverviewCard from './components/OverviewCard';
 import AccountTypeTabs from './components/AccountTypeTabs';
 import useAccountDashboard from './hooks/useAccountDashboard';
 import { accountDashboardStyles as styles } from './styles';
-import userHeaderOptions from './hooks/userHeaderOptions';
+import useAccountHeaderOptions from './hooks/useAccountHeaderOptions';
 import { useCustomTheme } from 'resources/theme';
 
 const ACCOUNT_TYPE_TABS = [ACCOUNT_TYPE_ALL, ...ACCOUNT_TYPE_LIST];
@@ -59,7 +59,7 @@ function AccountDashboard({ actions }: { actions: AccountScreenActions }) {
     onPageSelected,
   } = useAccountDashboard();
 
-  userHeaderOptions({ colors, pageIndex });
+  useAccountHeaderOptions({ colors, pageIndex });
 
   return (
     <AccountContext.Provider

@@ -13,7 +13,7 @@ import AccountSelect from '../AccountSelect';
 import DateTimeSelect from '../DateTimeSelect';
 import CategorySelect from '../CategorySelect';
 import useTransferLogic from '../../hooks/useTransferLogic';
-import { AddTransactionType } from '../../type';
+import { AddTransactionType } from '../../add-transaction.types';
 import styles from '../../styles';
 
 function Adjustment({ params, onSubmitSuccess }: AddTransactionType) {

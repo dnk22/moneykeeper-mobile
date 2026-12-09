@@ -12,7 +12,7 @@ import { showToast } from 'ui/utils/toast';
 import { Alert, Button } from 'react-native';
 import { accountLocalQuery } from '../../../repositories/local/account.repository';
 
-const useFormHooks = ({
+const useAccountForm = ({
   accountId,
   accountTypeIdParam,
   onDeleteAccount,
@@ -137,4 +137,4 @@ const useFormHooks = ({
   };
 };
 
-export default useFormHooks;
+export default useAccountForm;

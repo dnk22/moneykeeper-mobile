@@ -10,7 +10,7 @@ import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 import { TransactionParamListProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
-import { AddTransactionType } from '../type';
+import { AddTransactionType } from '../add-transaction.types';
 
 function useTransferLogic({ params, onSubmitSuccess }: AddTransactionType) {
   const prevCategoryType = useRef<TTransactionsCategory | undefined>(undefined);

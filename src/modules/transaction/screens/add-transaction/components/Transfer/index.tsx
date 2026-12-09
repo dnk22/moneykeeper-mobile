@@ -19,7 +19,7 @@ import MoreDetail from '../MoreDetail';
 import AccountSelect from '../AccountSelect';
 import Fee from '../Fee';
 import DateTimeSelect from '../DateTimeSelect';
-import { AddTransactionType } from '../../type';
+import { AddTransactionType } from '../../add-transaction.types';
 import styles from '../../styles';
 
 function Transfer({ onSubmitSuccess, onDelete }: AddTransactionType) {
