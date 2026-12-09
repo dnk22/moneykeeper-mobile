@@ -1,8 +1,5 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { View } from 'react-native';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { selectTransactionConfig } from 'store/app/app.selector';
-import { updateTransactionConfig } from 'store/app/app.slice';
-import get from 'lodash/get';
 import TouchableHighlightComponent from 'components/TouchableHighlight';
 import CheckboxComponent from 'components/Checkbox';
 import SvgIcon from 'components/SvgIcon';
@@ -15,7 +12,7 @@ const displaySettings = [
   { label: 'Tổng chi trong ngày', key: 'expense' },
   { label: 'Số dư sau mỗi giao dịch', key: 'amount' },
   { label: 'Ghi chú', key: 'description' },
-];
+] as const;
 
 function DisplayModal({
   isVisible,
@@ -24,15 +21,11 @@ function DisplayModal({
   isVisible: boolean;
   onToggleModal: () => void;
 }) {
-  const dispatch = useAppDispatch();
-  const { display } = useAppSelector((state) => selectTransactionConfig(state));
+  const updateSettings = useSettingsStore((state) => state.updateSettings);
+  const { display } = useSettingsStore((state) => state.settings.transactions);
 
-  const updateTransactionViewConfig = (key: string) => {
-    dispatch(
-      updateTransactionConfig({
-        [key]: !get(display, key, false),
-      }),
-    );
+  const updateTransactionViewConfig = (key: keyof typeof display) => {
+    updateSettings({ transactions: { display: { [key]: !display[key] } } });
   };
 
   return (
@@ -59,7 +52,7 @@ function DisplayModal({
             key={item.key}
           >
             <View style={[styles.item, styles.displayItem]}>
-              <CheckboxComponent type="checkbox" disabled check={get(display, item.key, false)} />
+              <CheckboxComponent disabled check={display[item.key]} />
               <RNText fontSize={16}>{item.label}</RNText>
             </View>
           </TouchableHighlightComponent>

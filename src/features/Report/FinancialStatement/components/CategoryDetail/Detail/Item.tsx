@@ -1,3 +1,4 @@
+import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { View } from 'react-native';
 import RNText from 'components/Text';
 import ImageComponent from 'components/ImageComponent';
@@ -12,8 +13,6 @@ import {
   TRANSACTION_LEND_BORROW_NAME,
 } from 'utils/constants';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
-import { useAppSelector } from 'store/index';
-import { selectLendBorrowData } from 'store/transactionCategory/transactionCategory.selector';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import { ROUTES } from 'navigation/constants/routes';
 import { dataLevelProps } from '../types';
@@ -31,7 +30,7 @@ function ItemDetail({
   onActionPress?: (value: dataLevelProps) => void;
 }) {
   const navigation = useNavigation<any>();
-  const lendBorrowData = useAppSelector((state) => selectLendBorrowData(state));
+  const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
 
   const menuData: MenuAction[] = [
     {

@@ -1,3 +1,4 @@
+import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import RNText from 'components/Text';
@@ -12,8 +13,6 @@ import { useCustomTheme } from 'resources/theme';
 import { showToast } from 'utils/system';
 import { ReportParamListProps } from 'navigation/types';
 import { formatDateLocal } from 'utils/date';
-import { useAppSelector } from 'store/index';
-import { selectLendBorrowData } from 'store/transactionCategory/transactionCategory.selector';
 import DebtLoanItemDetail from './DebtLoanItemDetail';
 import styles from './styles';
 import PressableHaptic from 'components/PressableHaptic';
@@ -31,7 +30,7 @@ export default function DebtLoanDetail({
     params: { personName, type },
   } = route;
   const { colors } = useCustomTheme();
-  const lendBorrowData = useAppSelector((state) => selectLendBorrowData(state));
+  const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
   const [data, setData] = useState<{
     original: TGetDebtLoanDetailByPerson[];
     formatted: { data: TGetDebtLoanDetailByPerson[]; date: string }[];

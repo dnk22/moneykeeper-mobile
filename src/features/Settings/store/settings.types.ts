@@ -54,7 +54,8 @@ export type TSettings = {
   categories: {
     orderBy: 'categoryName' | 'lastUseAt' | 'useCount';
     quickSelectBy: 'lastUseAt' | 'useCount';
-    isGridView: boolean;
+    isGridView?: boolean;
+    isMostView: boolean;
   };
 };
 
@@ -63,10 +64,8 @@ export type TonBoardingConfig = {
   report: TSettings['report'];
 };
 
-export type AppStateProps = TSettings & {
-  appLoading: boolean;
-  authState: {
-    isLoggedIn: boolean;
-    isOnboarded: boolean;
-  };
-};
+export type DeepPartial<T> = T extends readonly unknown[]
+  ? T
+  : T extends object
+  ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : T;

@@ -1,7 +1,24 @@
-import { WIDGET_INIT_LIST } from 'features/Dashboard/constants';
 import { ROUTES } from 'navigation/constants/routes';
 import { COLOR_SCHEME } from 'resources/theme/constants';
-import { TSettings } from 'utils/types/store.type';
+import type { TSettings } from './settings.types';
+
+const WIDGET_INIT_LIST = [
+  {
+    label: 'Tổng quan chi tiêu',
+    key: 'expenseAndIncome',
+    isActive: true,
+  },
+  {
+    label: 'Ví của bạn',
+    key: 'wallets',
+    isActive: true,
+  },
+  {
+    label: 'Lịch sử ghi chép',
+    key: 'history',
+    isActive: true,
+  },
+];
 
 const defaultSettings: TSettings = {
   config: {
@@ -47,6 +64,7 @@ const defaultSettings: TSettings = {
   categories: {
     orderBy: 'categoryName',
     isMostView: true,
+    quickSelectBy: 'useCount',
   },
 };
 

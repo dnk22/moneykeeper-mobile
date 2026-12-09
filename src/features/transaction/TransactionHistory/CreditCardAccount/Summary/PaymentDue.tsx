@@ -20,6 +20,7 @@ function PaymentDue() {
 
   useFocusEffect(
     useCallback(() => {
+      if (!statement.startDate || !statement.endDate) return;
       queryGetPaymentDueCreditCardByAccountId({
         accountId,
         startDate: statement.startDate,
@@ -31,6 +32,7 @@ function PaymentDue() {
   );
 
   const paymentDate = () => {
+    if (!statementInfo || !statement.endDate) return '—';
     const date = addDays(new Date(statement.endDate), statementInfo.paymentDate);
     return formatDateLocal(date, 'dd/MM/yyyy - 17:00');
   };

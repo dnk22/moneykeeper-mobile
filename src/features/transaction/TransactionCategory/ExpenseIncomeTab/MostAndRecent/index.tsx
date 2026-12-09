@@ -1,3 +1,6 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { updateCategoriesConfig } from 'features/Settings/store/settings.service';
+import { showToast } from 'utils/system';
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import isEqual from 'react-fast-compare';
@@ -17,21 +20,15 @@ import { TransactionCategoryParamProps } from 'navigation/types';
 import { categoriesLocalQuery } from 'database/querying/categories';
 import { CategoriesModel } from 'database/models';
 import { ArrowRight2 } from 'iconsax-react-native';
-import { updateCategoriesConfig } from 'store/app/app.thunk';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { selectCategoriesConfig } from 'store/app/app.selector';
 import { mapTitle, MENU_DATA, VIEW_OPTION } from './const';
 import styles from './styles';
 
 function MostAndRecent({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
   const { colors } = useCustomTheme();
-  const dispatch = useAppDispatch();
   const { params } = useRoute<any>();
   const navigation = useNavigation<TransactionCategoryParamProps['navigation']>();
 
-  const { quickSelectBy = VIEW_OPTION.useCount } = useAppSelector((state) =>
-    selectCategoriesConfig(state),
-  );
+  const { quickSelectBy = VIEW_OPTION.useCount } = useSettingsStore((state) => state.settings.categories);
   const [data, setData] = useState<CategoriesModel[]>([]);
 
   useFocusEffect(
@@ -48,11 +45,11 @@ function MostAndRecent({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
   );
 
   const onMenuChange = ({ nativeEvent: { event } }: NativeActionEvent) => {
-    dispatch(
-      updateCategoriesConfig({
-        quickSelectBy: event as 'useCount' | 'lastUseAt',
-      }),
-    );
+    if (event === 'useCount' || event === 'lastUseAt') {
+      void updateCategoriesConfig({ quickSelectBy: event }).catch(() => {
+        showToast({ type: 'error', text2: 'Không thể lưu cài đặt danh mục. Vui lòng thử lại.' });
+      });
+    }
   };
 
   const onItemCategoryPress = (category: TTransactionsCategory) => {

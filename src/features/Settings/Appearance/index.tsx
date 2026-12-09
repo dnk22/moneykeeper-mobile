@@ -1,3 +1,5 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { GestureResponderEvent, Image, View } from 'react-native';
 import Text from 'components/Text';
 import Switch from 'components/Switch';
@@ -6,9 +8,6 @@ import PressableHaptic from 'components/PressableHaptic';
 import switchTheme from 'react-native-theme-switch-animation';
 import { useCustomTheme } from 'resources/theme';
 import { light, dark } from 'assets/images/common';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { selectAppearanceConfig } from 'store/app/app.selector';
-import { updateAppearanceConfig } from 'store/app/app.slice';
 import { MenuView } from '@react-native-menu/menu';
 import { COLOR_SCHEME } from 'resources/theme/constants';
 import styles from './styles';
@@ -34,15 +33,18 @@ const colorSchemePickerList = [
 ];
 
 function Appearance() {
-  const { darkMode, auto } = useAppSelector((state) => selectAppearanceConfig(state));
-  const dispatch = useAppDispatch();
+  const { darkMode, auto } = useSettingsStore(useShallow((state) => ({
+    darkMode: state.settings.appearance.darkMode,
+    auto: state.settings.appearance.auto,
+  })));
+  const updateSettings = useSettingsStore((state) => state.updateSettings);
   const { colors } = useCustomTheme();
 
   const onHandleUpdateTheme = (e: GestureResponderEvent, newTheme: any) => {
     const { pageX = 0, pageY = 0 } = e.nativeEvent; // Lấy vị trí trên màn hình
     switchTheme({
       switchThemeFunction: () => {
-        dispatch(updateAppearanceConfig(newTheme));
+        updateSettings({ appearance: newTheme });
       },
       animationConfig: {
         type: newTheme.color ? 'fade' : 'circular',
@@ -92,7 +94,7 @@ function Appearance() {
           <Switch
             value={auto}
             onValueChange={(value) => {
-              dispatch(updateAppearanceConfig({ auto: value }));
+              updateSettings({ appearance: { auto: value } });
             }}
           />
         </View>

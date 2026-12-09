@@ -1,9 +1,8 @@
+import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import React, { useCallback, useState } from 'react';
 import VirtualizedListComponent from 'components/VirtualizedList';
 import { useFocusEffect } from '@react-navigation/native';
 import { transactionLocalQuery } from 'database/querying';
-import { useAppSelector } from 'store/index';
-import { selectRefreshTransactionHistory } from 'store/transactions/transactions.selector';
 import HeaderItem from './HeaderItem';
 
 type TransactionListProps = {
@@ -14,9 +13,7 @@ type DataProps = {
 };
 
 function TransactionList({ accountId }: TransactionListProps) {
-  const refreshTransactionHistory = useAppSelector((state) =>
-    selectRefreshTransactionHistory(state),
-  );
+  const refreshTransactionHistory = useTransactionStore((state) => state.refreshVersion);
   const [data, setData] = useState<DataProps[]>([]);
 
   useFocusEffect(

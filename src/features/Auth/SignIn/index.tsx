@@ -14,48 +14,21 @@ import { TLogin } from 'utils/types/auth';
 import validation from './validation';
 import { useAuth } from 'services/auth/AuthProvider';
 import styles from './styles';
-import { useDispatch } from 'react-redux';
-import { updateAppAuthState, updateAppLoading } from 'store/app/app.slice';
-import initializeAppData from 'services/initialization/helper';
-import { showToast } from 'utils/system';
 
 function SignInScreen() {
-  const dispatch = useDispatch();
   const { appLogin } = useAuth();
   const { colors } = useCustomTheme();
 
   const methods = useForm<TLogin>({
-    // resolver: yupResolver(validation),
+    resolver: yupResolver(validation),
     defaultValues: {
-      email: 'duynk1988@gmail.com',
-      password: '000000',
+      email: '',
+      password: '',
     },
   });
 
-  const onSubmit = async (formData: TLogin) => {
-    dispatch(updateAppLoading(true));
-    try {
-      const { data } = await appLogin(formData);
-      if (data) {
-        if (data.isOnBoard) {
-          await initializeAppData(dispatch);
-        }
-        dispatch(
-          updateAppAuthState({
-            isLoggedIn: true,
-            isOnboarded: data.isOnBoard,
-          }),
-        );
-      }
-    } catch (error) {
-      console.log(error, 'error');
-      showToast({
-        type: 'error',
-        text2: 'Đăng nhập không thành công. Vui lòng thử lại.',
-      });
-    } finally {
-      dispatch(updateAppLoading(false));
-    }
+  const onSubmit = async (data: TLogin) => {
+    await appLogin(data);
   };
 
   const onNavigateToForgotPassword = () => {

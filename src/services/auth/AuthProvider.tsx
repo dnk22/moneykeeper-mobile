@@ -1,140 +1,64 @@
-// AuthContext.js
-import React, { createContext, useState, useEffect } from 'react';
-import { FirebaseAuthTypes } from '@react-native-firebase/auth';
+import React, { createContext, useEffect, useState, type PropsWithChildren } from 'react';
+import { Button, StyleSheet, Text, View } from 'react-native';
 import { LoadingIndicatorContainer } from 'components/Loading';
-import { TLogin, TRegister } from 'utils/types/auth';
-import { AuthResponse, fireBaseAuthService } from 'services/firebase';
-import { showToast } from 'utils/system';
-import { selectAppAuthState } from 'store/app/app.selector';
-import { persistor, RootState } from 'store/index';
-import { useDispatch, useSelector } from 'react-redux';
-import { updateAppAuthState, updateAppLoading } from 'store/app/app.slice';
-import { clearAllData } from 'database/index';
+import { useAuthStore } from 'features/Auth/store/auth.store';
+import { useAppStore } from 'store/app.store';
+import { AuthSession } from './session';
 
-type TFirebaseAuthResponse = AuthResponse<FirebaseAuthTypes.UserCredential>;
-
-export interface AuthContextType {
+type AuthContextType = {
   isLoggedIn: boolean;
-  isOnboarded?: boolean;
-  appLogin: ({ email, password }: TLogin) => Promise<AuthResponse<{ isOnBoard: boolean }>>;
-  appSignup: ({ displayName, email, password }: TRegister) => Promise<TFirebaseAuthResponse>;
-  appLogout: () => Promise<void>;
+  isOnboarded: boolean;
+  appLogin: AuthSession['appLogin'];
+  appSignup: AuthSession['appSignup'];
+  appLogout: AuthSession['appLogout'];
+  completeOnboarding: AuthSession['completeOnboarding'];
+};
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function useAuth() {
+  const context = React.useContext(AuthContext);
+  if (!context) throw new Error('Auth context not initialized');
+  return context;
 }
 
-export const AuthContext = createContext<AuthContextType>({
-  isLoggedIn: false,
-  appLogin: async ({ email, password }: TLogin): Promise<AuthResponse<{ isOnBoard: boolean }>> => {
-    throw new Error('Auth context not initialized');
-  },
-  appSignup: async ({
-    displayName,
-    email,
-    password,
-  }: TRegister): Promise<TFirebaseAuthResponse> => {
-    throw new Error('Auth context not initialized');
-  },
-  appLogout: async (): Promise<void> => {
-    throw new Error('Auth context not initialized');
-  },
-});
+export function AuthProvider({ children }: PropsWithChildren) {
+  const [error, setError] = useState<string | null>(null);
+  const [session] = useState(() => new AuthSession(setError));
+  const status = useAuthStore((state) => state.status);
+  const userId = useAuthStore((state) => state.userId);
+  const onboarding = useAuthStore((state) => state.onboarding);
+  const loading = useAppStore((state) => state.appLoading);
 
-export const useAuth = () => React.useContext(AuthContext);
+  useEffect(session.start, [session]);
 
-export const AuthProvider = ({ children }: any) => {
-  const dispatch = useDispatch();
-  const [isInitializing, setInitializing] = useState(true);
-  const { isLoggedIn, isOnboarded } = useSelector((state: RootState) => selectAppAuthState(state));
-
-  const appLogin = async ({ email, password }: TLogin) => {
-    try {
-      const { data, error } = await fireBaseAuthService.signInWithEmailAndPassword({
-        email,
-        password,
-      });
-      if (error) {
-        showToast({
-          type: 'error',
-          text2: error.message,
-        });
-      }
-      return {
-        data,
-        error,
-      } as AuthResponse<{ isOnBoard: boolean }>;
-    } catch (error) {
-      return error as AuthResponse<{ isOnBoard: boolean }>;
-    }
-  };
-
-  const appSignup = async ({ displayName, email, password }: TRegister) => {
-    dispatch(updateAppLoading(true));
-    try {
-      const { data, error } = await fireBaseAuthService.signUpWithEmailAndPassword({
-        displayName,
-        email,
-        password,
-      });
-      if (error) {
-        showToast({
-          type: 'error',
-          text2: error.message,
-        });
-      }
-      return {
-        data,
-        error,
-      } as TFirebaseAuthResponse;
-    } catch (error) {
-      return error as TFirebaseAuthResponse;
-    } finally {
-      dispatch(updateAppLoading(false));
-    }
-  };
-
-  const appLogout = async () => {
-    dispatch(updateAppLoading(true));
-    try {
-      await persistor.purge();
-      await clearAllData();
-      const { error } = await fireBaseAuthService.signOut();
-      if (error) {
-        showToast({
-          type: 'error',
-          text2: error.message,
-        });
-      }
-    } catch (error) {
-      return error as void;
-    } finally {
-      dispatch(updateAppLoading(false));
-    }
-  };
-
-  // Handle user state changes
-  function onAuthStateChanged(user: any) {
-    if (!user) {
-      dispatch(
-        updateAppAuthState({
-          isLoggedIn: false,
-          isOnboarded: false,
-        }),
-      );
-    }
-    setInitializing(false);
+  if (error) {
+    return (
+      <View style={styles.recovery}>
+        <Text accessibilityRole="alert">{error}</Text>
+        <Button title="Thử lại" onPress={session.retry} disabled={loading} />
+        <Button title="Đăng xuất" onPress={session.appLogout} disabled={loading} />
+      </View>
+    );
   }
+  if (status === 'initializing') return <LoadingIndicatorContainer />;
 
-  useEffect(() => {
-    const subscriber = fireBaseAuthService.onAuthStateChanged(onAuthStateChanged);
-    return subscriber;
-  }, []);
-
-  if (isInitializing) {
-    return <LoadingIndicatorContainer />;
-  }
-
+  const isLoggedIn = status === 'authenticated';
+  const isOnboarded = isLoggedIn && onboarding?.userId === userId && onboarding.isCompleted;
   return (
-    <AuthContext.Provider value={{ isOnboarded, isLoggedIn, appLogin, appSignup, appLogout }}>
+    <AuthContext.Provider value={{
+      isLoggedIn,
+      isOnboarded,
+      appLogin: session.appLogin,
+      appSignup: session.appSignup,
+      appLogout: session.appLogout,
+      completeOnboarding: session.completeOnboarding,
+    }}>
       {children}
     </AuthContext.Provider>
   );
-};
+}
+
+const styles = StyleSheet.create({
+  recovery: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
+});

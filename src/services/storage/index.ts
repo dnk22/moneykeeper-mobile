@@ -27,7 +27,7 @@ class StorageService {
   }
 
   public removeItem(key: string): void {
-    this.storage.delete(key);
+    this.storage.remove(key);
   }
 
   public clearAll(): void {
@@ -36,32 +36,3 @@ class StorageService {
 }
 
 export const storageService = StorageService.getInstance();
-
-export const reduxPersistStorage = {
-  setItem: async (key: string, value: string) => {
-    try {
-      storageService.setItem(key, value);
-      return true;
-    } catch (error) {
-      return false;
-    }
-  },
-  getItem: async (key: string) => {
-    try {
-      const value = storageService.getItem(key);
-      return value ?? null;
-    } catch (error) {
-      return null;
-    }
-  },
-  removeItem: async (key: string) => {
-    try {
-      storageService.removeItem(key);
-    } catch (error) {
-      console.error('Error removing item:', error);
-    }
-  },
-  length: 0,
-  clear: () => {},
-  key: (_index: number) => null,
-};

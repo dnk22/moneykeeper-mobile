@@ -1,3 +1,4 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import isEqual from 'react-fast-compare';
@@ -7,8 +8,6 @@ import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
 import { getCurrentBalanceAllAccount, queryGetAllBalance } from 'database/querying';
 import { formatNumber } from 'utils/math';
-import { useAppDispatch } from 'store/index';
-import { setViewType } from 'features/Report/FinancialStatement/reducer/financialStatement.slice';
 import { ArrowRight2, NotificationBing, Repeat } from 'iconsax-react-native';
 import { styles } from './styles';
 import { ROUTES } from 'navigation/constants/routes';
@@ -17,14 +16,14 @@ import { notifeeService } from 'services/notifications/notifee';
 function FinancialStatement() {
   const { colors } = useCustomTheme();
   const navigation = useNavigation<any>();
-  const dispatch = useAppDispatch();
+  const setViewType = useFinancialStatementStore((state) => state.setViewType);
   const [currentBalance, setCurrentBalance] = useState(0);
   const isFocused = useIsFocused();
 
   useFocusEffect(
     useCallback(() => {
       // clear financial statement when go back to home
-      dispatch(setViewType(true));
+      setViewType(true);
       getCurrentBalanceAllAccount().then((res) => {
         setCurrentBalance(res);
       });

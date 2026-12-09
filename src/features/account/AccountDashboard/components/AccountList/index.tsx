@@ -1,3 +1,5 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { memo, useMemo } from 'react';
 import Empty from 'components/Empty';
 import RNText from 'components/Text';
@@ -5,8 +7,6 @@ import FlatListComponent from 'components/FlatList';
 import { TAccount } from 'database/types';
 import { useCustomTheme } from 'resources/theme';
 import { groupAccountDataByKey, sortDataByKey } from 'utils/algorithm';
-import { selectAccountViewSettings } from 'store/app/app.selector';
-import { useAppSelector } from 'store/index';
 import { MAP_SUBTITLE } from 'features/account/AccountDashboard/constants';
 import isEqual from 'react-fast-compare';
 import AccountItem from './Item';
@@ -22,7 +22,10 @@ function AccountList({
   index: number;
 }) {
   const { colors } = useCustomTheme();
-  const { groupByType, sortByName } = useAppSelector((state) => selectAccountViewSettings(state));
+  const { groupByType, sortByName } = useSettingsStore(useShallow((state) => ({
+    groupByType: state.settings.accounts.groupByType,
+    sortByName: state.settings.accounts.sortByName,
+  })));
   const sortField = useMemo(() => (sortByName ? 'accountName' : 'sortOrder'), [sortByName]);
 
   const accountData = useMemo(() => {

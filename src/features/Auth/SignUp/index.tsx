@@ -13,12 +13,9 @@ import { AuthStackNavigationProps } from 'navigation/types/auth';
 import { TRegister } from 'utils/types/auth';
 import { useAuth } from 'services/auth/AuthProvider';
 import { ROUTES } from 'navigation/constants/routes';
-import { useDispatch } from 'react-redux';
-import { updateAppAuthState } from 'store/app/app.slice';
 import styles from './styles';
 
 function SignUpScreen() {
-  const dispatch = useDispatch();
   const navigation = useNavigation<AuthStackNavigationProps>();
   const { colors } = useCustomTheme();
   const [isAcceptTerm, setAcceptTerm] = useState(true);
@@ -26,22 +23,14 @@ function SignUpScreen() {
 
   const methods = useForm({
     defaultValues: {
-      displayName: 'Khánh Duy',
-      email: 'duynk1988@gmail.com',
-      password: '000000',
+      displayName: '',
+      email: '',
+      password: '',
     },
   });
 
   const onSubmit = async (data: TRegister) => {
-    const { data: response } = await appSignup(data);
-    if (response) {
-      dispatch(
-        updateAppAuthState({
-          isLoggedIn: true,
-          isOnboarded: false,
-        }),
-      );
-    }
+    await appSignup(data);
   };
 
   return (

@@ -1,15 +1,10 @@
+import { useAuth } from 'services/auth/AuthProvider';
 import { useEffect, useState } from 'react';
 import { View, Dimensions } from 'react-native';
 import Text from 'components/Text';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { updateOnboardingSettings } from 'services/api/app';
 import { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
 import Animated from 'react-native-reanimated';
 import { useCustomTheme } from 'resources/theme';
-import { markUserAsOnboarded } from 'services/api/user';
-import { updateAppAuthState } from 'store/app/app.slice';
-import { showToast } from 'utils/system';
-import initializeAppData from 'services/initialization/helper';
 import { commonStyle, endBoardingStyle } from './styles';
 
 const { width } = Dimensions.get('window'); // Lấy chiều rộng màn hình
@@ -52,25 +47,9 @@ function LoadingIndicator({ isCompleted }: { isCompleted: boolean }) {
 
 function EndOnboarding() {
   const { colors } = useCustomTheme();
-  const dispatch = useAppDispatch();
-  const { appearance, report, notification } = useAppSelector((state) => state.appConfig);
+  const { completeOnboarding } = useAuth();
   const [rowStatuses, setRowStatuses] = useState([false, false, false]); // Trạng thái của từng hàng
   const translateXValues = [useSharedValue(width), useSharedValue(width), useSharedValue(width)]; // Giá trị translateX cho từng hàng
-
-  const endOnboarding = async () => {
-    try {
-      await updateOnboardingSettings({ appearance, report, notification });
-      await markUserAsOnboarded();
-      await initializeAppData(dispatch);
-
-      dispatch(updateAppAuthState({ isOnboarded: true }));
-    } catch (error) {
-      showToast({
-        type: 'error',
-        text2: 'Đã có lỗi xảy ra. Hãy thử khởi động lại ứng dụng.',
-      });
-    }
-  };
 
   const startAnimation = async () => {
     for (let i = 0; i < 3; i++) {
@@ -91,7 +70,7 @@ function EndOnboarding() {
   };
 
   useEffect(() => {
-    endOnboarding();
+    void completeOnboarding();
     startAnimation();
   }, []);
 

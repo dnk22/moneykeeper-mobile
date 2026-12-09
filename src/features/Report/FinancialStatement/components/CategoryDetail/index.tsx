@@ -1,10 +1,8 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { SceneMap, TabView } from 'react-native-tab-view';
 import { SCREEN_WIDTH } from 'share/dimensions';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { selectPageView } from '../../reducer/financialStatement.selector';
-import { setPageView } from '../../reducer/financialStatement.slice';
 import Summary from './Summary';
 import Detail from './Detail';
 import styles from './styles';
@@ -15,14 +13,14 @@ const renderScene = SceneMap({
 });
 
 function CategoryDetail() {
-  const dispatch = useAppDispatch();
-  const index = useAppSelector((state) => selectPageView(state));
+  const setPageView = useFinancialStatementStore((state) => state.setPageView);
+  const index = useFinancialStatementStore((state) => state.pageView);
   const [routes] = useState([{ key: 'root' }, { key: 'detail' }]);
   const prevIndex = useRef(0);
 
   const setPageIndex = (page: number) => {
     // if go back to pager 1, delete data lv2 
-    dispatch(setPageView({ page, resetLv2: !!!prevIndex.current }));
+    setPageView({ page, resetLv2: !!!prevIndex.current });
     prevIndex.current = page;
   };
 

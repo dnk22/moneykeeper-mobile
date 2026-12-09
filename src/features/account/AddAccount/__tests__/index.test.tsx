@@ -1,13 +1,11 @@
 import React from 'react';
 import { Alert } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
-import { Provider } from 'react-redux';
 import { NavigationContainer } from '@react-navigation/native';
-import configureStore from 'redux-mock-store';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import AddAccount from '../index';
 
-const mockStore = configureStore([]);
+import { useAppStore } from 'store/app.store';
 const mockNavigation = {
   goBack: jest.fn(),
   canGoBack: () => true,
@@ -35,10 +33,6 @@ jest.mock('services/api/banks', () => ({
   })),
 }));
 
-jest.mock('store/index', () => ({ useAppDispatch: require('react-redux').useDispatch }));
-jest.mock('store/app/app.slice', () => ({
-  updateAppLoading: (payload: boolean) => ({ type: 'appConfig/updateAppLoading', payload }),
-}));
 jest.mock('libs/custom-keyboard/useCustomKeyboard', () => ({
   useCustomKeyboard: () => ({ showKeyboard: jest.fn(), hideKeyboard: jest.fn() }),
 }));
@@ -49,15 +43,9 @@ jest.mock('services/api/accounts', () => ({
 }));
 
 describe('AddAccount Component', () => {
-  let store: ReturnType<typeof mockStore>;
-
   beforeEach(() => {
     mockRoute.params = { accountTypeId: ACCOUNT_CATEGORY_ID.MONEY };
-    store = mockStore({
-      account: {
-        statements: {},
-      },
-    });
+    useAppStore.getState().resetApp();
     jest.clearAllMocks();
   });
 
@@ -65,11 +53,9 @@ describe('AddAccount Component', () => {
 
   const renderComponent = () =>
     render(
-      <Provider store={store}>
-        <NavigationContainer>
-          <AddAccount />
-        </NavigationContainer>
-      </Provider>,
+      <NavigationContainer>
+        <AddAccount />
+      </NavigationContainer>,
     );
 
   it('renders initial form correctly', () => {

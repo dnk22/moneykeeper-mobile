@@ -31,19 +31,22 @@ function StatementPicker({ onChange }: StatementPickerProps) {
   ]);
   const [viewMonth, setViewMonth] = useState<StatementViewProps>(defaultStatement);
 
-  const getAllStatements = () => {
-    transactionLocalQuery.getUniqueTransactionDates(accountId).then((res) => {
-      if (res.length) {
-        const convertDataToRangeDate = generateMonthlyStatements(res, statementInfo.statementDate);
-        setViewStatementList([defaultStatement, ...convertDataToRangeDate]);
-      }
-    });
-  };
-
   useFocusEffect(
     useCallback(() => {
-      getAllStatements();
-    }, [refreshData]),
+      let active = true;
+      if (!statementInfo) {
+        setViewStatementList([defaultStatement]);
+        return;
+      }
+      transactionLocalQuery.getUniqueTransactionDates(accountId).then((res) => {
+        if (!active) return;
+        const statements = res.length ? generateMonthlyStatements(res, statementInfo.statementDate) : [];
+        setViewStatementList([defaultStatement, ...statements]);
+      }).catch(() => {
+        if (active) setViewStatementList([defaultStatement]);
+      });
+      return () => { active = false; };
+    }, [accountId, refreshData, statementInfo]),
   );
 
   useEffect(() => {

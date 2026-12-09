@@ -1,3 +1,4 @@
+import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import RNText from 'components/Text';
@@ -14,8 +15,6 @@ import { ROUTES } from 'navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
-import { useAppSelector } from 'store/index';
-import { selectLendBorrowData } from 'store/transactionCategory/transactionCategory.selector';
 import PressableHaptic from 'components/PressableHaptic';
 import SvgIcon from 'components/SvgIcon';
 import TouchableHighlightComponent from 'components/TouchableHighlight';
@@ -25,7 +24,7 @@ function Item({ data, index }: { data: DebtLoanTypes; index: number }) {
   const navigation =
     useNavigation<ReportParamListProps<typeof ROUTES.DEBT_LOAN_REPORT_DETAIL>['navigation']>();
   const { colors } = useCustomTheme();
-  const lendBorrowData = useAppSelector((state) => selectLendBorrowData(state));
+  const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
 
   const menuData: MenuAction[] = [
     {

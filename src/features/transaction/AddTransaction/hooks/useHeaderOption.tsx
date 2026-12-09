@@ -1,11 +1,10 @@
+import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { useEffect } from 'react';
 import { TransactionParamListProps } from 'navigation/types';
 import { TTransactionType } from 'utils/types/request.type';
 import { ROUTES } from 'navigation/constants/routes';
 import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
 import { getKeyByValue } from 'utils/algorithm';
-import { storageService } from 'services/storage';
-import { MMKV_KEY } from 'services/storage/const';
 import SelectTransactionType from '../components/SelectTransactionType';
 
 interface Props {
@@ -40,7 +39,7 @@ export const useHeaderOption = ({
       setValue('eventName', '');
     }
   };
-  const lendBorrowData = JSON.parse(storageService.getItem(MMKV_KEY.LEND_BORROW_ID) || '{}');
+  const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
 
   const handleOnTransactionTypeSelect = (item: TTransactionType) => {
     setValue('transactionType', item.value);

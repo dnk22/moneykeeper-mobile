@@ -1,14 +1,13 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useMemo } from 'react';
-import { useAppSelector } from 'store/index';
 import { getTotalAmount } from 'utils/algorithm';
 import FlatListComponent from 'components/FlatList';
 import Empty from 'components/Empty';
 import AccountSummaryItem from './Item';
-import { selectDataSummary } from '../../../reducer/financialStatement.selector';
 import { dataLevelProps } from '../types';
 
 function AccountSummary() {
-  const data = useAppSelector((state) => selectDataSummary(state));
+  const data = useFinancialStatementStore((state) => state.dataSummary);
 
   const totalCurrentAccount = useMemo(() => {
     return getTotalAmount(data);

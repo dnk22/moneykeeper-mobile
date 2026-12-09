@@ -6,15 +6,14 @@ import { balanceLocalQuery } from 'database/querying';
 import { TAccount, TTransactions } from 'database/types';
 import { Q } from '@nozbe/watermelondb';
 import size from 'lodash/size';
-import { storageService } from 'services/storage';
-import { MMKV_KEY } from 'services/storage/const';
-import { TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 
 export class Initializer implements TInitializer {
   private dataSource: InitializerDataSource;
+  private assertActive: () => void;
 
   constructor(options: InitializerOptions) {
     this.dataSource = options.dataSource;
+    this.assertActive = options.assertActive;
   }
 
   async initialize(): Promise<void> {
@@ -62,6 +61,7 @@ export class Initializer implements TInitializer {
       );
 
       await database.write(async () => {
+        this.assertActive();
         const batchOperations = [
           ...(await Promise.all(
             uniqueAccounts.map(async (data) => {
@@ -113,6 +113,7 @@ export class Initializer implements TInitializer {
           )),
         ].filter(Boolean);
 
+        this.assertActive();
         await database.batch(...batchOperations);
       });
 
@@ -132,9 +133,11 @@ export class Initializer implements TInitializer {
 
       if (allBalances.length) {
         for (const balance of allBalances) {
+          this.assertActive();
           await balanceLocalQuery.updateBalance(balance);
         }
         for (const account of allBalances) {
+          this.assertActive();
           await balanceLocalQuery.calculateBalanceAccountByDate({
             accountId: account.accountId,
             date: 0,
@@ -161,6 +164,7 @@ export class Initializer implements TInitializer {
       const banksTable = database.collections.get<BankModel>(BANKS);
 
       await database.write(async () => {
+        this.assertActive();
         const batchOperations = await Promise.all(
           banksCollection.map(async (data) => {
             try {
@@ -193,6 +197,7 @@ export class Initializer implements TInitializer {
           }),
         );
 
+        this.assertActive();
         await database.batch(...batchOperations);
       });
     } catch (error: any) {
@@ -214,6 +219,7 @@ export class Initializer implements TInitializer {
       const categoriesTable = database.collections.get<CategoriesModel>(TRANSACTION_CATEGORY);
 
       await database.write(async () => {
+        this.assertActive();
         const batchOperations = await Promise.all(
           categoriesCollection.map(async (data) => {
             try {
@@ -246,17 +252,10 @@ export class Initializer implements TInitializer {
           }),
         );
 
+        this.assertActive();
         await database.batch(...batchOperations);
       });
 
-      // set id lend & borrow vào mmkv sau này dùng cho dễ
-      const lendBorrowIds = categoriesCollection
-        .filter((item) => Object.values(TRANSACTION_LEND_BORROW_NAME).includes(item.categoryName))
-        .reduce((acc, item) => {
-          acc[item.id] = item.categoryName;
-          return acc;
-        }, {} as Record<string, string>);
-      storageService.setItem(MMKV_KEY.LEND_BORROW_ID, JSON.stringify(lendBorrowIds));
     } catch (error: any) {
       throw new Error(`Failed to initialize categories: ${error.message}`);
     }

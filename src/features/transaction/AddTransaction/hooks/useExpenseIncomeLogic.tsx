@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react';
+import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useEffect } from 'react';
 import { TTransactions, TTransactionsCategory } from 'database/types';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
@@ -8,8 +9,6 @@ import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants'
 import { updateTransaction } from 'services/api/transactions';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { showToast } from 'utils/system';
-import { useAppSelector } from 'store/index';
-import { selectLendBorrowData } from 'store/transactionCategory/transactionCategory.selector';
 import { INPUT_AMOUNT_COLOR } from '../constant';
 
 export default function useExpenseIncomeHook({ onSubmitSuccess }: { onSubmitSuccess: () => void }) {
@@ -17,7 +16,7 @@ export default function useExpenseIncomeHook({ onSubmitSuccess }: { onSubmitSucc
     useNavigation<TransactionParamListProps<typeof ROUTES.ADD_TRANSACTION>['navigation']>();
   const { name: routerName } =
     useRoute<TransactionParamListProps<typeof ROUTES.ADD_TRANSACTION>['route']>();
-  const lendBorrowData = useAppSelector((state) => selectLendBorrowData(state));
+  const lendBorrowData = useCategoryStore((state) => state.lendBorrowData);
   const { handleSubmit, setValue, getValues, control } = useFormContext<any>();
 
   const transactionId = useWatch({
@@ -55,10 +54,7 @@ export default function useExpenseIncomeHook({ onSubmitSuccess }: { onSubmitSucc
     ? 'Người cho vay'
     : 'Người vay';
 
-  const isLendBorrowType = useMemo(
-    () => Boolean(lendBorrowData && Object.keys(lendBorrowData).includes(categoryId)),
-    [categoryId],
-  );
+  const isLendBorrowType = Object.hasOwn(lendBorrowData, categoryId);
 
   const onFeeRemove = () => {
     setValue('fee', 0);

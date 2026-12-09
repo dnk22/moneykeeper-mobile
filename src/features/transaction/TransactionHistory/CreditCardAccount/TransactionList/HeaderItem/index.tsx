@@ -1,3 +1,4 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import RNText from 'components/Text';
@@ -13,15 +14,13 @@ import {
   CHILD_ITEM_TRANSACTION_HEIGHT,
 } from 'share/dimensions';
 import { GroupedTransactionProps } from 'utils/types';
-import { useAppSelector } from 'store/index';
-import { selectTransactionConfig } from 'store/app/app.selector';
 import TransactionItem from '../TransactionItem';
 import styles from './styles';
 
 function HeaderItem({ transaction }: { transaction: GroupedTransactionProps }) {
   const { colors } = useCustomTheme();
   const { date, data = [] } = transaction;
-  const { display } = useAppSelector((state) => selectTransactionConfig(state));
+  const { display } = useSettingsStore((state) => state.settings.transactions);
   const formatDate = useCallback((format: string) => formatDateStringLocal(date, format), [date]);
   const transactionLength = size(data);
 

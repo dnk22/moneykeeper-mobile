@@ -1,3 +1,4 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import FlatListComponent from 'components/FlatList';
@@ -5,21 +6,15 @@ import RNText from 'components/Text';
 import { getTotalAmount } from 'utils/algorithm';
 import ItemSettingsModal from 'features/account/AccountDashboard/components/ItemSettingsModal';
 import { TAccount } from 'database/types';
-import { useAppDispatch, useAppSelector } from 'store/index';
 import Item from './Item';
-import { setRefreshData } from '../../../reducer/financialStatement.slice';
-import {
-  selectDataSummary,
-  selectDataDetail,
-} from '../../../reducer/financialStatement.selector';
 import { dataLevelProps } from '../types';
 
 function Detail() {
-  const dispatch = useAppDispatch();
+  const refreshStatement = useFinancialStatementStore((state) => state.refreshStatement);
   const [isShowModal, setIsShowModal] = useState(false);
   const currentAccountPressed = useRef<TAccount | any>(null);
-  const accountSummary = useAppSelector((state) => selectDataSummary(state)) || [];
-  const isItemLevel2Selected = useAppSelector((state) => selectDataDetail(state)) || [];
+  const accountSummary = useFinancialStatementStore((state) => state.dataSummary) || [];
+  const isItemLevel2Selected = useFinancialStatementStore((state) => state.dataDetail) || [];
 
   /** filter data for level2 with accountName selected */
   const dataFormatted = useMemo(() => {
@@ -57,7 +52,7 @@ function Detail() {
   };
 
   const onActionDone = () => {
-    dispatch(setRefreshData());
+    refreshStatement();
   };
 
   return (

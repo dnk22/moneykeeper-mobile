@@ -1,18 +1,16 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCustomTheme } from 'resources/theme';
-import { selectAppearanceConfig } from 'store/app/app.selector';
-import { useSelector } from 'react-redux';
 import isArray from 'lodash/isArray';
-import { RootState } from 'store/index';
 import FinancialStatement from './Widgets/FinancialStatement';
 import { WIDGET_IMPORT_LIST } from './constants';
 import styles from './styles';
 
 function Dashboard() {
   const { colors } = useCustomTheme();
-  const { homeWidgetOrder } = useSelector((state: RootState) => selectAppearanceConfig(state));
+  const homeWidgetOrder = useSettingsStore((state) => state.settings.appearance.homeWidgetOrder);
 
   return (
     <SafeAreaView style={[{ flex: 1, backgroundColor: colors.primary }]} edges={['top']}>

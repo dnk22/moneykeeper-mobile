@@ -1,27 +1,27 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { View } from 'react-native';
 import RNText from 'components/Text';
 import ImageComponent from 'components/ImageComponent';
 import TouchableHighlightComponent from 'components/TouchableHighlight';
 import { formatNumber } from 'utils/math';
-import { useAppDispatch } from 'store/index';
-import { setDataDetailLv2, setPageView } from '../../../reducer/financialStatement.slice';
 import { dataLevelProps } from '../types';
 import styles from '../styles';
 
 function AccountSummaryItem({ item, totalAmount }: { item: dataLevelProps; totalAmount: number }) {
-  const dispatch = useAppDispatch();
+  const setDataDetail = useFinancialStatementStore((state) => state.setDataDetail);
+  const setPageView = useFinancialStatementStore((state) => state.setPageView);
 
   const percent = () => {
     return `${Number(((item.value / totalAmount) * 100).toFixed(2))}%`;
   };
 
-  const setDataDetail = () => {
-    dispatch(setDataDetailLv2(item.accountName || ''));
-    dispatch(setPageView({ page: 1, resetLv2: false }));
+  const openDetail = () => {
+    setDataDetail(item.accountName || '');
+    setPageView({ page: 1, resetLv2: false });
   };
 
   return (
-    <TouchableHighlightComponent onPress={setDataDetail}>
+    <TouchableHighlightComponent onPress={openDetail}>
       <View style={styles.item}>
         <View style={styles.col}>
           <ImageComponent name={item.logo} />

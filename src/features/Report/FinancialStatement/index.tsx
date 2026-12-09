@@ -1,11 +1,10 @@
+import { useAuthStore } from 'features/Auth/store/auth.store';
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import RNSegmentedControl from 'components/SegmentedControl';
 import { useCustomTheme } from 'resources/theme';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { selectRefreshData, selectViewType } from './reducer/financialStatement.selector';
-import { setDataDetailLv1, setViewType } from './reducer/financialStatement.slice';
 import { reportLocalQuery } from 'database/querying/report';
 import { convertDebtLoanData, convertFinancialData } from './helper';
 import PieChart from './components/PieChart';
@@ -15,25 +14,32 @@ import styles from './styles';
 
 function FinanceStatement() {
   const { colors } = useCustomTheme();
-  const dispatch = useAppDispatch();
-  const isOwnedViewType = useAppSelector((state) => selectViewType(state));
-  const isRefreshData = useAppSelector((state) => selectRefreshData(state));
+  const setViewType = useFinancialStatementStore((state) => state.setViewType);
+  const setDataSummary = useFinancialStatementStore((state) => state.setDataSummary);
+  const isOwnedViewType = useFinancialStatementStore((state) => state.isOwnedViewType);
+  const isRefreshData = useFinancialStatementStore((state) => state.refreshData);
 
   useFocusEffect(
     useCallback(() => {
+      const session = useAuthStore.getState();
+      let active = true;
       Promise.all([
         reportLocalQuery.queryAccountStatement({ isDebt: isOwnedViewType }),
         reportLocalQuery.queryGetDebtLoanList({ isDebt: isOwnedViewType }),
       ]).then((res) => {
+        if (!active || session !== useAuthStore.getState()) return;
         const groupData = convertFinancialData(res[0], isOwnedViewType);
         const groupDebtLoan = convertDebtLoanData(res[1], isOwnedViewType);
-        dispatch(setDataDetailLv1([...groupData, ...groupDebtLoan]));
+        setDataSummary([...groupData, ...groupDebtLoan]);
+      }).catch(() => {
+        if (active && session === useAuthStore.getState()) setDataSummary([]);
       });
-    }, [isOwnedViewType, isRefreshData]),
+      return () => { active = false; };
+    }, [isOwnedViewType, isRefreshData, setDataSummary]),
   );
 
   const onChangeViewType = (index: any) => {
-    dispatch(setViewType(!!!index));
+    setViewType(!!!index);
   };
 
   return (

@@ -1,3 +1,4 @@
+import { useAppStore } from 'store/app.store';
 import { useNavigation } from '@react-navigation/native';
 import { TAccount } from 'database/types';
 import { ROUTES } from 'navigation/constants/routes';
@@ -6,11 +7,9 @@ import { useForm, useWatch } from 'react-hook-form';
 import { ACCOUNT_CATEGORY_ID, ADD_ACCOUNT_DEFAULT_VALUES } from 'utils/constants/account';
 import { formatDataBeforeSubmit, formatDataDetail } from './utility';
 import { requestDeleteAccount, requestUpdateAccount } from 'services/api/accounts';
-import { useAppDispatch } from 'store/index';
 import { showToast } from 'utils/system';
 import { Alert, Button } from 'react-native';
 import { accountLocalQuery } from 'database/querying';
-import { updateAppLoading } from 'store/app/app.slice';
 
 const useFormHooks = ({
   accountId,
@@ -20,7 +19,7 @@ const useFormHooks = ({
   accountTypeIdParam?: number;
 }) => {
   const navigation = useNavigation();
-  const dispatch = useAppDispatch();
+  const setAppLoading = useAppStore((state) => state.setAppLoading);
 
   const methods = useForm<TAccount>({
     defaultValues: {
@@ -89,11 +88,10 @@ const useFormHooks = ({
     );
 
   const handleFormSubmit = (data: TAccount) => {
-    dispatch(updateAppLoading(true));
+    setAppLoading(true);
     const requestData = formatDataBeforeSubmit(data);
     requestUpdateAccount(requestData)
       .then(() => {
-        dispatch(updateAppLoading(false));
         goBack();
       })
       .catch((error) => {
@@ -101,7 +99,8 @@ const useFormHooks = ({
           type: 'error',
           text2: 'Vui lòng thử lại.',
         });
-      });
+      })
+      .finally(() => setAppLoading(false));
   };
 
   // Use `setOptions` to update account

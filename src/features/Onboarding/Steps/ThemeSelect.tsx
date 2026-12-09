@@ -1,3 +1,4 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { GestureResponderEvent, Pressable, View } from 'react-native';
 import Text from 'components/Text';
 import CheckboxComponent from 'components/Checkbox';
@@ -5,20 +6,17 @@ import Switch from 'components/Switch';
 import FastImage from '@d11/react-native-fast-image';
 import switchTheme from 'react-native-theme-switch-animation';
 import { useCustomTheme } from 'resources/theme';
-import { TonBoardingConfig } from 'utils/types/store.type';
+import { TonBoardingConfig } from 'features/Settings/store/settings.types';
 import { light, dark } from 'assets/images/common';
-import { useAppDispatch, useAppSelector } from 'store/index';
-import { updateAppearanceConfig } from 'store/app/app.slice';
-import { selectAppearanceConfig } from 'store/app/app.selector';
 import { commonStyle, themeStyles } from './styles';
 
 function ThemeSelect() {
-  const dispatch = useAppDispatch();
+  const updateSettings = useSettingsStore((state) => state.updateSettings);
   const { colors } = useCustomTheme();
-  const { auto, darkMode } = useAppSelector((state) => selectAppearanceConfig(state));
+  const { auto, darkMode } = useSettingsStore((state) => state.settings.appearance);
 
   const onSelectTheme = (config: Partial<TonBoardingConfig['appearance']>) => {
-    dispatch(updateAppearanceConfig(config));
+    updateSettings({ appearance: config });
   };
 
   const onHandleUpdateTheme = (e: GestureResponderEvent, newTheme: any) => {

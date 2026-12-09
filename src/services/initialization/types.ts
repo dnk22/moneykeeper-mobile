@@ -1,8 +1,9 @@
 import { TAccount, TBank, TTransactions, TTransactionsCategory } from 'database/types';
-import { TSettings } from 'utils/types/store.type';
+import { TSettings } from 'features/Settings/store/settings.types';
 
 export interface InitializerOptions {
-  dataSource?: any;
+  dataSource: InitializerDataSource;
+  assertActive: () => void;
 }
 
 export interface TInitializer {

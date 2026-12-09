@@ -1,10 +1,10 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 import BlurScreen from 'features/common/BlurScreen';
 import AppLoading from 'features/common/AppLoading';
 import { useAppTheme } from 'resources/theme';
-import { useAppSelector } from 'store/index';
-import { selectAppearanceConfig } from 'store/app/app.selector';
 import { RootStackParamList } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 import navigation from 'navigation/helpers/navigate';
@@ -22,7 +22,11 @@ import { PortalProvider } from '@gorhom/portal';
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 function AppNavigators() {
-  const { auto, darkMode, color } = useAppSelector((state) => selectAppearanceConfig(state));
+  const { auto, darkMode, color } = useSettingsStore(useShallow((state) => ({
+    auto: state.settings.appearance.auto,
+    darkMode: state.settings.appearance.darkMode,
+    color: state.settings.appearance.color,
+  })));
   const theme = useAppTheme({ auto, darkMode, color });
   const { isLoggedIn, isOnboarded } = useAuth();
 

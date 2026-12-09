@@ -1,20 +1,17 @@
+import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
 import { queryGetSummaryAccountById } from 'database/querying';
 import { formatNumber } from 'utils/math';
-import { useAppSelector } from 'store/index';
-import { selectRefreshTransactionHistory } from 'store/transactions/transactions.selector';
 import SvgIcon from 'components/SvgIcon';
 import RNText from 'components/Text';
 import styles from './styles';
 
 function Summary({ accountId }: { accountId: string }) {
   const { colors } = useCustomTheme();
-  const refreshTransactionHistory = useAppSelector((state) =>
-    selectRefreshTransactionHistory(state),
-  );
+  const refreshTransactionHistory = useTransactionStore((state) => state.refreshVersion);
   const [summary, setSummary] = useState<Record<string, number>>({
     totalIncome: 0,
     totalExpense: 0,

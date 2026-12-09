@@ -1,6 +1,6 @@
 // src/services/user/AppSettings.ts
 import { FB_PATH } from '../config';
-import { TSettings } from 'utils/types/store.type';
+import { TSettings } from 'features/Settings/store/settings.types';
 import { databaseService } from '../services/database';
 
 export class AppSettings {

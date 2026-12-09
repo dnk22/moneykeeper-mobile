@@ -1,3 +1,6 @@
+import { useShallow } from 'zustand/react/shallow';
+import { useAuthStore } from 'features/Auth/store/auth.store';
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import TouchableHighlightComponent from 'components/TouchableHighlight';
@@ -7,9 +10,6 @@ import ModalComponent from 'components/Modal';
 import RNText from 'components/Text';
 import Switch from 'components/Switch';
 
-import { selectAccountViewSettings } from 'store/app/app.selector';
-import { updateAccountViewSettings } from 'store/app/app.slice';
-import { useAppDispatch, useAppSelector } from 'store/index';
 import { appSettingsFb } from 'services/firebase/db/appSettings';
 import { FB_PATH } from 'services/firebase/config';
 import { syncQueueLocalQuery } from 'database/querying';
@@ -20,8 +20,11 @@ import styles from './styles';
 
 function Toolbar({ pageIndex }: { pageIndex: number }) {
   const { colors } = useCustomTheme();
-  const { groupByType, sortByName } = useAppSelector((state) => selectAccountViewSettings(state));
-  const useDispatch = useAppDispatch();
+  const { groupByType, sortByName } = useSettingsStore(useShallow((state) => ({
+    groupByType: state.settings.accounts.groupByType,
+    sortByName: state.settings.accounts.sortByName,
+  })));
+  const updateSettings = useSettingsStore((state) => state.updateSettings);
 
   const [isShowModal, setIsShowModal] = useState(false);
 
@@ -29,14 +32,16 @@ function Toolbar({ pageIndex }: { pageIndex: number }) {
     setIsShowModal(!isShowModal);
   };
 
-  const updateSettings = async (value: { [key: string]: boolean }) => {
-    useDispatch(updateAccountViewSettings(value));
+  const updateAccountSettings = async (value: { [key: string]: boolean }) => {
+    const session = useAuthStore.getState();
+    updateSettings({ accounts: value });
     await appSettingsFb
       .updateSettings({
         path: FB_PATH.SETTINGS_CHILD.ACCOUNTS,
         newSettings: value,
       })
-      .catch(async (error) => {
+      .catch(async () => {
+        if (session !== useAuthStore.getState()) return;
         await syncQueueLocalQuery.updateSyncQueueItem({
           tableName: `${FB_PATH.SETTINGS}/${FB_PATH.SETTINGS_CHILD.ACCOUNTS}`,
           payload: value,
@@ -46,11 +51,11 @@ function Toolbar({ pageIndex }: { pageIndex: number }) {
   };
 
   const onGroupChange = (value: boolean) => {
-    updateSettings({ groupByType: value });
+    void updateAccountSettings({ groupByType: value });
   };
 
   const onSortChange = async (value: boolean) => {
-    await updateSettings({ sortByName: value });
+    await updateAccountSettings({ sortByName: value });
     onToggleModal();
   };
 

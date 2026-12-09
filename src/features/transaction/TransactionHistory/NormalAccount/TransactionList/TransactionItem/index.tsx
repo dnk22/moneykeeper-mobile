@@ -1,3 +1,4 @@
+import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import { memo, useRef } from 'react';
 import { Alert, View } from 'react-native';
 import isEqual from 'react-fast-compare';
@@ -15,8 +16,6 @@ import { deleteTransactionById } from 'services/api/transactions';
 import { formatNumber } from 'utils/math';
 import { showToast } from 'utils/system';
 import { TRANSACTION_TYPE } from 'utils/constants';
-import { useAppDispatch } from 'store/index';
-import { refreshTransactionHistory } from 'store/transactions/transactions.slice';
 import styles from './styles';
 
 function TransactionItem({
@@ -27,7 +26,7 @@ function TransactionItem({
   display: Record<string, boolean>;
 }) {
   const { colors } = useCustomTheme();
-  const dispatch = useAppDispatch();
+  const refreshTransactions = useTransactionStore((state) => state.refreshTransactions);
   const tapPosition = useRef<number>(0);
   const navigation = useNavigation<AccountParamListProps['navigation']>();
 
@@ -42,7 +41,7 @@ function TransactionItem({
       deleteTransactionById(data.id)
         .then(({ success }) => {
           if (success) {
-            dispatch(refreshTransactionHistory());
+            refreshTransactions();
           }
         })
         .catch(({ error }) => {

@@ -38,9 +38,10 @@
  *    - [ ] IP Tracking
  */
 import { FirebaseAuthTypes, getAuth } from '@react-native-firebase/auth';
+import { readSessionData } from '../read-session-data';
 import { TLogin, TRegister } from 'utils/types/auth';
 import { userService } from './user';
-import defaultSettings from 'utils/constants/appSettings';
+import defaultSettings from 'features/Settings/store/settings.defaults';
 import { appSettingsFb } from '../db/appSettings';
 import { FirebaseError, FirebaseResponse } from '../types';
 
@@ -65,6 +66,10 @@ class FireBaseAuthService {
 
   public onAuthStateChanged(callback: (user: FirebaseAuthTypes.User | null) => void): () => void {
     return this.auth.onAuthStateChanged(callback);
+  }
+
+  private assertCurrentUser(uid: string) {
+    if (this.getCurrentUser()?.uid !== uid) throw new FirebaseError('auth/session-changed', 'Session changed');
   }
 
   private getSignUpErrorMessage(errorCode: string): string {
@@ -103,14 +108,17 @@ class FireBaseAuthService {
   public async signInWithEmailAndPassword({
     email,
     password,
-  }: TLogin): Promise<FirebaseResponse<{ isOnBoard: boolean }>> {
+  }: TLogin): Promise<FirebaseResponse<{ isOnBoard: boolean; uid: string }>> {
     try {
-      await this.auth.signInWithEmailAndPassword(email, password);
-      const userProfile = await userService.getUserProfile();
-      if (!userProfile) {
+      const credential = await this.auth.signInWithEmailAndPassword(email, password);
+      const uid = credential.user.uid;
+      this.assertCurrentUser(uid);
+      const userProfile = await readSessionData(userService.getUserProfile());
+      this.assertCurrentUser(uid);
+      if (typeof userProfile?.isOnboarded !== 'boolean') {
         throw new FirebaseError('user-not-found', 'User profile not found');
       }
-      return { data: { isOnBoard: userProfile.isOnboarded }, error: null };
+      return { data: { isOnBoard: userProfile.isOnboarded, uid }, error: null };
     } catch (error: any) {
       return {
         data: null,
@@ -137,19 +145,21 @@ class FireBaseAuthService {
         });
       }
 
+      this.assertCurrentUser(userCredential.user.uid);
+
       // Send email verification
       // await userCredential.user?.sendEmailVerification();
 
       // Create user profile in the database
       await userService.createUserProfile({ email, displayName });
 
+      this.assertCurrentUser(userCredential.user.uid);
+
       // Initialize app settings for the new user
       await appSettingsFb.updateSettings({ newSettings: defaultSettings });
 
       return { data: userCredential, error: null };
     } catch (error: any) {
-      console.log(error,'error');
-      
       return {
         data: null,
         error: new FirebaseError(

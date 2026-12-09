@@ -1,11 +1,12 @@
-import React, { useLayoutEffect, useState } from 'react';
+import type { AccountStatement } from 'features/account/store/account.store';
+import { accountLocalQuery } from 'database/querying';
+import { useAccountStore } from 'features/account/store/account.store';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
 import { ROUTES } from 'navigation/constants/routes';
 import { AccountParamListProps } from 'navigation/types';
 import ButtonText from 'navigation/components/ButtonText';
-import { useAppSelector } from 'store/index';
-import { selectAccountStatementList } from 'store/account/account.selector';
 import { StatementViewProps } from 'utils/types';
 import { TransactionHistoryContext } from './context';
 import Summary from './Summary';
@@ -22,7 +23,28 @@ function CreditCardAccount({
 }: AccountParamListProps<typeof ROUTES.ACCOUNT_CREDIT_CARD_DETAIL>) {
   const { params } = route;
   const { colors } = useCustomTheme();
-  const statementList = useAppSelector((state) => selectAccountStatementList(state));
+  const storedStatement = useAccountStore((state) => state.accountStatementInfo[params.accountId]);
+  const [accountStatement, setAccountStatement] = useState<(AccountStatement & { accountId: string }) | null>(null);
+
+  useEffect(() => {
+    if (storedStatement) return;
+    let active = true;
+    accountLocalQuery.getAccountById(params.accountId).then((account) => {
+      if (active && account && account.creditCardStatementDay > 0) {
+        setAccountStatement({
+          accountId: params.accountId,
+          statementDate: account.creditCardStatementDay,
+          paymentDate: account.creditCardDayAfterStatement,
+        });
+      }
+    }).catch(() => {
+      if (active) setAccountStatement(null);
+    });
+    return () => { active = false; };
+  }, [params.accountId, storedStatement]);
+
+  const statementInfo = storedStatement ??
+    (accountStatement?.accountId === params.accountId ? accountStatement : undefined);
 
   const [refreshData, setRefreshData] = useState<number>(0);
   const [statement, setStatement] = useState<StatementViewProps>({});
@@ -66,7 +88,7 @@ function CreditCardAccount({
           refreshData,
           accountId: params.accountId,
           currentStatement: statement,
-          statementInfo: statementList[params.accountId],
+          statementInfo,
           onRefreshData,
         }}
       >

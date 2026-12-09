@@ -1,23 +1,18 @@
+import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 import { PieChart as PieChartComponent } from 'react-native-gifted-charts';
 import RNText from 'components/Text';
 import { useCustomTheme } from 'resources/theme';
 import { formatNumber } from 'utils/math';
-import { useAppSelector } from 'store/index';
-import {
-  selectDataSummary,
-  selectDataDetail,
-  selectViewType,
-} from '../../reducer/financialStatement.selector';
 import { MATERIAL_COLOR } from 'utils/constants';
 import styles from './styles';
 
 function PieChart() {
   const { colors } = useCustomTheme();
-  const dataSummary = useAppSelector((state) => selectDataSummary(state));
-  const itemDetailSelected = useAppSelector((state) => selectDataDetail(state));
-  const isOwnedViewType = useAppSelector((state) => selectViewType(state));
+  const dataSummary = useFinancialStatementStore((state) => state.dataSummary);
+  const itemDetailSelected = useFinancialStatementStore((state) => state.dataDetail);
+  const isOwnedViewType = useFinancialStatementStore((state) => state.isOwnedViewType);
 
   const dataFocus = useMemo(() => {
     if (itemDetailSelected) {

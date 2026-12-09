@@ -1,3 +1,4 @@
+import { useSettingsStore } from 'features/Settings/store/settings.store';
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import HeaderIcon from 'navigation/components/HeaderIcon';
@@ -6,10 +7,6 @@ import DraggableFlatList, {
   RenderItemParams,
   ScaleDecorator,
 } from 'react-native-draggable-flatlist';
-import { useSelector } from 'react-redux';
-import { selectAppearanceConfig } from 'store/app/app.selector';
-import { useAppDispatch } from 'store/index';
-import { updateAppearanceConfig } from 'store/app/app.slice';
 import { WidgetOrderListProps } from '../constants';
 import styles from './styles';
 import CheckboxComponent from 'components/Checkbox';
@@ -19,12 +16,12 @@ import RNText from 'components/Text';
 
 function WidgetSettings({ navigation }: any) {
   const { colors } = useCustomTheme();
-  const dispatch = useAppDispatch();
-  const { homeWidgetOrder } = useSelector((state) => selectAppearanceConfig(state));
+  const updateSettings = useSettingsStore((state) => state.updateSettings);
+  const homeWidgetOrder = useSettingsStore((state) => state.settings.appearance.homeWidgetOrder);
   const [data, setData] = useState(homeWidgetOrder);
 
   const onSaveSettings = () => {
-    dispatch(updateAppearanceConfig({ homeWidgetOrder: data }));
+    updateSettings({ appearance: { homeWidgetOrder: data } });
     navigation.goBack();
   };
 
