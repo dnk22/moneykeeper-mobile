@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 import BlurScreen from 'features/common/BlurScreen';

@@ -1,5 +1,5 @@
 import { TTransactions } from 'database/types';
-import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
+import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 
 export type GroupedTransactionProps = {
   date: string;

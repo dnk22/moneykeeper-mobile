@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import Contact from 'features/common/Contact';
+import Contact from 'modules/contact/screens/contact-list';
 import InputSelection from 'ui/components/InputSelection';
 import BottomSheet, { TrueSheet } from 'ui/components/BottomSheetModal';
 import type FlatListComponent from 'ui/components/FlatList';

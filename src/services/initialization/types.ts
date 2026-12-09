@@ -1,5 +1,7 @@
-import { TAccount, TBank, TTransactions, TTransactionsCategory } from 'database/types';
-import { TSettings } from 'features/Settings/store/settings.types';
+import { TAccount, TTransactions } from 'database/types';
+import { TBank } from 'modules/bank/types';
+import { TTransactionsCategory } from 'modules/category/types';
+import { TSettings } from 'modules/settings/types';
 
 export interface InitializerOptions {
   dataSource: InitializerDataSource;

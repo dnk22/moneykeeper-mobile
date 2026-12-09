@@ -1,4 +1,4 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { GestureResponderEvent, Pressable, View } from 'react-native';
 import Text from 'ui/components/Text';
 import CheckboxComponent from 'ui/components/Checkbox';
@@ -6,7 +6,7 @@ import Switch from 'ui/components/Switch';
 import FastImage from '@d11/react-native-fast-image';
 import switchTheme from 'react-native-theme-switch-animation';
 import { useCustomTheme } from 'resources/theme';
-import { TonBoardingConfig } from 'features/Settings/store/settings.types';
+import { TonBoardingConfig } from 'modules/settings/types';
 import { light, dark } from 'assets/images/common';
 import { commonStyle, themeStyles } from './styles';
 

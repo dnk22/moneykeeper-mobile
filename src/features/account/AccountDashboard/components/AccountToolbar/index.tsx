@@ -1,6 +1,6 @@
 import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore } from 'features/Auth/store/auth.store';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
@@ -10,7 +10,7 @@ import ModalComponent from 'ui/components/Modal';
 import RNText from 'ui/components/Text';
 import Switch from 'ui/components/Switch';
 
-import { appSettingsFb } from 'services/firebase/db/appSettings';
+import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
 import { FB_PATH } from 'core/firebase/config';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { SyncQueueAction } from 'core/database/models/syncQueue.model';

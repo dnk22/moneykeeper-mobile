@@ -2,7 +2,7 @@ import React from 'react';
 import { act, render, fireEvent, waitFor } from '@testing-library/react-native';
 import { FormProvider, useForm } from 'react-hook-form';
 import { NavigationContainer, useFocusEffect } from '@react-navigation/native';
-import { fetchBankList } from 'services/api/banks';
+import { fetchBankList } from 'modules/bank/services';
 import BankSection from '../BankSection';
 
 const mockNavigation = {
@@ -16,7 +16,7 @@ jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
 }));
 
-jest.mock('services/api/banks', () => ({
+jest.mock('modules/bank/services', () => ({
   fetchBankList: jest.fn(async () => ({
     data: [{ id: '1', icon: 'test-icon', bankName: 'Test Bank' }],
   })),

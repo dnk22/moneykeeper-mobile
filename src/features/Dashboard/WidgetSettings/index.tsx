@@ -1,4 +1,4 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import HeaderIcon from 'ui/navigation/HeaderIcon';

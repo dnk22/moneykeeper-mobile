@@ -3,8 +3,8 @@ import { BankStackParamList } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 
 // import route component
-import BankList from 'features/common/BankList';
-import { BANK_TYPE } from 'utils/constants/account';
+import BankList from 'modules/bank/screens/bank-list';
+import { BANK_TYPE } from 'modules/bank/constants';
 
 //set up routes
 const TransactionStack = createNativeStackNavigator<BankStackParamList>();

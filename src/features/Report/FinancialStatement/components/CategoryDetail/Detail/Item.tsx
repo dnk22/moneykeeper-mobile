@@ -1,4 +1,4 @@
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { View } from 'react-native';
 import RNText from 'ui/components/Text';
 import ImageComponent from 'ui/components/ImageComponent';
@@ -8,7 +8,7 @@ import SvgIcon from 'ui/components/SvgIcon';
 import { useNavigation } from '@react-navigation/native';
 import { formatNumber } from 'core/utils/math';
 import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
-import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 import { ROUTES } from 'navigation/constants/routes';

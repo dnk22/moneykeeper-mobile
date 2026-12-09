@@ -8,11 +8,6 @@ export enum ACCOUNT_CATEGORY_ID {
   EWALLET,
 }
 
-export enum BANK_TYPE {
-  BANK,
-  WALLET,
-  INVESTMENT,
-}
 
 export const ACCOUNT_TYPE_ALL = {
   id: -1,

@@ -1,9 +1,9 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
-import defaults from 'features/Settings/store/settings.defaults';
-import { mergeSettings } from 'features/Settings/store/settings.utils';
+import { useSettingsStore } from 'modules/settings/store';
+import defaults from 'modules/settings/constants/settings.defaults';
+import { mergeSettings } from 'modules/settings/utils';
 import { useAuthStore } from 'features/Auth/store/auth.store';
 import { useAccountStore } from 'features/account/store/account.store';
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { storageService } from 'core/storage';

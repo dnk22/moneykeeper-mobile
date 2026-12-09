@@ -1,4 +1,4 @@
-import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
+import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 
 export type dataLevelProps = {

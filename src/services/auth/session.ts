@@ -3,8 +3,8 @@ import { getProfileRecoveryReason, resolveProfileOnboarding } from 'services/fir
 import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import { clearAllData } from 'core/database/index';
 import { useAuthStore } from 'features/Auth/store/auth.store';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
-import { updateOnboardingSettings } from 'services/api/app';
+import { useSettingsStore } from 'modules/settings/store';
+import { updateOnboardingSettings } from 'modules/settings/services/onboarding-settings.service';
 import { markUserAsOnboarded } from 'services/api/user';
 import { fireBaseAuthService as firebase } from 'services/firebase/services/auth';
 import { userService } from 'services/firebase/services/user';

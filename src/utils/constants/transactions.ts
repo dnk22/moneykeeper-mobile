@@ -1,4 +1,5 @@
-import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 import { TTransactionType } from 'utils/types/request.type';
 
 export const TRANSACTION_TYPE_DATA: TTransactionType[] = [

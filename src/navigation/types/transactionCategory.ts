@@ -1,4 +1,4 @@
-import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
+import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 import { ROUTES } from 'navigation/constants/routes';
 import { RouteProp } from '@react-navigation/native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';

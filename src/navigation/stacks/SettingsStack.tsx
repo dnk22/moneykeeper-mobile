@@ -2,8 +2,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useCustomTheme } from 'resources/theme';
 import { SettingsParamList } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
-import Settings from 'features/Settings';
-import Appearance from 'features/Settings/Appearance';
+import Settings from 'modules/settings/screens/settings';
+import Appearance from 'modules/settings/screens/appearance';
 import CommonStack from './CommonStack';
 import SharedScreens from './SharedStacks';
 

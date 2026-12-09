@@ -1,20 +1,17 @@
-import React, { createContext, useState } from 'react';
+import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native';
 import { ROUTES } from 'navigation/constants/routes';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { useCustomTheme } from 'resources/theme';
 import { TransactionCategoryParamProps, TransactionCategoryTabsParams } from 'navigation/types';
-import { TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
-import LendAndBorrowTab from 'features/transaction/TransactionCategory/LendAndBorrowTab';
-import ExpenseIncomeTab from 'features/transaction/TransactionCategory/ExpenseIncomeTab';
+import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
+import LendAndBorrowTab from 'modules/category/screens/lend-borrow';
+import ExpenseIncomeTab from 'modules/category/screens/expense-income';
 import Loading from 'ui/components/Loading';
+import { CategoryContext } from 'modules/category/context';
 
 const TabBar = createMaterialTopTabNavigator<TransactionCategoryTabsParams>();
 
-export const CategoryContext = createContext<{
-  isEditable: boolean;
-  setUpdateMode: (value: boolean) => void;
-}>({ isEditable: false, setUpdateMode: () => {} });
 
 function TransactionCategoryTabs({
   route,

@@ -1,10 +1,10 @@
 import { AuthSession } from './session';
 import { fireBaseAuthService } from 'services/firebase/services/auth';
 import { userService } from 'services/firebase/services/user';
-import { appSettingsFb } from 'services/firebase/db/appSettings';
-import { updateCategoriesConfig } from 'features/Settings/store/settings.service';
+import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
+import { updateCategoriesConfig } from 'modules/settings/services/settings.service';
 import { useAuthStore } from 'features/Auth/store/auth.store';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { useAppStore } from 'store/app.store';
 import { resetUserState } from 'store/reset-user-state';
 import initializeAppData, {
@@ -37,13 +37,13 @@ jest.mock('services/firebase/services/auth', () => ({
 jest.mock('services/firebase/services/user', () => ({
   userService: { getUserProfile: jest.fn() },
 }));
-jest.mock('services/firebase/db/appSettings', () => ({
+jest.mock('modules/settings/repositories/remote/settings.repository', () => ({
   appSettingsFb: { updateSettings: jest.fn() },
 }));
 jest.mock('core/firebase/config', () => ({
   FB_PATH: { SETTINGS_CHILD: { CATEGORIES: 'categories' } },
 }));
-jest.mock('services/api/app', () => ({
+jest.mock('modules/settings/services/onboarding-settings.service', () => ({
   updateOnboardingSettings: jest.fn(async () => ({ success: true })),
 }));
 jest.mock('services/api/user', () => ({
@@ -274,7 +274,7 @@ it('releases bootstrap loading if an unresolved offline profile read times out',
 });
 
 it('holds Main until onboarding settings, cloud completion and local initialization succeed', async () => {
-  const { updateOnboardingSettings } = jest.requireMock('services/api/app');
+  const { updateOnboardingSettings } = jest.requireMock('modules/settings/services/onboarding-settings.service');
   const { markUserAsOnboarded } = jest.requireMock('services/api/user');
   const steps: string[] = [];
   updateOnboardingSettings.mockImplementation(async () => {

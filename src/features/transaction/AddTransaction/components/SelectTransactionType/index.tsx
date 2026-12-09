@@ -8,7 +8,8 @@ import RNText from 'ui/components/Text';
 import ModalComponent from 'ui/components/Modal';
 import { TRANSACTION_TYPE_DATA } from 'utils/constants/transactions';
 import { TTransactionType } from 'utils/types/request.type';
-import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 import styles from './styles';
 
 type SelectTransactionTypeProps = {

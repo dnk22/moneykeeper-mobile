@@ -1,16 +1,16 @@
 import initializeAppData, { restoreCategoryMapping } from './helper';
 import AppInitService from './index';
-import { categoriesLocalQuery } from 'database/querying/categories';
+import { categoriesLocalQuery } from 'modules/category/repositories/local';
 import { FirebaseDataSource } from 'services/firebase/appInit';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
-import { TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import { useSettingsStore } from 'modules/settings/store';
+import { useCategoryStore } from 'modules/category/store';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => ({ getString: jest.fn(), set: jest.fn(), remove: jest.fn() }),
 }));
 jest.mock('core/database/index', () => ({ database: {} }));
-jest.mock('database/querying/categories', () => ({
+jest.mock('modules/category/repositories/local', () => ({
   categoriesLocalQuery: { getLendBorrowData: jest.fn() },
 }));
 jest.mock('./index', () => ({

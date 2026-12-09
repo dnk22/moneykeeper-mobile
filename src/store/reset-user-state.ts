@@ -1,7 +1,7 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { useAccountStore } from 'features/account/store/account.store';
 import { useAuthStore, type LocalData } from 'features/Auth/store/auth.store';
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { storageService } from 'core/storage';

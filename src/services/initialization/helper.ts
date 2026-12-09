@@ -1,12 +1,12 @@
 import { Q } from '@nozbe/watermelondb';
 import { database } from 'core/database/index';
 import { ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE, TRANSACTION_CATEGORY, TRANSACTIONS } from 'core/database/constants';
-import { categoriesLocalQuery } from 'database/querying/categories';
+import { categoriesLocalQuery } from 'modules/category/repositories/local';
 import { FirebaseDataSource } from 'services/firebase/appInit';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
-import { mergeSettings, withoutPin } from 'features/Settings/store/settings.utils';
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
-import { TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import { useSettingsStore } from 'modules/settings/store';
+import { mergeSettings, withoutPin } from 'modules/settings/utils';
+import { useCategoryStore } from 'modules/category/store';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import AppInitService from './index';
 import { withInitializationStage } from './stage';
 

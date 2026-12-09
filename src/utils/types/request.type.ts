@@ -1,5 +1,5 @@
-import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_TYPE } from 'utils/constants';
-import { BANK_TYPE } from 'utils/constants/account';
+import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 
 export type TGetDebtLoanDetailByPerson = {
   id: string;
@@ -13,11 +13,6 @@ export type TGetDebtLoanDetailByPerson = {
   accountName: string;
 };
 
-//bank
-export type TSearchBankParams = {
-  type?: BANK_TYPE;
-  text?: string;
-};
 
 // transaction
 export type TTransactionType = {

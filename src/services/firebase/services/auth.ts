@@ -42,8 +42,8 @@ import { PROFILE_READ_TIMEOUT_MS, readSessionData } from '../../../core/firebase
 import { resolveProfileOnboarding } from '../profile-onboarding';
 import { TLogin, TRegister } from 'utils/types/auth';
 import { userService } from './user';
-import defaultSettings from 'features/Settings/store/settings.defaults';
-import { appSettingsFb } from '../db/appSettings';
+import defaultSettings from 'modules/settings/constants/settings.defaults';
+import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
 import { FirebaseError, FirebaseResponse } from '../../../core/firebase/types';
 
 class FireBaseAuthService {

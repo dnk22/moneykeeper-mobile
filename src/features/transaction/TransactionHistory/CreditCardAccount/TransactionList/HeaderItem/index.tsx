@@ -1,4 +1,4 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import RNText from 'ui/components/Text';

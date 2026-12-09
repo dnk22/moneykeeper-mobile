@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native';
 import InputSelection from 'ui/components/InputSelection';
-import { ACCOUNT_CATEGORY_ID, BANK_TYPE, getAccountTypeById } from 'utils/constants/account';
+import { ACCOUNT_CATEGORY_ID, getAccountTypeById } from 'utils/constants/account';
+import { BANK_TYPE } from 'modules/bank/constants';
 import { ROUTES } from 'navigation/constants/routes';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { fetchBankList } from 'services/api/banks';
-import { TBank } from 'database/types';
+import { fetchBankList } from 'modules/bank/services';
+import { TBank } from 'modules/bank/types';
 
 function BankSection({ bankIdParam }: { bankIdParam?: string }) {
   const navigation = useNavigation<any>();

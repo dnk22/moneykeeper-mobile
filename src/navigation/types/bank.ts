@@ -1,6 +1,6 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ROUTES } from 'navigation/constants/routes';
-import { BANK_TYPE } from 'utils/constants/account';
+import { BANK_TYPE } from 'modules/bank/constants';
 
 export type BankStackParamList = {
   [ROUTES.BANK_HOME_LIST]: {

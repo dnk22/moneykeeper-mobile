@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow';
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { memo, useMemo } from 'react';
 import Empty from 'ui/components/Empty';
 import RNText from 'ui/components/Text';

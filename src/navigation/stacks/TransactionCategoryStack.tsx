@@ -2,9 +2,9 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ROUTES } from 'navigation/constants/routes';
 import { HEADER_TITLE_FONT_SIZE } from 'resources/theme/constants';
-import UpdateTransactionCategory from 'features/transaction/TransactionCategory/Update';
-import ParentList from 'features/transaction/TransactionCategory/ParentList';
-import IconSelect from 'features/transaction/TransactionCategory/IconSelect';
+import UpdateTransactionCategory from 'modules/category/screens/update-category';
+import ParentList from 'modules/category/screens/parent-list';
+import IconSelect from 'modules/category/screens/icon-select';
 import { TransactionCategoryParams } from 'navigation/types';
 import TransactionCategoryTaBBar from 'navigation/tabs/TransactionCategoryTabs';
 

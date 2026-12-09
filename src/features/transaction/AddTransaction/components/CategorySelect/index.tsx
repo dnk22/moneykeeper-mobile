@@ -4,10 +4,10 @@ import { useFocusEffect } from '@react-navigation/native';
 import debounce from 'lodash/debounce';
 import isEqual from 'lodash/isEqual';
 import InputSelection from 'ui/components/InputSelection';
-import { TTransactionsCategory } from 'database/types';
+import { TTransactionsCategory } from 'modules/category/types';
 import { TRANSACTION_TYPE } from 'utils/constants';
 import { showToast } from 'ui/utils/toast';
-import { categoriesLocalQuery } from 'database/querying/categories';
+import { categoriesLocalQuery } from 'modules/category/repositories/local';
 
 type CategorySelectProps = {
   onPress: (item?: TTransactionsCategory) => void;

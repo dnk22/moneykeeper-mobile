@@ -1,0 +1,136 @@
+before	after	action	note
+src/database/querying/banks.ts	src/modules/bank/repositories/local/bank.repository.ts	MOVE	retarget or scoped extraction
+src/database/querying/categories.ts	src/modules/category/repositories/local/category.repository.ts	MOVE	retarget or scoped extraction
+src/database/querying/contacts.query.ts	src/modules/contact/repositories/local/contact.repository.ts	MOVE	identical blob
+src/features/Settings/Appearance/index.tsx	src/modules/settings/screens/appearance/AppearanceScreen.tsx	MOVE	retarget or scoped extraction
+src/features/Settings/Appearance/styles.ts	src/modules/settings/screens/appearance/styles.ts	MOVE	identical blob
+src/features/Settings/constants.ts	src/modules/settings/constants/settings.constants.ts	MOVE	identical blob
+src/features/Settings/index.tsx	src/modules/settings/screens/settings/SettingsScreen.tsx	MOVE	retarget or scoped extraction
+src/features/Settings/store/settings.defaults.ts	src/modules/settings/constants/settings.defaults.ts	MOVE	retarget or scoped extraction
+src/features/Settings/store/settings.service.ts	src/modules/settings/services/settings.service.ts	MOVE	retarget or scoped extraction
+src/features/Settings/store/settings.store.ts	src/modules/settings/store/settings.store.ts	MOVE	retarget or scoped extraction
+src/features/Settings/store/settings.types.ts	src/modules/settings/types/settings.types.ts	MOVE	identical blob
+src/features/Settings/store/settings.utils.ts	src/modules/settings/utils/settings.utils.ts	MOVE	retarget or scoped extraction
+src/features/Settings/styles.ts	src/modules/settings/screens/settings/styles.ts	MOVE	identical blob
+src/features/common/BankList/index.tsx	src/modules/bank/screens/bank-list/BankListScreen.tsx	MOVE	retarget or scoped extraction
+src/features/common/BankList/styles.ts	src/modules/bank/screens/bank-list/styles.ts	MOVE	identical blob
+src/features/common/Contact/ContactItem.tsx	src/modules/contact/screens/contact-list/ContactItem.tsx	MOVE	identical blob
+src/features/common/Contact/Item.tsx	src/modules/contact/screens/contact-list/Item.tsx	MOVE	retarget or scoped extraction
+src/features/common/Contact/index.tsx	src/modules/contact/screens/contact-list/ContactListScreen.tsx	MOVE	retarget or scoped extraction
+src/features/common/Contact/styles.ts	src/modules/contact/screens/contact-list/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/MostAndRecent/const.ts	src/modules/category/screens/expense-income/components/MostAndRecent/const.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/MostAndRecent/index.tsx	src/modules/category/screens/expense-income/components/MostAndRecent/index.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/MostAndRecent/styles.ts	src/modules/category/screens/expense-income/components/MostAndRecent/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/ParentItem/index.tsx	src/modules/category/components/ParentItem/index.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/ParentItem/styles.ts	src/modules/category/components/ParentItem/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/helpter.ts	src/modules/category/screens/expense-income/utils/category-tree.ts	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/index.tsx	src/modules/category/screens/expense-income/ExpenseIncomeCategoryScreen.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ExpenseIncomeTab/styles.ts	src/modules/category/screens/expense-income/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/IconSelect/index.tsx	src/modules/category/screens/icon-select/CategoryIconSelectScreen.tsx	MOVE	identical blob
+src/features/transaction/TransactionCategory/IconSelect/styles.ts	src/modules/category/screens/icon-select/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/LendAndBorrowTab/index.tsx	src/modules/category/screens/lend-borrow/LendBorrowCategoryScreen.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ParentList/index.tsx	src/modules/category/screens/parent-list/ParentCategoryListScreen.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/ParentList/styles.ts	src/modules/category/screens/parent-list/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/Update/hook.ts	src/modules/category/screens/update-category/hooks/useCategoryForm.ts	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/Update/index.tsx	src/modules/category/screens/update-category/UpdateCategoryScreen.tsx	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/Update/styles.ts	src/modules/category/screens/update-category/styles.ts	MOVE	identical blob
+src/features/transaction/TransactionCategory/constants.config.ts	src/modules/category/constants/category-ui.constants.ts	MOVE	retarget or scoped extraction
+src/features/transaction/TransactionCategory/store/category.store.ts	src/modules/category/store/category.store.ts	MOVE	identical blob
+src/navigation/components/CategoryHeaderRight.tsx	src/modules/category/components/CategoryHeaderRight.tsx	MOVE	identical blob
+src/services/api/app.ts	src/modules/settings/services/onboarding-settings.service.ts	MOVE	retarget or scoped extraction
+src/services/api/banks.ts	src/modules/bank/services/bank.service.ts	MOVE	retarget or scoped extraction
+src/services/api/contacts.ts	src/modules/contact/services/contact.service.ts	MOVE	retarget or scoped extraction
+src/services/api/transactionsCategory/index.ts	src/modules/category/services/category.service.ts	MOVE	retarget or scoped extraction
+src/services/firebase/db/appSettings.ts	src/modules/settings/repositories/remote/settings.repository.ts	MOVE	retarget or scoped extraction
+src/services/firebase/db/categories.ts	src/modules/category/repositories/remote/category.repository.ts	MOVE	retarget or scoped extraction
+src/utils/data/transactionCategory.default.ts	src/modules/category/data/transaction-category.default.ts	MOVE	retarget or scoped extraction
+	src/core/firebase/payload.ts	ADD	extracted contract or entry
+src/database/querying/index.tsx	src/database/querying/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/database/querying/report.query.ts	src/database/querying/report.query.ts	MODIFY	consumer retarget or mixed-source extraction
+src/database/querying/report.ts	src/database/querying/report.ts	MODIFY	consumer retarget or mixed-source extraction
+src/database/querying/transactions.ts	src/database/querying/transactions.ts	MODIFY	consumer retarget or mixed-source extraction
+src/database/types.ts	src/database/types.ts	MODIFY	consumer retarget or mixed-source extraction
+src/features/Dashboard/WidgetSettings/index.tsx	src/features/Dashboard/WidgetSettings/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Dashboard/index.tsx	src/features/Dashboard/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Onboarding/Steps/ThemeSelect.tsx	src/features/Onboarding/Steps/ThemeSelect.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Report/DebtLoan/Detail/index.tsx	src/features/Report/DebtLoan/Detail/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Report/DebtLoan/Summary/DebtLoanList/Item.tsx	src/features/Report/DebtLoan/Summary/DebtLoanList/Item.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Report/FinancialStatement/components/CategoryDetail/Detail/Item.tsx	src/features/Report/FinancialStatement/components/CategoryDetail/Detail/Item.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/Report/FinancialStatement/components/CategoryDetail/types.ts	src/features/Report/FinancialStatement/components/CategoryDetail/types.ts	MODIFY	consumer retarget or mixed-source extraction
+src/features/Report/FinancialStatement/types.ts	src/features/Report/FinancialStatement/types.ts	MODIFY	consumer retarget or mixed-source extraction
+src/features/account/AccountDashboard/components/AccountList/index.tsx	src/features/account/AccountDashboard/components/AccountList/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/account/AccountDashboard/components/AccountToolbar/index.tsx	src/features/account/AccountDashboard/components/AccountToolbar/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/account/AddAccount/BankSection/index.tsx	src/features/account/AddAccount/BankSection/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/account/AddAccount/__tests__/BankSection.test.tsx	src/features/account/AddAccount/__tests__/BankSection.test.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/account/AddAccount/__tests__/index.test.tsx	src/features/account/AddAccount/__tests__/index.test.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/components/CategorySelect/index.tsx	src/features/transaction/AddTransaction/components/CategorySelect/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/components/RelatedPersonSelect/index.tsx	src/features/transaction/AddTransaction/components/RelatedPersonSelect/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/components/SelectTransactionType/index.tsx	src/features/transaction/AddTransaction/components/SelectTransactionType/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/hooks/useExpenseIncomeLogic.tsx	src/features/transaction/AddTransaction/hooks/useExpenseIncomeLogic.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/hooks/useHeaderOption.tsx	src/features/transaction/AddTransaction/hooks/useHeaderOption.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/AddTransaction/hooks/useTransferLogic.tsx	src/features/transaction/AddTransaction/hooks/useTransferLogic.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/TransactionHistory/CreditCardAccount/TransactionList/HeaderItem/index.tsx	src/features/transaction/TransactionHistory/CreditCardAccount/TransactionList/HeaderItem/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/TransactionHistory/HeaderBarConfig/DisplayModal.tsx	src/features/transaction/TransactionHistory/HeaderBarConfig/DisplayModal.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/features/transaction/TransactionHistory/NormalAccount/TransactionList/HeaderItem/index.tsx	src/features/transaction/TransactionHistory/NormalAccount/TransactionList/HeaderItem/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+	src/modules/bank/constants/bank.constants.ts	ADD	extracted contract or entry
+	src/modules/bank/constants/index.ts	ADD	public entry
+	src/modules/bank/index.ts	ADD	public entry
+	src/modules/bank/repositories/remote/bank.repository.test.ts	ADD	unexecuted regression test
+	src/modules/bank/repositories/remote/bank.repository.ts	ADD	extracted contract or entry
+	src/modules/bank/repositories/remote/index.ts	ADD	public entry
+	src/modules/bank/screens/bank-list/index.ts	ADD	public entry
+	src/modules/bank/services/index.ts	ADD	public entry
+	src/modules/bank/types/bank-request.types.ts	ADD	extracted contract or entry
+	src/modules/bank/types/bank.types.ts	ADD	extracted contract or entry
+	src/modules/bank/types/index.ts	ADD	public entry
+	src/modules/category/constants/category.constants.ts	ADD	extracted contract or entry
+	src/modules/category/constants/index.ts	ADD	public entry
+	src/modules/category/context/CategoryContext.ts	ADD	extracted contract or entry
+	src/modules/category/context/index.ts	ADD	public entry
+	src/modules/category/index.ts	ADD	public entry
+	src/modules/category/repositories/local/index.ts	ADD	public entry
+	src/modules/category/screens/expense-income/index.ts	ADD	public entry
+	src/modules/category/screens/icon-select/index.ts	ADD	public entry
+	src/modules/category/screens/lend-borrow/index.ts	ADD	public entry
+	src/modules/category/screens/parent-list/index.ts	ADD	public entry
+	src/modules/category/screens/update-category/index.ts	ADD	public entry
+	src/modules/category/store/index.ts	ADD	public entry
+	src/modules/category/types/category.types.ts	ADD	extracted contract or entry
+	src/modules/category/types/index.ts	ADD	public entry
+	src/modules/contact/index.ts	ADD	public entry
+	src/modules/contact/repositories/device/contact.repository.test.ts	ADD	unexecuted regression test
+	src/modules/contact/repositories/device/contact.repository.ts	ADD	extracted contract or entry
+	src/modules/contact/screens/contact-list/index.ts	ADD	public entry
+	src/modules/contact/types/contact.types.ts	ADD	extracted contract or entry
+	src/modules/contact/types/index.ts	ADD	public entry
+	src/modules/settings/index.ts	ADD	public entry
+	src/modules/settings/screens/appearance/index.ts	ADD	public entry
+	src/modules/settings/screens/settings/index.ts	ADD	public entry
+	src/modules/settings/store/index.ts	ADD	public entry
+	src/modules/settings/types/index.ts	ADD	public entry
+	src/modules/settings/utils/index.ts	ADD	public entry
+src/navigation/index.tsx	src/navigation/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/stacks/BankStack.tsx	src/navigation/stacks/BankStack.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/stacks/SettingsStack.tsx	src/navigation/stacks/SettingsStack.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/stacks/TransactionCategoryStack.tsx	src/navigation/stacks/TransactionCategoryStack.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/tabs/TransactionCategoryTabs/index.tsx	src/navigation/tabs/TransactionCategoryTabs/index.tsx	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/types/bank.ts	src/navigation/types/bank.ts	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/types/shared.ts	src/navigation/types/shared.ts	MODIFY	consumer retarget or mixed-source extraction
+src/navigation/types/transactionCategory.ts	src/navigation/types/transactionCategory.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/auth/session.test.ts	src/services/auth/session.test.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/auth/session.ts	src/services/auth/session.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/firebase/appInit.ts	src/services/firebase/appInit.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/firebase/db/accounts.ts	src/services/firebase/db/accounts.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/firebase/db/transactions.ts	src/services/firebase/db/transactions.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/firebase/services/auth.ts	src/services/firebase/services/auth.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/initialization/helper.test.ts	src/services/initialization/helper.test.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/initialization/helper.ts	src/services/initialization/helper.ts	MODIFY	consumer retarget or mixed-source extraction
+src/services/initialization/types.ts	src/services/initialization/types.ts	MODIFY	consumer retarget or mixed-source extraction
+src/store/reset-user-state.ts	src/store/reset-user-state.ts	MODIFY	consumer retarget or mixed-source extraction
+src/store/state.test.ts	src/store/state.test.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/algorithm/index.ts	src/utils/algorithm/index.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/constants/account.ts	src/utils/constants/account.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/constants/index.ts	src/utils/constants/index.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/constants/transactions.ts	src/utils/constants/transactions.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/types/index.ts	src/utils/types/index.ts	MODIFY	consumer retarget or mixed-source extraction
+src/utils/types/request.type.ts	src/utils/types/request.type.ts	MODIFY	consumer retarget or mixed-source extraction

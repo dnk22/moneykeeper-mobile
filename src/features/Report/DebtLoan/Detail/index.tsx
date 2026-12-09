@@ -1,11 +1,11 @@
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import RNText from 'ui/components/Text';
 import FlatListComponent from 'ui/components/FlatList';
 import { useFocusEffect } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes'; 
-import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
+import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { queryGetDebtLoanDetailByPerson } from 'database/querying';
 import { TGetDebtLoanDetailByPerson } from 'utils/types/request.type';
 import { formatNumber } from 'core/utils/math';

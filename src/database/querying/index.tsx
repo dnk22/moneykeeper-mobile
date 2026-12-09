@@ -1,4 +1,3 @@
-export * from './contacts.query';
 export * from './report.query';
 
 export * from './account';

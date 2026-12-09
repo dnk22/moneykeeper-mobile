@@ -1,11 +1,13 @@
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { useEffect } from 'react';
-import { TTransactions, TTransactionsCategory } from 'database/types';
+import { TTransactions } from 'database/types';
+import { TTransactionsCategory } from 'modules/category/types';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ROUTES } from 'navigation/constants/routes';
 import { TransactionParamListProps } from 'navigation/types';
 import HeaderIcon from 'ui/navigation/HeaderIcon';
-import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 import { updateTransaction } from 'services/api/transactions';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { showToast } from 'ui/utils/toast';

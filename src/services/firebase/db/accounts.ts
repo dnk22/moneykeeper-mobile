@@ -3,7 +3,7 @@ import { TAccount } from 'database/types';
 import { FB_PATH } from '../../../core/firebase/config';
 import { FirebaseResponse } from '../../../core/firebase/types';
 import { databaseService } from '../services/database';
-import { convertDataToFb } from 'utils/algorithm';
+import { convertDataToFb } from 'core/firebase/payload';
 
 export class Accounts {
   private static instance: Accounts;

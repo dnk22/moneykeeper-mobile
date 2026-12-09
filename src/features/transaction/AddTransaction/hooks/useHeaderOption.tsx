@@ -1,9 +1,10 @@
-import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
+import { useCategoryStore } from 'modules/category/store';
 import { useEffect } from 'react';
 import { TransactionParamListProps } from 'navigation/types';
 import { TTransactionType } from 'utils/types/request.type';
 import { ROUTES } from 'navigation/constants/routes';
-import { TRANSACTION_LEND_BORROW_NAME, TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 import { getKeyByValue } from 'core/utils/algorithm';
 import { showToast } from 'ui/utils/toast';
 import SelectTransactionType from '../components/SelectTransactionType';

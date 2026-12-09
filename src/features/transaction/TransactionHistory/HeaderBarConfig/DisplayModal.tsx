@@ -1,4 +1,4 @@
-import { useSettingsStore } from 'features/Settings/store/settings.store';
+import { useSettingsStore } from 'modules/settings/store';
 import { View } from 'react-native';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import CheckboxComponent from 'ui/components/Checkbox';

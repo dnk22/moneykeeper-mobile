@@ -27,7 +27,7 @@ jest.mock('database/querying', () => ({
   },
 }));
 
-jest.mock('services/api/banks', () => ({
+jest.mock('modules/bank/services', () => ({
   fetchBankList: jest.fn(async () => ({
     data: [{ id: '1', icon: 'bank-icon', bankName: 'Test Bank' }],
   })),

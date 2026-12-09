@@ -1,10 +1,13 @@
+import { getInitialBanks } from 'modules/bank/repositories/remote';
 import { readSessionData } from '../../core/firebase/read-session-data';
-import { TAccount, TBank, TTransactions, TTransactionsCategory } from 'database/types';
+import { TAccount, TTransactions } from 'database/types';
+import { TBank } from 'modules/bank/types';
+import { TTransactionsCategory } from 'modules/category/types';
 import { InitializerDataSource } from 'services/initialization/types';
 import { databaseService } from './services/database';
 import { FB_PATH } from '../../core/firebase/config';
-import { TSettings } from 'features/Settings/store/settings.types';
-import defaultSettings from 'features/Settings/store/settings.defaults';
+import { TSettings } from 'modules/settings/types';
+import defaultSettings from 'modules/settings/constants/settings.defaults';
 
 export class FirebaseDataSource implements InitializerDataSource {
   constructor(private readonly assertActive: () => void) {}
@@ -18,11 +21,7 @@ export class FirebaseDataSource implements InitializerDataSource {
   }
 
   async getBanks(): Promise<TBank[]> {
-    this.assertActive();
-    const bankDefault = await readSessionData(databaseService.getDefaultPath<TBank[]>(FB_PATH.DEFAULT_DATA_BANKS));
-    this.assertActive();
-    const banksOfUser = await readSessionData(databaseService.get<TBank[]>(FB_PATH.BANKS));
-    return [...(banksOfUser?.data || []), ...(bankDefault?.data || [])] as TBank[];
+    return getInitialBanks(() => this.assertActive());
   }
 
   async getAppSettings(): Promise<TSettings> {

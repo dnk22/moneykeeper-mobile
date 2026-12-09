@@ -1,4 +1,4 @@
-import { TRANSACTION_TYPE, TRANSACTION_CATEGORY_TYPE } from 'utils/constants';
+import { TRANSACTION_TYPE } from 'utils/constants';
 import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
 
 // user
@@ -42,21 +42,6 @@ export type TTransactions = {
   updatedAt?: any;
 };
 
-export type TTransactionsCategory = {
-  id: string;
-  categoryName: string;
-  categoryType: TRANSACTION_CATEGORY_TYPE;
-  parentId?: string | null;
-  description: string;
-  isSystem: boolean;
-  icon: string;
-  useCount: number;
-  sortOrder: number;
-  lastUseAt?: Date | null;
-  dictionaryKey: number;
-  children?: TTransactionsCategory[];
-  lendBorrow?: boolean;
-};
 
 // account
 export type TAccount = {
@@ -101,21 +86,7 @@ export type TAccountType = {
   icon: string;
 };
 
-export type TBank = {
-  id: string;
-  bankCode: string;
-  bankName: string;
-  shortName?: string;
-  icon: string;
-  isSystem: boolean;
-  isWallet?: boolean;
-  type?: string;
-};
 
-export type TContact = {
-  id: string;
-  contactName: string;
-};
 
 export type TBalance = {
   transactionId?: string;
