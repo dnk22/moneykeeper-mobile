@@ -1,0 +1,6 @@
+component	members	source	line	target	syntax	mode
+R1	4	src/modules/settings/repositories/remote/settings.repository.ts	4	src/services/firebase/services/database.ts	import	runtime
+R1	4	src/services/firebase/services/auth.ts	44	src/services/firebase/services/user.ts	import	runtime
+R1	4	src/services/firebase/services/auth.ts	46	src/modules/settings/repositories/remote/settings.repository.ts	import	runtime
+R1	4	src/services/firebase/services/database.ts	3	src/services/firebase/services/auth.ts	import	runtime
+R1	4	src/services/firebase/services/user.ts	2	src/services/firebase/services/database.ts	import	runtime

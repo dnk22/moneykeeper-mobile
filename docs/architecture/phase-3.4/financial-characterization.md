@@ -30,3 +30,7 @@ Order-sensitive Jest fixtures capture effects and immediately reject on configur
 | `database/querying/transactions.ts`, `services/firebase/db/transactions.ts`, `services/api/transactions/` | Transaction local/remote repositories and service/helpers | Preserve model outputs, SQL, category usage, local writer boundaries and sync fallback. |
 | Legacy transaction types, menu constants, enum, lend/borrow map and date helpers | Transaction types, constants and history utilities | Split named imports and keep report-only declarations at their prior paths. |
 | `services/api/accounts/index.ts#requestDeleteAccount` | `app/workflows/delete-account.workflow.ts` | Inject through the Account dashboard and shared screen registry. Include existing AddAccount delete and Report modal users. |
+
+## Executed baseline
+
+Commit `a800e04` adds 19 characterization tests to the pre-move code. Running `TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false` passed 10 suites and 73 tests. The TypeScript re-baseline fell at 161 diagnostic occurrences with no diagnostic in the new tests. The [parity report](financial-parity.md) captures the subsequent Balance-only and final iOS runs and the cases that require a synthetic authenticated session.
