@@ -38,13 +38,13 @@
  *    - [ ] IP Tracking
  */
 import { FirebaseAuthTypes, getAuth } from '@react-native-firebase/auth';
-import { PROFILE_READ_TIMEOUT_MS, readSessionData } from '../read-session-data';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from '../../../core/firebase/read-session-data';
 import { resolveProfileOnboarding } from '../profile-onboarding';
 import { TLogin, TRegister } from 'utils/types/auth';
 import { userService } from './user';
 import defaultSettings from 'features/Settings/store/settings.defaults';
 import { appSettingsFb } from '../db/appSettings';
-import { FirebaseError, FirebaseResponse } from '../types';
+import { FirebaseError, FirebaseResponse } from '../../../core/firebase/types';
 
 class FireBaseAuthService {
   private static instance: FireBaseAuthService;

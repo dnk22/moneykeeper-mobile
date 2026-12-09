@@ -4,4 +4,3 @@ export * from './report.query';
 export * from './account';
 export * from './transactions';
 export * from './balance';
-export * from './syncQueue';

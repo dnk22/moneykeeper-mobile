@@ -1,4 +1,4 @@
-import { FirebaseError } from './types';
+import { FirebaseError } from '../../core/firebase/types';
 
 /** Firebase profiles predate the Zustand boolean-only session contract. */
 export function resolveProfileOnboarding(profile: unknown): boolean {

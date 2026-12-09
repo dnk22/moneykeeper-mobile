@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { MMKV_KEY } from 'services/storage/const';
+import { MMKV_KEY } from 'core/storage/const';
 import {
   isPlainRecord,
   reportHydrationError,
   zustandStorage,
-} from 'services/storage/zustand.adapter';
+} from 'core/storage/zustand.adapter';
 
 export type AuthStatus = 'initializing' | 'unauthenticated' | 'authenticating' | 'authenticated';
 type Onboarding = { userId: string; isCompleted: boolean };

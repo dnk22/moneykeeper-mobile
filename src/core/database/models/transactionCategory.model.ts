@@ -1,6 +1,6 @@
 import { Model } from '@nozbe/watermelondb';
 import { field, text } from '@nozbe/watermelondb/decorators';
-import { TRANSACTION_CATEGORY } from 'database/constants';
+import { TRANSACTION_CATEGORY } from 'core/database/constants';
 
 export default class CategoriesModel extends Model {
   static table = TRANSACTION_CATEGORY;

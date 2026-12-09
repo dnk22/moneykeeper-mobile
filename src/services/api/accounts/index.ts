@@ -1,7 +1,8 @@
-import { ACCOUNTS, TRANSACTIONS } from 'database/constants';
-import { SyncQueueAction } from 'database/models/syncQueue.model';
+import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
+import { SyncQueueAction } from 'core/database/models/syncQueue.model';
 import { transactionLocalQuery } from 'database/querying';
-import { accountLocalQuery, balanceLocalQuery, syncQueueLocalQuery } from 'database/querying';
+import { accountLocalQuery, balanceLocalQuery } from 'database/querying';
+import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { TAccount } from 'database/types';
 import { accountsFb } from 'services/firebase/db/accounts';
 import { transactionsFb } from 'services/firebase/db/transactions';

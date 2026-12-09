@@ -1,4 +1,4 @@
-import { database } from 'database/index';
+import { database } from 'core/database/index';
 import { synchronize } from '@nozbe/watermelondb/sync'
 
 export async function mySync() {

@@ -1,14 +1,14 @@
-import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'services/firebase/read-session-data';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'core/firebase/read-session-data';
 import { getProfileRecoveryReason, resolveProfileOnboarding } from 'services/firebase/profile-onboarding';
 import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import { clearAllData } from 'database/index';
+import { clearAllData } from 'core/database/index';
 import { useAuthStore } from 'features/Auth/store/auth.store';
 import { useSettingsStore } from 'features/Settings/store/settings.store';
 import { updateOnboardingSettings } from 'services/api/app';
 import { markUserAsOnboarded } from 'services/api/user';
 import { fireBaseAuthService as firebase } from 'services/firebase/services/auth';
 import { userService } from 'services/firebase/services/user';
-import { FirebaseError } from 'services/firebase/types';
+import { FirebaseError } from 'core/firebase/types';
 import initializeAppData, {
   hasLocalData,
   restoreCategoryMapping,

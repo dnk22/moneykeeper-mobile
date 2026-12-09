@@ -1,10 +1,10 @@
 // src/services/notifications/AccountNotificationsService.ts (Ví dụ)
 
-import { database } from 'database/index';
-import { ACCOUNTS } from 'database/constants';
+import { database } from 'core/database/index';
+import { ACCOUNTS } from 'core/database/constants';
 import { Q } from '@nozbe/watermelondb';
 import notifee from '@notifee/react-native'; 
-import { AccountModel } from 'database/models';
+import { AccountModel } from 'core/database/models';
 
 export class AccountNotificationsService {
   private static instance: AccountNotificationsService;

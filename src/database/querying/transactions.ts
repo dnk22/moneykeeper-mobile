@@ -1,8 +1,8 @@
 // src/database/local/TransactionLocalDataSource.ts
 
-import { database } from 'database/index';
-import { ACCOUNTS, BALANCE, TRANSACTIONS, TRANSACTION_CATEGORY } from 'database/constants';
-import { TransactionModel } from 'database/models';
+import { database } from 'core/database/index';
+import { ACCOUNTS, BALANCE, TRANSACTIONS, TRANSACTION_CATEGORY } from 'core/database/constants';
+import { TransactionModel } from 'core/database/models';
 import { TTransactions } from 'database/types';
 import { Q } from '@nozbe/watermelondb';
 import isEqual from 'lodash/isEqual';

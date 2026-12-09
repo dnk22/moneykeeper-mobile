@@ -1,6 +1,6 @@
 import { isEqual } from 'lodash';
 import { COLOR_SCHEME } from 'resources/theme/constants';
-import { isPlainRecord } from 'services/storage/zustand.adapter';
+import { isPlainRecord } from 'core/storage/zustand.adapter';
 import defaults from './settings.defaults';
 import type { TSettings } from './settings.types';
 

@@ -1,6 +1,6 @@
 import { Model } from '@nozbe/watermelondb';
 import { date, field, nochange } from '@nozbe/watermelondb/decorators';
-import { BALANCE } from 'database/constants';
+import { BALANCE } from 'core/database/constants';
 
 export default class BalanceModel extends Model {
   static table = BALANCE;

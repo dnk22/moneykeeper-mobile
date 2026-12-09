@@ -1,7 +1,7 @@
-import { database } from 'database/index';
-import { AccountModel } from 'database/models';
+import { database } from 'core/database/index';
+import { AccountModel } from 'core/database/models';
 import { TAccount } from 'database/types';
-import { ACCOUNTS, BALANCE } from 'database/constants';
+import { ACCOUNTS, BALANCE } from 'core/database/constants';
 import { Q } from '@nozbe/watermelondb';
 import isEqual from 'lodash/isEqual';
 

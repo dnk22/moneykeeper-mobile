@@ -1,6 +1,6 @@
-import { database } from 'database/index';
-import CategoriesModel from 'database/models/transactionCategory.model';
-import { TRANSACTION_CATEGORY } from 'database/constants';
+import { database } from 'core/database/index';
+import CategoriesModel from 'core/database/models/transactionCategory.model';
+import { TRANSACTION_CATEGORY } from 'core/database/constants';
 import { TTransactionsCategory } from 'database/types';
 import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 import { Q } from '@nozbe/watermelondb';

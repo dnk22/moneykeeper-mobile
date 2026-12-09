@@ -1,7 +1,7 @@
 import { Q } from '@nozbe/watermelondb';
-import { CONTACT } from 'database/constants';
-import { database } from 'database/index';
-import { ContactModel } from 'database/models';
+import { CONTACT } from 'core/database/constants';
+import { database } from 'core/database/index';
+import { ContactModel } from 'core/database/models';
 
 export const queryAllContact = async (text = ' ') => {
   try {

@@ -11,8 +11,8 @@ import initializeAppData, {
   hasLocalData,
   restoreCategoryMapping,
 } from 'services/initialization/helper';
-import { clearAllData } from 'database/index';
-import { FirebaseError } from 'services/firebase/types';
+import { clearAllData } from 'core/database/index';
+import { FirebaseError } from 'core/firebase/types';
 import { showToast } from 'ui/utils/toast';
 
 jest.mock('react-native-mmkv', () => ({
@@ -40,7 +40,7 @@ jest.mock('services/firebase/services/user', () => ({
 jest.mock('services/firebase/db/appSettings', () => ({
   appSettingsFb: { updateSettings: jest.fn() },
 }));
-jest.mock('services/firebase/config', () => ({
+jest.mock('core/firebase/config', () => ({
   FB_PATH: { SETTINGS_CHILD: { CATEGORIES: 'categories' } },
 }));
 jest.mock('services/api/app', () => ({
@@ -49,7 +49,7 @@ jest.mock('services/api/app', () => ({
 jest.mock('services/api/user', () => ({
   markUserAsOnboarded: jest.fn(async () => ({ success: true })),
 }));
-jest.mock('database/index', () => ({ clearAllData: jest.fn() }));
+jest.mock('core/database/index', () => ({ clearAllData: jest.fn() }));
 jest.mock('ui/utils/toast', () => ({ showToast: jest.fn() }));
 jest.mock('services/initialization/helper', () => ({
   __esModule: true,

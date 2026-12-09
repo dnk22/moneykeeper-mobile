@@ -1,6 +1,6 @@
 import { Q } from '@nozbe/watermelondb';
-import { database } from 'database/index';
-import { ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE, TRANSACTION_CATEGORY, TRANSACTIONS } from 'database/constants';
+import { database } from 'core/database/index';
+import { ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE, TRANSACTION_CATEGORY, TRANSACTIONS } from 'core/database/constants';
 import { categoriesLocalQuery } from 'database/querying/categories';
 import { FirebaseDataSource } from 'services/firebase/appInit';
 import { useSettingsStore } from 'features/Settings/store/settings.store';

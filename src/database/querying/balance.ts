@@ -1,9 +1,9 @@
 // src/database/local/BalanceLocalDataSource.ts
 
 import { TBalance } from 'database/types';
-import { database } from 'database/index';
-import { BalanceModel } from 'database/models';
-import { BALANCE } from 'database/constants';
+import { database } from 'core/database/index';
+import { BalanceModel } from 'core/database/models';
+import { BALANCE } from 'core/database/constants';
 import { Q } from '@nozbe/watermelondb';
 import isEmpty from 'lodash/isEmpty';
 import { SQLiteQuery } from '@nozbe/watermelondb/adapters/sqlite';

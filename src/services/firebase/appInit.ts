@@ -1,8 +1,8 @@
-import { readSessionData } from './read-session-data';
+import { readSessionData } from '../../core/firebase/read-session-data';
 import { TAccount, TBank, TTransactions, TTransactionsCategory } from 'database/types';
 import { InitializerDataSource } from 'services/initialization/types';
 import { databaseService } from './services/database';
-import { FB_PATH } from './config';
+import { FB_PATH } from '../../core/firebase/config';
 import { TSettings } from 'features/Settings/store/settings.types';
 import defaultSettings from 'features/Settings/store/settings.defaults';
 

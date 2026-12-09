@@ -1,8 +1,8 @@
 import navigationRef from 'navigation/helpers/navigate';
 import { ROUTES } from 'navigation/constants/routes';
 import { AxiosError, AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
-import { ApiError, ApiResponse, ErrorResponse } from './types';
-import { authService, RefreshTokenResponse } from 'services/auth';
+import { ApiError, ApiResponse, ErrorResponse } from '../../core/http/types';
+import { authService, RefreshTokenResponse } from 'core/http/auth-token-storage';
 
 export class InterceptorService {
   private refreshTokenRequest: Promise<RefreshTokenResponse> | null = null;

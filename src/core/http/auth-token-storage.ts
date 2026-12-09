@@ -1,5 +1,5 @@
 import Keychain from 'react-native-keychain';
-import { TOKEN_KEYS } from 'utils/constants/api';
+import { TOKEN_KEYS } from 'core/http/api.constants';
 
 export interface RefreshTokenResponse {
   access_token: string;

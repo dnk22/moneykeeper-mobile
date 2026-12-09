@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
-import { ApiError, ApiResponse, RetryConfig } from './types';
+import { ApiError, ApiResponse, RetryConfig } from '../../core/http/types';
 import { InterceptorService } from './interceptors';
 
 export class AxiosService {

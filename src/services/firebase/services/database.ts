@@ -1,5 +1,5 @@
-import { FB_PATH } from '../config';
-import { FirebaseError, FirebaseResponse } from '../types';
+import { FB_PATH } from '../../../core/firebase/config';
+import { FirebaseError, FirebaseResponse } from '../../../core/firebase/types';
 import { fireBaseAuthService } from './auth';
 import { FirebaseDatabaseTypes, getDatabase } from '@react-native-firebase/database';
 

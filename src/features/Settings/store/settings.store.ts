@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { MMKV_KEY } from 'services/storage/const';
+import { MMKV_KEY } from 'core/storage/const';
 import {
   isPlainRecord,
   reportHydrationError,
   zustandStorage,
-} from 'services/storage/zustand.adapter';
+} from 'core/storage/zustand.adapter';
 import defaults from './settings.defaults';
 import type { DeepPartial, TSettings } from './settings.types';
 import { mergeSettings, withoutPin } from './settings.utils';

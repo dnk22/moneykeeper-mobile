@@ -11,9 +11,9 @@ import RNText from 'ui/components/Text';
 import Switch from 'ui/components/Switch';
 
 import { appSettingsFb } from 'services/firebase/db/appSettings';
-import { FB_PATH } from 'services/firebase/config';
-import { syncQueueLocalQuery } from 'database/querying';
-import { SyncQueueAction } from 'database/models/syncQueue.model';
+import { FB_PATH } from 'core/firebase/config';
+import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
+import { SyncQueueAction } from 'core/database/models/syncQueue.model';
 import { Autobrightness, Link, Setting4, Sort } from 'iconsax-react-native';
 import { useCustomTheme } from 'resources/theme';
 import styles from './styles';

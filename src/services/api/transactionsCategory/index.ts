@@ -1,6 +1,6 @@
-import { TRANSACTION_CATEGORY } from 'database/constants';
-import { SyncQueueAction } from 'database/models/syncQueue.model';
-import { syncQueueLocalQuery } from 'database/querying';
+import { TRANSACTION_CATEGORY } from 'core/database/constants';
+import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { categoriesLocalQuery } from 'database/querying/categories';
 import { categoriesFb } from 'services/firebase/db/categories';
 

@@ -1,8 +1,8 @@
 // src/database/local/SyncQueueLocalDataSource.ts
 
-import { database } from 'database/index';
-import { SYNC_QUEUE } from 'database/constants';
-import SyncQueueModel, { TSyncQueue } from 'database/models/syncQueue.model';
+import { database } from 'core/database/index';
+import { SYNC_QUEUE } from 'core/database/constants';
+import SyncQueueModel, { TSyncQueue } from 'core/database/models/syncQueue.model';
 import { Q } from '@nozbe/watermelondb';
 
 export class SyncQueueLocalDataSource {

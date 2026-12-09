@@ -1,7 +1,7 @@
 // src/services/user/Accounts.ts
 import { TAccount } from 'database/types';
-import { FB_PATH } from '../config';
-import { FirebaseResponse } from '../types';
+import { FB_PATH } from '../../../core/firebase/config';
+import { FirebaseResponse } from '../../../core/firebase/types';
 import { databaseService } from '../services/database';
 import { convertDataToFb } from 'utils/algorithm';
 

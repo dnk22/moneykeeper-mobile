@@ -4,8 +4,8 @@ import { useAuthStore, type LocalData } from 'features/Auth/store/auth.store';
 import { useCategoryStore } from 'features/transaction/TransactionCategory/store/category.store';
 import { useTransactionStore } from 'features/transaction/store/transaction.store';
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
-import { storageService } from 'services/storage';
-import { MMKV_KEY } from 'services/storage/const';
+import { storageService } from 'core/storage';
+import { MMKV_KEY } from 'core/storage/const';
 
 export function resetUserState(retainedLocalData: LocalData | null = null) {
   // Transition away from Main before updating stores that its screens consume.

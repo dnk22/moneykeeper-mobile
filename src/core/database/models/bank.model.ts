@@ -1,6 +1,6 @@
 import { Model } from '@nozbe/watermelondb';
 import { field, text } from '@nozbe/watermelondb/decorators';
-import { BANKS } from 'database/constants';
+import { BANKS } from 'core/database/constants';
 
 export default class BankModel extends Model {
   static table = BANKS;

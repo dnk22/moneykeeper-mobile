@@ -8,7 +8,7 @@ import {
   SYNC_QUEUE,
   TRANSACTIONS,
   TRANSACTION_CATEGORY,
-} from 'database/constants';
+} from 'core/database/constants';
 
 export default appSchema({
   version: 1,

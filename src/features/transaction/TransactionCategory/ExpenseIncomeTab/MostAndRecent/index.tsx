@@ -18,7 +18,7 @@ import { TTransactionsCategory } from 'database/types';
 import { ITEM_WIDTH } from 'features/transaction/TransactionCategory/constants.config';
 import { TransactionCategoryParamProps } from 'navigation/types';
 import { categoriesLocalQuery } from 'database/querying/categories';
-import { CategoriesModel } from 'database/models';
+import { CategoriesModel } from 'core/database/models';
 import { ArrowRight2 } from 'iconsax-react-native';
 import { mapTitle, MENU_DATA, VIEW_OPTION } from './const';
 import styles from './styles';

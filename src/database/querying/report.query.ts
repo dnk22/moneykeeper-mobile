@@ -3,9 +3,9 @@ import {
   TRANSACTION_LEND_BORROW_NAME,
   VIEW_EXPENSE_INCOME_REPORT_BY,
 } from 'utils/constants';
-import { ACCOUNTS, BALANCE, TRANSACTIONS, TRANSACTION_CATEGORY } from 'database/constants';
-import { database } from 'database/index';
-import { AccountModel, BalanceModel, TransactionModel } from 'database/models';
+import { ACCOUNTS, BALANCE, TRANSACTIONS, TRANSACTION_CATEGORY } from 'core/database/constants';
+import { database } from 'core/database/index';
+import { AccountModel, BalanceModel, TransactionModel } from 'core/database/models';
 import { Q } from '@nozbe/watermelondb';
 import {
   endOfMonth,

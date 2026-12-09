@@ -22,7 +22,7 @@
       "utils/*": ["src/utils/*"],
       "database/*": ["src/database/*"]
     },
-    "typeRoots": ["./src/utils/types", "./node_modules/@types"],
+    "typeRoots": ["./src/core/types", "./node_modules/@types"],
   },
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": ["**/node_modules", "**/Pods"]

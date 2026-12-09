@@ -9,7 +9,7 @@ import { TRANSACTION_LEND_BORROW_NAME } from 'utils/constants';
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => ({ getString: jest.fn(), set: jest.fn(), remove: jest.fn() }),
 }));
-jest.mock('database/index', () => ({ database: {} }));
+jest.mock('core/database/index', () => ({ database: {} }));
 jest.mock('database/querying/categories', () => ({
   categoriesLocalQuery: { getLendBorrowData: jest.fn() },
 }));

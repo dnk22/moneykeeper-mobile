@@ -1,6 +1,6 @@
 // src/services/user/UserService.ts
 import { databaseService } from './database';
-import { FB_PATH } from '../config';
+import { FB_PATH } from '../../../core/firebase/config';
 
 export interface UserProfile {
   email: string | null;

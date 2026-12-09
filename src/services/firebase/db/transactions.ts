@@ -1,9 +1,9 @@
 // src/services/user/Transactions.ts
 import { TTransactions } from 'database/types';
-import { FB_PATH } from '../config';
+import { FB_PATH } from '../../../core/firebase/config';
 import { databaseService } from '../services/database';
 import { convertDataToFb } from 'utils/algorithm';
-import { FirebaseResponse } from '../types';
+import { FirebaseResponse } from '../../../core/firebase/types';
 
 export class Transactions {
   private static instance: Transactions;

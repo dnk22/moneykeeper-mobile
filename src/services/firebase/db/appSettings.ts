@@ -1,5 +1,5 @@
 // src/services/user/AppSettings.ts
-import { FB_PATH } from '../config';
+import { FB_PATH } from '../../../core/firebase/config';
 import { TSettings } from 'features/Settings/store/settings.types';
 import { databaseService } from '../services/database';
 

@@ -1,7 +1,7 @@
 import { Model } from '@nozbe/watermelondb';
 import { Associations } from '@nozbe/watermelondb/Model';
 import { field, text, date, children, readonly } from '@nozbe/watermelondb/decorators';
-import { ACCOUNTS, BALANCE, TRANSACTIONS } from 'database/constants';
+import { ACCOUNTS, BALANCE, TRANSACTIONS } from 'core/database/constants';
 
 export default class AccountModel extends Model {
   static table = ACCOUNTS;

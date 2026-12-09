@@ -1,5 +1,5 @@
 import { getProfileRecoveryReason, resolveProfileOnboarding } from './profile-onboarding';
-import { FirebaseError } from './types';
+import { FirebaseError } from '../../core/firebase/types';
 
 it.each([true, 1, 'true', '1'])('accepts completed onboarding value %p', (value) => {
   expect(resolveProfileOnboarding({ isOnboarded: value })).toBe(true);

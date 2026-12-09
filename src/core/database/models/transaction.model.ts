@@ -1,6 +1,6 @@
 import { Model } from '@nozbe/watermelondb';
 import { field, text, date, readonly } from '@nozbe/watermelondb/decorators';
-import { TRANSACTIONS } from 'database/constants';
+import { TRANSACTIONS } from 'core/database/constants';
 
 export default class TransactionModel extends Model {
   static table = TRANSACTIONS;

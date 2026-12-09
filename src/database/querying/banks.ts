@@ -1,7 +1,7 @@
-import { database } from 'database/index';
+import { database } from 'core/database/index';
 import { Q } from '@nozbe/watermelondb';
-import { BankModel } from 'database/models';
-import { BANKS } from 'database/constants';
+import { BankModel } from 'core/database/models';
+import { BANKS } from 'core/database/constants';
 import { BANK_TYPE } from 'utils/constants/account';
 
 export class BanksLocalDataSource {

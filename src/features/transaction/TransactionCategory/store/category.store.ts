@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { MMKV_KEY } from 'services/storage/const';
+import { MMKV_KEY } from 'core/storage/const';
 import {
   isPlainRecord,
   isRecordKey,
   reportHydrationError,
   zustandStorage,
-} from 'services/storage/zustand.adapter';
+} from 'core/storage/zustand.adapter';
 
 type CategoryStore = {
   lendBorrowData: Record<string, string>;

@@ -5,7 +5,7 @@ import Empty from 'ui/components/Empty';
 import RNText from 'ui/components/Text';
 import { TAccount } from 'database/types';
 import { Observable } from '@nozbe/watermelondb/utils/rx';
-import { AccountModel } from 'database/models';
+import { AccountModel } from 'core/database/models';
 import { groupAccountDataByKey } from 'utils/algorithm';
 import { accountLocalQuery, TGetAllAccountsOptions } from 'database/querying';
 import { useCustomTheme } from 'resources/theme';

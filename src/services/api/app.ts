@@ -1,5 +1,5 @@
 import { appSettingsFb } from 'services/firebase/db/appSettings';
-import { TResponse } from 'utils/types/request.type';
+import { TResponse } from 'core/types/response.types';
 
 export async function updateOnboardingSettings(payload: any): Promise<TResponse> {
   try {

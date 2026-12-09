@@ -3,7 +3,7 @@ module.exports = {
   overrides: [
     {
       // Legacy WatermelonDB decorators need class field lowering before TypeScript stripping.
-      test: /[/\\]src[/\\]database[/\\]models[/\\].*\.ts$/,
+      test: /[/\\]src[/\\]core[/\\]database[/\\]models[/\\].*\.ts$/,
       presets: [['module:@react-native/babel-preset', { unstable_transformProfile: 'default' }]],
     },
   ],

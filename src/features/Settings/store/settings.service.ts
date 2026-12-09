@@ -1,6 +1,6 @@
 import { useAuthStore } from 'features/Auth/store/auth.store';
 import { fireBaseAuthService } from 'services/firebase/services/auth';
-import { FB_PATH } from 'services/firebase/config';
+import { FB_PATH } from 'core/firebase/config';
 import { appSettingsFb } from 'services/firebase/db/appSettings';
 import { useSettingsStore } from './settings.store';
 import type { TSettings } from './settings.types';
