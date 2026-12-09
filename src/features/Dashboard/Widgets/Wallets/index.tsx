@@ -8,11 +8,11 @@ import { ROUTES } from 'navigation/constants/routes';
 import { formatNumber } from 'core/utils/math';
 import { useCustomTheme } from 'resources/theme';
 import { LegacyFlatList } from 'react-native-gesture-handler';
-import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
-import { TAccount } from 'database/types';
+import { ACCOUNT_CATEGORY_ID } from 'modules/account/constants';
+import type { TAccount } from 'modules/account/types';
 import DemoAccount from './DemoAccount';
 import styles from './styles';
-import { accountLocalQuery } from 'database/querying';
+import { accountLocalQuery } from 'modules/account/repositories/local';
 
 // Định nghĩa kiểu dữ liệu cho account
 

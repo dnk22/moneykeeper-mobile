@@ -12,11 +12,11 @@ import {
   startOfQuarter,
   startOfYear,
 } from 'date-fns';
-import { TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_TYPE } from 'modules/transaction/constants';
 import get from 'lodash/get';
 import { DebtLoanTypes } from 'utils/types';
 import { TGetDebtLoanDetailByPerson } from 'utils/types/request.type';
-import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
+import { ACCOUNT_CATEGORY_ID } from 'modules/account/constants';
 
 export type TQueryGetExpenseIncomeReportGroupByDate = {
   date: Date;

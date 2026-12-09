@@ -2,20 +2,6 @@ export const CREATE_MODE = 'create';
 
 export const BASE_URL = '';
 
-
-export enum TRANSACTION_TYPE {
-  EXPENSE,
-  INCOME,
-  TRANSFER,
-  ADJUSTMENT,
-}
-
-
-export const MAP_LEND_BORROW: any = {
-  ['COLLECT_DEBTS']: TRANSACTION_TYPE.INCOME,
-  ['REPAYMENT']: TRANSACTION_TYPE.EXPENSE,
-};
-
 export enum VIEW_EXPENSE_INCOME_REPORT_BY {
   MONTH,
   QUARTER,

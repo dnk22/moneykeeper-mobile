@@ -1,6 +1,7 @@
 import { useAuthStore } from 'features/Auth/store/auth.store';
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
 import { useCallback } from 'react';
+import type { AccountScreenActions } from 'modules/account/types';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import RNSegmentedControl from 'ui/components/SegmentedControl';
@@ -12,7 +13,7 @@ import CategoryDetail from './components/CategoryDetail';
 import TotalAmount from './components/TotalAmount';
 import styles from './styles';
 
-function FinanceStatement() {
+function FinanceStatement({ accountActions }: { accountActions: AccountScreenActions }) {
   const { colors } = useCustomTheme();
   const setViewType = useFinancialStatementStore((state) => state.setViewType);
   const setDataSummary = useFinancialStatementStore((state) => state.setDataSummary);
@@ -51,7 +52,7 @@ function FinanceStatement() {
         tintColor={colors.background}
       />
       <PieChart />
-      <CategoryDetail />
+      <CategoryDetail accountActions={accountActions} />
     </View>
   );
 }

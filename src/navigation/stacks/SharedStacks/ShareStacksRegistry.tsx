@@ -1,12 +1,13 @@
 import { SharedStackParamsList, SharedStackParamsListProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 import { ScreenRegistry } from './registry';
+import { accountScreenActions } from 'app/navigation/account-screen-actions';
 
 // Import screens
-import AddAccount from 'features/account/AddAccount';
-import TransactionHistoryNormal from 'features/transaction/TransactionHistory/NormalAccount';
-import TransactionHistoryCreditCard from 'features/transaction/TransactionHistory/CreditCardAccount';
-import AddTransactions from 'features/transaction/AddTransaction';
+import AddAccount from 'modules/account/screens/add-account';
+import TransactionHistoryNormal from 'modules/transaction/screens/transaction-history/normal-account';
+import TransactionHistoryCreditCard from 'modules/transaction/screens/transaction-history/credit-card-account';
+import AddTransactions from 'modules/transaction/screens/add-transaction';
 import ExpenseIncome from 'features/Report/ExpenseIncome';
 import FinancialStatement from 'features/Report/FinancialStatement';
 import DebtLoanReport from 'features/Report/DebtLoan';
@@ -14,9 +15,17 @@ import DebtLoanDetail from 'features/Report/DebtLoan/Detail';
 import BankNavigation from '../BankStack';
 import TransactionCategoryNavigation from '../TransactionCategoryStack';
 
+function AddAccountRoute() {
+  return <AddAccount onDeleteAccount={accountScreenActions.onDeleteAccount} />;
+}
+
+function FinancialStatementRoute() {
+  return <FinancialStatement accountActions={accountScreenActions} />;
+}
+
 export const sharedScreenRegistry = new ScreenRegistry<SharedStackParamsList>()
   .register(ROUTES.ADD_ACCOUNT, {
-    component: AddAccount,
+    component: AddAccountRoute,
     options: ({
       route,
     }: {
@@ -64,7 +73,7 @@ export const sharedScreenRegistry = new ScreenRegistry<SharedStackParamsList>()
     }),
   })
   .register(ROUTES.FINANCE_STATEMENT, {
-    component: FinancialStatement,
+    component: FinancialStatementRoute,
     options: {
       title: 'Báo cáo tài chính',
     },

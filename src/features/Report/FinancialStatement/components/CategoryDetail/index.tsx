@@ -1,5 +1,6 @@
 import { useFinancialStatementStore } from 'features/Report/FinancialStatement/store/financial-statement.store';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import type { AccountScreenActions } from 'modules/account/types';
 import { View } from 'react-native';
 import { SceneMap, TabView } from 'react-native-tab-view';
 import { SCREEN_WIDTH } from 'ui/utils/dimensions';
@@ -7,12 +8,13 @@ import Summary from './Summary';
 import Detail from './Detail';
 import styles from './styles';
 
-const renderScene = SceneMap({
-  root: Summary,
-  detail: Detail,
-});
-
-function CategoryDetail() {
+function CategoryDetail({ accountActions }: { accountActions: AccountScreenActions }) {
+  const renderScene = useMemo(() => SceneMap({
+    root: Summary,
+    detail: function DetailScene() {
+      return <Detail accountActions={accountActions} />;
+    },
+  }), [accountActions]);
   const setPageView = useFinancialStatementStore((state) => state.setPageView);
   const index = useFinancialStatementStore((state) => state.pageView);
   const [routes] = useState([{ key: 'root' }, { key: 'detail' }]);

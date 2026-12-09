@@ -1,7 +1,7 @@
 import { NavigationProp, RouteProp } from '@react-navigation/native';
 import { SharedStackParamsList } from './shared';
 import { ROUTES } from 'navigation/constants/routes';
-import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
+import { ACCOUNT_CATEGORY_ID } from 'modules/account/constants';
 
 /** account stack navigation */
 export type AccountStackParamList = {

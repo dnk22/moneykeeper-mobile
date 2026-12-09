@@ -1,16 +1,4 @@
-import { TTransactions } from 'database/types';
-import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
-
-export type GroupedTransactionProps = {
-  date: string;
-  data: TTransactions[];
-};
-
-export type StatementViewProps = {
-  month?: Date;
-  startDate?: Date;
-  endDate?: Date;
-};
+import type { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 
 export type DebtLoanTypes = {
   id: string;

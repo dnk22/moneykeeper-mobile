@@ -1,6 +1,7 @@
 import { getInitialBanks } from 'modules/bank/repositories/remote';
 import { readSessionData } from '../../core/firebase/read-session-data';
-import { TAccount, TTransactions } from 'database/types';
+import type { TAccount } from 'modules/account/types';
+import type { TTransactions } from 'modules/transaction/types';
 import { TBank } from 'modules/bank/types';
 import { TTransactionsCategory } from 'modules/category/types';
 import { InitializerDataSource } from 'services/initialization/types';

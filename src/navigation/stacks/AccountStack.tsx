@@ -1,13 +1,18 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AccountStackParamList } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
+import { accountScreenActions } from 'app/navigation/account-screen-actions';
 
 // header custom icon
 import SharedScreens from './SharedStacks';
-import AccountDashboard from 'features/account/AccountDashboard';
+import AccountDashboard from 'modules/account/screens/account-dashboard';
 
 //set up routes
 const AccountStack = createNativeStackNavigator<AccountStackParamList>();
+
+function AccountDashboardRoute() {
+  return <AccountDashboard actions={accountScreenActions} />;
+}
 
 function AccountNavigation() {
   return (
@@ -20,7 +25,7 @@ function AccountNavigation() {
       <AccountStack.Screen
         name={ROUTES.ACCOUNT_TAB}
         options={{ title: 'Tài khoản' }}
-        component={AccountDashboard}
+        component={AccountDashboardRoute}
       />
       {SharedScreens({ stack: AccountStack })}
     </AccountStack.Navigator>

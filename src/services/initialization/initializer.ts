@@ -3,7 +3,8 @@ import { ACCOUNTS, BANKS, TRANSACTION_CATEGORY, TRANSACTIONS } from 'core/databa
 import { database } from 'core/database/index';
 import { AccountModel, BankModel, TransactionModel, CategoriesModel } from 'core/database/models';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
-import { TAccount, TTransactions } from 'database/types';
+import type { TAccount } from 'modules/account/types';
+import type { TTransactions } from 'modules/transaction/types';
 import { Q } from '@nozbe/watermelondb';
 import size from 'lodash/size';
 import { withInitializationStage } from './stage';

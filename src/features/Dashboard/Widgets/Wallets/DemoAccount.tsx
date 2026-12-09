@@ -5,7 +5,7 @@ import PressableHaptic from 'ui/components/PressableHaptic';
 import RNText from 'ui/components/Text';
 import { ROUTES } from 'navigation/constants/routes';
 import { AddSquare } from 'iconsax-react-native';
-import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
+import { ACCOUNT_CATEGORY_ID } from 'modules/account/constants';
 import ImageComponent from 'ui/components/ImageComponent';
 import { demoStyles } from './styles';
 

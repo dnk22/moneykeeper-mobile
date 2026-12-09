@@ -5,12 +5,12 @@ import isEqual from 'react-fast-compare';
 import { useCustomTheme } from 'resources/theme';
 import RNText from 'ui/components/Text';
 import ImageComponent from 'ui/components/ImageComponent';
-import { transactionLocalQuery } from 'database/querying';
-import { TTransactions } from 'database/types';
+import { transactionLocalQuery } from 'modules/transaction/repositories/local';
+import type { TTransactions } from 'modules/transaction/types';
 import { isToday, isYesterday } from 'date-fns';
 import { formatDateLocal } from 'core/utils/date';
 import { formatNumber } from 'core/utils/math';
-import { TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_TYPE } from 'modules/transaction/constants';
 import { styles } from './styles';
 
 function RecentTransactions({ title }: { title: string }) {

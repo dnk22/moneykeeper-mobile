@@ -1,5 +1,4 @@
-import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
-import { TRANSACTION_TYPE } from 'utils/constants';
+import type { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 
 export type TGetDebtLoanDetailByPerson = {
   id: string;
@@ -11,14 +10,4 @@ export type TGetDebtLoanDetailByPerson = {
   recordAt: number;
   accountLogo: string;
   accountName: string;
-};
-
-
-// transaction
-export type TTransactionType = {
-  id: string;
-  value: TRANSACTION_TYPE;
-  name: string;
-  icon: string;
-  categoryType?: any;
 };

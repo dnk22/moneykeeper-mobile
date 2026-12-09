@@ -1,4 +1,4 @@
-import { getAccountTypeById } from 'utils/constants/account';
+import { getAccountTypeById } from 'modules/account/constants';
 import { dataLevelProps } from './types';
 
 export function convertFinancialData(data: any, isOwnedViewType: boolean) {

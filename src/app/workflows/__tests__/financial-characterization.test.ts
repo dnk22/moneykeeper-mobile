@@ -1,20 +1,26 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
 import { SyncQueueAction } from 'core/database/models/syncQueue.model';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
-import { accountLocalQuery, transactionLocalQuery } from 'database/querying';
+import { accountLocalQuery } from 'modules/account/repositories/local';
+import { transactionLocalQuery } from 'modules/transaction/repositories/local';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
-import type { TAccount, TTransactions } from 'database/types';
-import { changeAccountStatusById, requestDeleteAccount, requestUpdateAccount } from 'services/api/accounts';
-import { deleteTransactionById, updateTransaction, updateTransactionTransfer } from 'services/api/transactions';
-import { accountsFb } from 'services/firebase/db/accounts';
-import { transactionsFb } from 'services/firebase/db/transactions';
-import { addStatementDates, generateMonthlyStatements, groupAccountDataByKey, groupTransactionsByDay } from 'utils/algorithm';
-import { MAP_LEND_BORROW, TRANSACTION_TYPE } from 'utils/constants';
+import type { TAccount } from 'modules/account/types';
+import type { TTransactions } from 'modules/transaction/types';
+import { changeAccountStatusById, requestUpdateAccount } from 'modules/account/services';
+import { requestDeleteAccount } from 'app/workflows/delete-account.workflow';
+import { deleteTransactionById, updateTransaction, updateTransactionTransfer } from 'modules/transaction/services';
+import { accountsFb } from 'modules/account/repositories/remote';
+import { transactionsFb } from 'modules/transaction/repositories/remote';
+import { addStatementDates, generateMonthlyStatements, groupTransactionsByDay } from 'modules/transaction/utils';
+import { groupAccountDataByKey } from 'modules/account/utils';
+import { MAP_LEND_BORROW, TRANSACTION_TYPE } from 'modules/transaction/constants';
 
-jest.mock('database/querying', () => ({
+jest.mock('modules/account/repositories/local/account.repository', () => ({
   accountLocalQuery: {
     addAccount: jest.fn(), updateAccount: jest.fn(), changeAccountStatusById: jest.fn(), deleteAccountById: jest.fn(),
   },
+}));
+jest.mock('modules/transaction/repositories/local/transaction.repository', () => ({
   transactionLocalQuery: {
     addNewTransaction: jest.fn(), updateTransaction: jest.fn(), softDeleteTransactionById: jest.fn(), clearTransactionsForAccount: jest.fn(),
   },
@@ -24,10 +30,10 @@ jest.mock('modules/balance/repositories/local', () => ({
     addNewBalance: jest.fn(), updateBalance: jest.fn(), calculateBalanceAccountByDate: jest.fn(), deleteBalance: jest.fn(),
   },
 }));
-jest.mock('services/firebase/db/accounts', () => ({
+jest.mock('modules/account/repositories/remote/account.repository', () => ({
   accountsFb: { addNewAccount: jest.fn(), updateAccount: jest.fn(), deleteAccountById: jest.fn() },
 }));
-jest.mock('services/firebase/db/transactions', () => ({
+jest.mock('modules/transaction/repositories/remote/transaction.repository', () => ({
   transactionsFb: {
     addNewTransaction: jest.fn(), updateTransaction: jest.fn(), deleteTransactionById: jest.fn(), deleteTransactions: jest.fn(),
   },

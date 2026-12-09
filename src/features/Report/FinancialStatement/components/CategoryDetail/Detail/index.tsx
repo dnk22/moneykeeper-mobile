@@ -4,12 +4,13 @@ import { View } from 'react-native';
 import FlatListComponent from 'ui/components/FlatList';
 import RNText from 'ui/components/Text';
 import { getTotalAmount } from 'utils/algorithm';
-import ItemSettingsModal from 'features/account/AccountDashboard/components/ItemSettingsModal';
-import { TAccount } from 'database/types';
+import { ItemSettingsModal } from 'modules/account/components';
+import type { AccountScreenActions } from 'modules/account/types';
+import type { TAccount } from 'modules/account/types';
 import Item from './Item';
 import { dataLevelProps } from '../types';
 
-function Detail() {
+function Detail({ accountActions }: { accountActions: AccountScreenActions }) {
   const refreshStatement = useFinancialStatementStore((state) => state.refreshStatement);
   const [isShowModal, setIsShowModal] = useState(false);
   const currentAccountPressed = useRef<TAccount | any>(null);
@@ -65,6 +66,7 @@ function Detail() {
         maintainVisibleContentPosition={{ disabled: true }}
       />
       <ItemSettingsModal
+        actions={accountActions}
         isShowModal={isShowModal}
         onToggleModal={onToggleModal}
         currentAccount={currentAccountPressed.current}

@@ -3,7 +3,7 @@ import { TransactionParamList } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
 
 // import route component
-import AddTransactions from 'features/transaction/AddTransaction';
+import AddTransactions from 'modules/transaction/screens/add-transaction';
 import { useCustomTheme } from 'resources/theme';
 import SharedScreens from './SharedStacks';
 

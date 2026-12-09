@@ -1,4 +1,4 @@
-import { TRANSACTION_TYPE } from 'utils/constants';
+import { TRANSACTION_TYPE } from 'modules/transaction/constants';
 import { ROUTES } from 'navigation/constants/routes';
 import { SharedStackParamsList } from './shared';
 import { NavigationProp, RouteProp } from '@react-navigation/native';

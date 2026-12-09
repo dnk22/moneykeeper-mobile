@@ -10,7 +10,7 @@ import { formatNumber } from 'core/utils/math';
 import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';
-import { ACCOUNT_CATEGORY_ID } from 'utils/constants/account';
+import { ACCOUNT_CATEGORY_ID } from 'modules/account/constants';
 import { ROUTES } from 'navigation/constants/routes';
 import { dataLevelProps } from '../types';
 import styles from '../styles';
