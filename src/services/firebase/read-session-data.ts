@@ -1,11 +1,18 @@
+import { FirebaseError } from './types';
+
+export const PROFILE_READ_TIMEOUT_MS = 30000;
+
 /** Bootstrap reads can remain pending while Realtime Database is offline. */
-export async function readSessionData<T>(request: Promise<T>): Promise<T> {
+export async function readSessionData<T>(request: Promise<T>, timeoutMs = 15000): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
       request,
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Session data request timed out')), 15000);
+        timer = setTimeout(
+          () => reject(new FirebaseError('session/read-timeout', 'Session data request timed out')),
+          timeoutMs,
+        );
       }),
     ]);
   } finally {

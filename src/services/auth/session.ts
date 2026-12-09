@@ -1,4 +1,5 @@
-import { readSessionData } from 'services/firebase/read-session-data';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'services/firebase/read-session-data';
+import { getProfileRecoveryReason, resolveProfileOnboarding } from 'services/firebase/profile-onboarding';
 import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import { clearAllData } from 'database/index';
 import { useAuthStore } from 'features/Auth/store/auth.store';
@@ -102,14 +103,11 @@ export class AuthSession {
       cloudOnboarded ??
       (onboarding?.userId === uid && localData?.isReady ? onboarding.isCompleted : undefined);
     if (isCompleted === undefined) {
-      const profile = await withInitializationStage('Hồ sơ tài khoản', () =>
-        readSessionData(userService.getUserProfile()),
-      );
-      assertActive();
-      if (typeof profile?.isOnboarded !== 'boolean') {
-        throw new InitializationStageError('Hồ sơ tài khoản', new Error('Invalid onboarding status'));
-      }
-      isCompleted = profile.isOnboarded;
+      isCompleted = await withInitializationStage('Hồ sơ tài khoản', async () => {
+        const profile = await readSessionData(userService.getUserProfile(), PROFILE_READ_TIMEOUT_MS);
+        assertActive();
+        return resolveProfileOnboarding(profile);
+      });
     }
 
     if (!localData) {
@@ -175,13 +173,16 @@ export class AuthSession {
       error instanceof Error && controlledMessages.includes(error.message)
         ? error.message
         : error instanceof InitializationStageError
-          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. Vui lòng thử lại hoặc đăng xuất.`
+          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. ${error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''}Vui lòng thử lại hoặc đăng xuất.`
           : recoveryMessage;
     if (__DEV__) {
       const original = error instanceof InitializationStageError ? error.original : error;
       console.warn('[AuthSession] Recovery', {
         stage: error instanceof InitializationStageError ? error.stage : 'Session',
         errorType: original instanceof Error ? original.name : typeof original,
+        errorCode: original instanceof FirebaseError && /^[a-z0-9/_-]{1,80}$/i.test(original.code)
+          ? original.code
+          : undefined,
       });
     }
     this.setError(message);

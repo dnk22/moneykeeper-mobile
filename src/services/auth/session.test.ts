@@ -250,11 +250,11 @@ it('releases bootstrap loading if an unresolved offline profile read times out',
   try {
     profile.mockImplementationOnce(() => new Promise(() => {}));
     changeIdentity('A');
-    await jest.advanceTimersByTimeAsync(15000);
+    await jest.advanceTimersByTimeAsync(30000);
     expect(useAuthStore.getState().status).toBe('initializing');
     expect(useAppStore.getState().appLoading).toBe(false);
     expect(init).not.toHaveBeenCalled();
-    expect(error).toHaveBeenLastCalledWith(expect.stringContaining('thử lại'));
+    expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Firebase không phản hồi'));
   } finally {
     jest.useRealTimers();
   }
@@ -307,4 +307,40 @@ it('exposes the failing bootstrap stage without exposing the underlying payload'
   expect(error.mock.lastCall?.[0]).not.toContain('private diagnostic details');
   expect(init).not.toHaveBeenCalled();
   expect(clearAllData).not.toHaveBeenCalled();
+});
+
+
+it('normalizes an existing profile with a numeric onboarding flag', async () => {
+  profile.mockResolvedValueOnce({
+    ...profileFor(true),
+    isOnboarded: 1 as unknown as boolean,
+  });
+  changeIdentity('A');
+  await afterQueue();
+  expect(init).toHaveBeenCalledTimes(1);
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'authenticated',
+    onboarding: { isCompleted: true },
+  });
+});
+
+it('reports a missing profile without claiming database ownership', async () => {
+  profile.mockResolvedValueOnce(null);
+  changeIdentity('A');
+  await afterQueue();
+  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Không tìm thấy hồ sơ'));
+  expect(init).not.toHaveBeenCalled();
+  expect(useAuthStore.getState().localData).toBeNull();
+});
+
+it('reports permission errors on the explicit login path', async () => {
+  changeIdentity(null);
+  await afterQueue();
+  firebase.signInWithEmailAndPassword.mockImplementationOnce(async () => {
+    changeIdentity('A');
+    return { data: null, error: new FirebaseError('database/permission-denied', 'private details') };
+  });
+  await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
+  expect(error).toHaveBeenLastCalledWith(expect.stringContaining('Firebase từ chối quyền đọc hồ sơ'));
+  expect(init).not.toHaveBeenCalled();
 });

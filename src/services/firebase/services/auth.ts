@@ -38,7 +38,8 @@
  *    - [ ] IP Tracking
  */
 import { FirebaseAuthTypes, getAuth } from '@react-native-firebase/auth';
-import { readSessionData } from '../read-session-data';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from '../read-session-data';
+import { resolveProfileOnboarding } from '../profile-onboarding';
 import { TLogin, TRegister } from 'utils/types/auth';
 import { userService } from './user';
 import defaultSettings from 'features/Settings/store/settings.defaults';
@@ -113,12 +114,12 @@ class FireBaseAuthService {
       const credential = await this.auth.signInWithEmailAndPassword(email, password);
       const uid = credential.user.uid;
       this.assertCurrentUser(uid);
-      const userProfile = await readSessionData(userService.getUserProfile());
+      const userProfile = await readSessionData(
+        userService.getUserProfile(),
+        PROFILE_READ_TIMEOUT_MS,
+      );
       this.assertCurrentUser(uid);
-      if (typeof userProfile?.isOnboarded !== 'boolean') {
-        throw new FirebaseError('user-not-found', 'User profile not found');
-      }
-      return { data: { isOnBoard: userProfile.isOnboarded, uid }, error: null };
+      return { data: { isOnBoard: resolveProfileOnboarding(userProfile), uid }, error: null };
     } catch (error: any) {
       return {
         data: null,
