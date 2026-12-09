@@ -9,7 +9,7 @@ import { showToast } from 'ui/utils/toast';
 import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
 import { TransactionParamListProps } from 'navigation/types';
 import { ROUTES } from 'navigation/constants/routes';
-import { balanceLocalQuery } from 'database/querying';
+import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { AddTransactionType } from '../type';
 
 function useTransferLogic({ params, onSubmitSuccess }: AddTransactionType) {

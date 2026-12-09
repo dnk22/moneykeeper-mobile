@@ -1,6 +1,6 @@
 // src/database/local/BalanceLocalDataSource.ts
 
-import { TBalance } from 'database/types';
+import type { TBalance } from '../../types/balance.types';
 import { database } from 'core/database/index';
 import { BalanceModel } from 'core/database/models';
 import { BALANCE } from 'core/database/constants';

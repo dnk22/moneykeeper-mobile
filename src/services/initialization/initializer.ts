@@ -2,7 +2,7 @@ import { TInitializer, InitializerOptions, InitializerDataSource } from './types
 import { ACCOUNTS, BANKS, TRANSACTION_CATEGORY, TRANSACTIONS } from 'core/database/constants';
 import { database } from 'core/database/index';
 import { AccountModel, BankModel, TransactionModel, CategoriesModel } from 'core/database/models';
-import { balanceLocalQuery } from 'database/querying';
+import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { TAccount, TTransactions } from 'database/types';
 import { Q } from '@nozbe/watermelondb';
 import size from 'lodash/size';

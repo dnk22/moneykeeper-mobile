@@ -1,7 +1,8 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
 import { SyncQueueAction } from 'core/database/models/syncQueue.model';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
-import { accountLocalQuery, balanceLocalQuery, transactionLocalQuery } from 'database/querying';
+import { accountLocalQuery, transactionLocalQuery } from 'database/querying';
+import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import type { TAccount, TTransactions } from 'database/types';
 import { changeAccountStatusById, requestDeleteAccount, requestUpdateAccount } from 'services/api/accounts';
 import { deleteTransactionById, updateTransaction, updateTransactionTransfer } from 'services/api/transactions';
@@ -14,11 +15,13 @@ jest.mock('database/querying', () => ({
   accountLocalQuery: {
     addAccount: jest.fn(), updateAccount: jest.fn(), changeAccountStatusById: jest.fn(), deleteAccountById: jest.fn(),
   },
-  balanceLocalQuery: {
-    addNewBalance: jest.fn(), updateBalance: jest.fn(), calculateBalanceAccountByDate: jest.fn(), deleteBalance: jest.fn(),
-  },
   transactionLocalQuery: {
     addNewTransaction: jest.fn(), updateTransaction: jest.fn(), softDeleteTransactionById: jest.fn(), clearTransactionsForAccount: jest.fn(),
+  },
+}));
+jest.mock('modules/balance/repositories/local', () => ({
+  balanceLocalQuery: {
+    addNewBalance: jest.fn(), updateBalance: jest.fn(), calculateBalanceAccountByDate: jest.fn(), deleteBalance: jest.fn(),
   },
 }));
 jest.mock('services/firebase/db/accounts', () => ({

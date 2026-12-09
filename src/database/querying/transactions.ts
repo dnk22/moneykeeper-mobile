@@ -7,7 +7,7 @@ import { TTransactions } from 'database/types';
 import { Q } from '@nozbe/watermelondb';
 import isEqual from 'lodash/isEqual';
 import { TRANSACTION_TYPE } from 'utils/constants';
-import { balanceLocalQuery } from './balance';
+import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { categoriesLocalQuery } from 'modules/category/repositories/local';
 
 export type GetTransactionByDateOptions = {

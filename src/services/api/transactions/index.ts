@@ -1,6 +1,7 @@
 import { TRANSACTIONS } from 'core/database/constants';
 import { SyncQueueAction } from 'core/database/models/syncQueue.model';
-import { transactionLocalQuery, balanceLocalQuery } from 'database/querying';
+import { transactionLocalQuery } from 'database/querying';
+import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { TTransactions } from 'database/types';
 import { transactionsFb } from 'services/firebase/db/transactions';
