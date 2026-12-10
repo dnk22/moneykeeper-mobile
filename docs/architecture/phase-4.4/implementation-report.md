@@ -1,0 +1,30 @@
+# Phase 4.4 implementation report
+
+Frozen input: `1e2672a2e22e42ea86573bbfda6dd5365aa0530f` on `refactor/http-core`, descended from `dev` `a6baa69fe3439dd75209f217c61c8b00383d3dec`. Automated checks used Debian 13 x86-64, Node 24.22.3, and the checked-in Yarn 3.6.4. The candidate is this report's commit. Milestone commits separate the frozen audit, Fetch implementation, consumer/legacy cutover, and acceptance evidence. PR review only; dev was not changed or merged by this work.
+
+| Phase | Automated development result |
+| --- | --- |
+| 4.4.1 Consumer and compatibility audit | PASS: exact current tree and deps inventoried; App dormant bridge and Bank type-only consumer identified |
+| 4.4.2 Native Fetch replacement | PASS: tested pure config/URL/input and safe request/response contracts with injected transport |
+| 4.4.3 Authentication policy | PASS: no implicit credentials, refresh, replay, token operations or global auth navigation; active Firebase path preserved |
+| 4.4.4 Retry, timeout and cancellation | PASS: total budget, abort propagation, terminal races and bounded read-only retry verified with mocks/fake clocks |
+| 4.4.5 Consumer migration and Axios removal | PASS: local Bank contract retained, bridge removed, Axios absent from dependency tree, immutable Yarn clean |
+| 4.4.6 Regression and acceptance | PASS for the owner-approved automated scope; native/live/production remain deferred |
+
+## Implementation decisions
+
+- Named functional `createHttpClient` with explicit HTTPS base, relative endpoints resolved under the validated base path, encoded primitive queries, narrow JSON bodies and an optional typed decoder. No fallback URL/env, eager I/O, singleton, interceptor chain, implicit envelope, raw transport getter or global error framework. Safe `HttpError` exposes a scoped code and method/status where known, keeps technical cause, and never uses backend text as the public message.
+- Validate the request authority and path without relying on React Native's incomplete WHATWG normalization. Reject encoded separators, traversal, ambiguous hosts, embedded credentials and standard auth/cookie headers. Default Fetch options request omit-credentials and redirect rejection; reject a transport-reported redirect or changed final URL without reading its body. This detects some redirects after transport and is **not** a native prevention guarantee.
+- A default 10-second total deadline covers Fetch, body and every delay; override must be an integer 1–120,000 ms. Transport receives a real AbortSignal, caller pre-abort never dispatches, and interrupted work cannot keep the caller pending. Timer/listener resources are released and no new attempt is dispatched after terminal cancellation/deadline. Once the deadline has elapsed, timeout wins a simultaneous cancellation. A timeout cannot establish write non-commit.
+- Retry defaults to zero. Explicit GET/HEAD opt-in permits no more than two additional attempts, for network failure or 408/429/502/503/504 only. Base backoff is 250/500 ms. Accepted Retry-After on 429/503 is capped at 5 seconds and must fit the budget; a valid server delay outside policy ends the request rather than retrying earlier. No application replay of POST, PUT, PATCH or DELETE (positive write retry is invalid), 401/403, 500, cancellation, timeout or decoding failures.
+- Latest consumer inventory found no live REST usage. The App keeps the same AuthProvider and route composition with no HTTP logout/failure bridge. Bank now owns its former type-only response and still reads the local repository with the same status/data/toast behavior. Old Axios auth/token modules, demo and tests for 11 obsolete behaviors were retired; real App/Bank regression and the new client policy replace them. Storage Core, Firebase Auth/RTDB, DB, MMKV, Keychain values, native files and package versions were not changed. Yarn removed Axios and now-unreachable transitive entries; no dependency upgrades or new packages.
+- Relevant repo skills applied: React Native Best Practices (JS/native Fetch boundary), Upgrading React Native (installed source and lock verification without an upgrade), React Navigation (preserve active routes) and the software engineering workflow (isolated worktrees, integration evidence). Three implementation slices ran on GPT-6.2 Sol / high; the coordinating runtime's model was not independently verified.
+
+## Verification and limitations
+
+- `TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false`: **343/343 in 31 suites** versus frozen **226/226 in 29**. 125 new HTTP tests and 133 targeted tests including App/Bank/AuthProvider/navigation. No real API or real credentials, and no native automation or builds.
+- `yarn remove axios`, `yarn install --immutable`, `yarn why axios` and source/lock scan confirm removal with no remaining Axios resolution. Import scanner: 2,832 → 2,856 references, same inherited missing localization package, no new prohibited boundaries or runtime cycles; scanner self-tests 3/3.
+- TypeScript: **107 → 106 inherited diagnostics**, zero added by path/code/message, one removed with the old environment lookup; exit 2. ESLint remains blocked by inherited `eslint-plugin-jsx-a11y` setup, exit 2. `git diff --check` was clean.
+- Device/platform Fetch behavior is **deferred**. Source review shows the installed JS shim does not enforce redirect rejection, and the iOS redirect delegate can attach destination cookies. Native redirect-related network or write replay cannot be ruled out by a zero-retry client. Validate native URL/abort/TLS/redirect/cookie behavior before activating a real REST client and especially before any credentialed use. No backend, REST login/refresh protocol, token ownership/migration or pair atomicity was introduced. Phase 4.3 native key/cold restart/Keychain/Auth gates, Android and inherited financial risks remain open. No native compatibility or production acceptance implied.
+
+See the [consumer and compatibility audit](compatibility-audit.md) and [validation matrix](validation-matrix.tsv).

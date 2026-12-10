@@ -1,12 +1,15 @@
 import { banksLocalQuery } from '../repositories/local/bank.repository';
-import { TBank } from '../types/bank.types';
-import type { ApiResponse } from 'core/http/types';
+import type { TBank } from '../types/bank.types';
 import { showToast } from 'ui/utils/toast';
-import { TSearchBankParams } from '../types/bank-request.types';
+import type { TSearchBankParams } from '../types/bank-request.types';
 
-export async function fetchBankList(
-  payload: TSearchBankParams = {},
-): Promise<ApiResponse<TBank[]>> {
+type BankListResult = {
+  status: number;
+  data: TBank[];
+  message?: string;
+};
+
+export async function fetchBankList(payload: TSearchBankParams = {}): Promise<BankListResult> {
   try {
     return {
       status: 200,
