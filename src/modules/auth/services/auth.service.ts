@@ -37,10 +37,18 @@
  *    - [ ] Security Logs
  *    - [ ] IP Tracking
  */
-import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import { firebaseAuthClient } from 'core/firebase/auth-client';
-import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'core/firebase/read-session-data';
-import { FirebaseError, type FirebaseResponse } from 'core/firebase/types';
+import type { UserCredential, UpdateProfile } from 'core/firebase/auth/auth.types';
+import {
+  getCurrentUser,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut,
+  sendPasswordResetEmail,
+} from 'core/firebase/auth/auth.client';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'core/firebase/shared/firebase.timeout';
+import { FirebaseError, type FirebaseResponse } from 'core/firebase';
+import { normalizeFirebaseError } from 'core/firebase/shared/firebase.error';
 import defaultSettings from 'modules/settings/constants/settings.defaults';
 import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
 import { userService } from '../repositories/remote/user-profile.repository';
@@ -49,7 +57,8 @@ import { resolveProfileOnboarding } from '../utils/profile-onboarding';
 
 class FirebaseAuthService {
   private assertCurrentUser(uid: string) {
-    if (firebaseAuthClient.getCurrentUser()?.uid !== uid) throw new FirebaseError('auth/session-changed', 'Session changed');
+    if (getCurrentUser()?.uid !== uid)
+      throw new FirebaseError('auth/session-changed', 'Session changed');
   }
 
   private getSignUpErrorMessage(errorCode: string): string {
@@ -90,23 +99,18 @@ class FirebaseAuthService {
     password,
   }: TLogin): Promise<FirebaseResponse<{ isOnBoard: boolean; uid: string }>> {
     try {
-      const credential = await firebaseAuthClient.signInWithEmailAndPassword(email, password);
+      const credential = await signInWithEmailAndPassword(email, password);
       const uid = credential.user.uid;
       this.assertCurrentUser(uid);
       const userProfile = await readSessionData(
-        userService.getUserProfile(),
+        userService.getUserProfile(uid),
         PROFILE_READ_TIMEOUT_MS,
       );
       this.assertCurrentUser(uid);
       return { data: { isOnBoard: resolveProfileOnboarding(userProfile), uid }, error: null };
-    } catch (error: any) {
-      return {
-        data: null,
-        error: new FirebaseError(
-          error.code || 'unknown',
-          this.getSignInErrorMessage(error.code) || error.message,
-        ),
-      };
+    } catch (error) {
+      const { code } = normalizeFirebaseError(error, 'auth', 'signIn');
+      return { data: null, error: new FirebaseError(code, this.getSignInErrorMessage(code)) };
     }
   }
 
@@ -114,13 +118,13 @@ class FirebaseAuthService {
     email,
     password,
     displayName,
-  }: TRegister): Promise<FirebaseResponse<FirebaseAuthTypes.UserCredential>> {
+  }: TRegister): Promise<FirebaseResponse<UserCredential>> {
     try {
-      const userCredential = await firebaseAuthClient.createUserWithEmailAndPassword(email, password);
+      const userCredential = await createUserWithEmailAndPassword(email, password);
 
       // If displayName is provided, update the user profile
       if (displayName && userCredential.user) {
-        await firebaseAuthClient.updateProfile(userCredential.user, {
+        await updateProfile(userCredential.user, {
           displayName,
         });
       }
@@ -131,7 +135,7 @@ class FirebaseAuthService {
       // await userCredential.user?.sendEmailVerification();
 
       // Create user profile in the database
-      await userService.createUserProfile({ email, displayName });
+      await userService.createUserProfile({ email, displayName }, userCredential.user.uid);
 
       this.assertCurrentUser(userCredential.user.uid);
 
@@ -139,56 +143,40 @@ class FirebaseAuthService {
       await appSettingsFb.updateSettings({ newSettings: defaultSettings });
 
       return { data: userCredential, error: null };
-    } catch (error: any) {
-      return {
-        data: null,
-        error: new FirebaseError(
-          error.code || 'unknown',
-          this.getSignUpErrorMessage(error.code) || error.message,
-        ),
-      };
+    } catch (error) {
+      const { code } = normalizeFirebaseError(error, 'auth', 'signUp');
+      return { data: null, error: new FirebaseError(code, this.getSignUpErrorMessage(code)) };
     }
   }
 
   public async signOut(): Promise<FirebaseResponse<void>> {
     try {
-      await firebaseAuthClient.signOut();
+      await signOut();
       return { data: undefined, error: null };
-    } catch (error: any) {
-      return {
-        data: null,
-        error: new FirebaseError(error.code || 'unknown', error.message),
-      };
+    } catch (error) {
+      return { data: null, error: normalizeFirebaseError(error, 'auth', 'signOut') };
     }
   }
 
   public async resetPassword(email: string): Promise<FirebaseResponse<void>> {
     try {
-      await firebaseAuthClient.sendPasswordResetEmail(email);
+      await sendPasswordResetEmail(email);
       return { data: undefined, error: null };
-    } catch (error: any) {
-      return {
-        data: null,
-        error: new FirebaseError(error.code || 'unknown', error.message),
-      };
+    } catch (error) {
+      return { data: null, error: normalizeFirebaseError(error, 'auth', 'resetPassword') };
     }
   }
 
-  public async updateProfile(
-    profile: Partial<FirebaseAuthTypes.UpdateProfile>,
-  ): Promise<FirebaseResponse<void>> {
+  public async updateProfile(profile: Partial<UpdateProfile>): Promise<FirebaseResponse<void>> {
     try {
-      const user = firebaseAuthClient.getCurrentUser();
+      const user = getCurrentUser();
       if (!user) {
         throw new Error('No user is currently signed in');
       }
-      await firebaseAuthClient.updateProfile(user, profile);
+      await updateProfile(user, profile);
       return { data: undefined, error: null };
-    } catch (error: any) {
-      return {
-        data: null,
-        error: new FirebaseError(error.code || 'unknown', error.message),
-      };
+    } catch (error) {
+      return { data: null, error: normalizeFirebaseError(error, 'auth', 'updateProfile') };
     }
   }
 }

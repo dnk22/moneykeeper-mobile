@@ -1,71 +1,56 @@
+import { getApp } from '@react-native-firebase/app';
 import { getAuth } from '@react-native-firebase/auth';
 import { getDatabase } from '@react-native-firebase/database';
-import { PROFILE_READ_TIMEOUT_MS } from 'core/firebase/read-session-data';
+import { PROFILE_READ_TIMEOUT_MS } from 'core/firebase/shared/firebase.timeout';
 import defaultSettings from 'modules/settings/constants/settings.defaults';
 import { fireBaseAuthService } from './auth.service';
 
-// Avoid loading app configuration (which has no Jest environment), while exercising both clients.
-jest.mock('core/firebase/config', () => ({
-  FB_PATH: { USERS: 'users', USER_PROFILE: 'profile', SETTINGS: 'settings' },
-}));
+jest.mock('@react-native-firebase/app', () => ({ getApp: jest.fn(() => ({ name: '[DEFAULT]' })) }));
 jest.mock('@react-native-firebase/auth', () => {
   let currentUid: string | null = 'synthetic-user';
   const readCurrentUser = jest.fn();
-  const auth = {
-    get currentUser() {
-      readCurrentUser();
-      return currentUid ? { uid: currentUid } : null;
-    },
-    setCurrentUid(uid: string | null) {
+  return {
+    getAuth: jest.fn(() => ({
+      get currentUser() {
+        readCurrentUser();
+        return currentUid ? { uid: currentUid } : null;
+      },
+    })),
+    setCurrentUid: (uid: string | null) => {
       currentUid = uid;
     },
     readCurrentUser,
+    onAuthStateChanged: jest.fn(() => jest.fn()),
     signInWithEmailAndPassword: jest.fn(),
     createUserWithEmailAndPassword: jest.fn(),
+    updateProfile: jest.fn(),
   };
-  return { getAuth: jest.fn(() => auth) };
 });
-jest.mock('@react-native-firebase/database', () => {
-  const once = jest.fn();
-  const set = jest.fn();
-  const update = jest.fn();
-  const database = {
-    ref: jest.fn(() => ({ once, set, update })),
-    once,
-    set,
-    update,
-    setPersistenceEnabled: jest.fn(),
-  };
-  return { getDatabase: jest.fn(() => database) };
-});
-
-interface Snapshot {
-  val: () => unknown;
-}
+jest.mock('@react-native-firebase/database', () => ({
+  getDatabase: jest.fn(() => ({ name: 'database' })),
+  ref: jest.fn((_db, path) => path),
+  get: jest.fn(),
+  set: jest.fn(),
+  update: jest.fn(),
+}));
 
 interface AuthFixture {
   setCurrentUid: (uid: string | null) => void;
   readCurrentUser: jest.Mock<void, []>;
-  signInWithEmailAndPassword: jest.Mock<Promise<unknown>, [string, string]>;
-  createUserWithEmailAndPassword: jest.Mock<Promise<unknown>, [string, string]>;
+  signInWithEmailAndPassword: jest.Mock<Promise<unknown>>;
+  createUserWithEmailAndPassword: jest.Mock<Promise<unknown>>;
+  updateProfile: jest.Mock<Promise<unknown>>;
 }
 
 interface DatabaseFixture {
-  ref: jest.Mock<unknown, [string]>;
-  once: jest.Mock<Promise<Snapshot>, [string]>;
-  set: jest.Mock<Promise<void>, [object]>;
-  update: jest.Mock<Promise<void>, [object]>;
-  setPersistenceEnabled: jest.Mock<void, [boolean]>;
+  ref: jest.Mock;
+  get: jest.Mock<Promise<{ val: () => unknown }>>;
+  set: jest.Mock<Promise<void>>;
+  update: jest.Mock<Promise<void>>;
 }
 
-const authMock = jest.requireMock<{ getAuth: jest.Mock<AuthFixture> }>(
-  '@react-native-firebase/auth',
-);
-const databaseMock = jest.requireMock<{ getDatabase: jest.Mock<DatabaseFixture> }>(
-  '@react-native-firebase/database',
-);
-const auth = authMock.getAuth.mock.results[0].value;
-const database = databaseMock.getDatabase.mock.results[0].value;
+const auth = jest.requireMock<AuthFixture>('@react-native-firebase/auth');
+const database = jest.requireMock<DatabaseFixture>('@react-native-firebase/database');
 const credentials = {
   email: 'synthetic@example.test',
   password: 'synthetic-test-password',
@@ -74,24 +59,18 @@ const registration = { ...credentials, displayName: 'Synthetic User' };
 const uid = 'synthetic-user';
 const profilePath = `users/${uid}/profile`;
 const settingsPath = `users/${uid}/settings`;
-const credential = { user: { uid, updateProfile: jest.fn() } };
+const credential = { user: { uid } };
 
 beforeEach(() => {
   auth.setCurrentUid(uid);
   auth.readCurrentUser.mockReset();
   auth.signInWithEmailAndPassword.mockReset();
   auth.createUserWithEmailAndPassword.mockReset();
-  credential.user.updateProfile.mockReset();
+  auth.updateProfile.mockReset();
   database.ref.mockClear();
-  database.once.mockReset();
+  database.get.mockReset();
   database.set.mockReset();
   database.update.mockReset();
-});
-
-it('creates one SDK auth and database client with the same persistence flag', () => {
-  expect(getAuth).toHaveBeenCalledTimes(1);
-  expect(getDatabase).toHaveBeenCalledTimes(1);
-  expect(database.setPersistenceEnabled.mock.calls).toEqual([[false]]);
 });
 
 it('checks the UID before and after the profile read during login', async () => {
@@ -103,7 +82,7 @@ it('checks the UID before and after the profile read during login', async () => 
   auth.readCurrentUser.mockImplementation(() => {
     trace.push('identity');
   });
-  database.once.mockImplementation(async () => {
+  database.get.mockImplementation(async () => {
     trace.push('profile');
     return { val: () => ({ isOnboarded: '1' }) };
   });
@@ -113,12 +92,34 @@ it('checks the UID before and after the profile read during login', async () => 
     error: null,
   });
   expect(auth.signInWithEmailAndPassword).toHaveBeenCalledWith(
+    jest.mocked(getAuth).mock.results[0].value,
     credentials.email,
     credentials.password,
   );
-  expect(database.ref.mock.calls).toEqual([[profilePath]]);
-  expect(database.once.mock.calls).toEqual([['value']]);
-  expect(trace).toEqual(['credential', 'identity', 'identity', 'profile', 'identity']);
+  expect(database.ref.mock.calls).toEqual([
+    [jest.mocked(getDatabase).mock.results[0].value, profilePath],
+  ]);
+  expect(database.get.mock.calls).toEqual([[profilePath]]);
+  expect(trace).toEqual([
+    'credential',
+    'identity',
+    'identity',
+    'identity',
+    'profile',
+    'identity',
+    'identity',
+  ]);
+});
+
+it('shares one native default app across the lazily initialized auth and database clients', async () => {
+  auth.signInWithEmailAndPassword.mockResolvedValue(credential);
+  database.get.mockResolvedValue({ val: () => ({ isOnboarded: true }) });
+  await fireBaseAuthService.signInWithEmailAndPassword(credentials);
+  const app = jest.mocked(getApp).mock.results[0].value;
+  expect(getAuth).toHaveBeenCalledTimes(1);
+  expect(getAuth).toHaveBeenCalledWith(app);
+  expect(getDatabase).toHaveBeenCalledTimes(1);
+  expect(getDatabase).toHaveBeenCalledWith(app);
 });
 
 it('returns the existing credential error without reading the database', async () => {
@@ -136,7 +137,7 @@ it.each([
   { value: { isOnboarded: 'unknown' }, code: 'profile/invalid-onboarding' },
 ])('does not accept a missing or invalid profile ($code)', async ({ value, code }) => {
   auth.signInWithEmailAndPassword.mockImplementation(async () => credential);
-  database.once.mockResolvedValue({ val: () => value });
+  database.get.mockResolvedValue({ val: () => value });
 
   await expect(fireBaseAuthService.signInWithEmailAndPassword(credentials)).resolves.toMatchObject({
     data: null,
@@ -146,7 +147,7 @@ it.each([
 
 it('preserves the login response when the profile read fails', async () => {
   auth.signInWithEmailAndPassword.mockImplementation(async () => credential);
-  database.once.mockRejectedValue({ code: 'database/permission-denied', message: 'fixture' });
+  database.get.mockRejectedValue({ code: 'database/permission-denied', message: 'fixture' });
 
   await expect(fireBaseAuthService.signInWithEmailAndPassword(credentials)).resolves.toMatchObject({
     data: null,
@@ -158,7 +159,7 @@ it('times out an unresolved profile read without treating the session as onboard
   jest.useFakeTimers();
   try {
     auth.signInWithEmailAndPassword.mockImplementation(async () => credential);
-    database.once.mockReturnValue(new Promise(() => {}));
+    database.get.mockReturnValue(new Promise(() => {}));
 
     const login = fireBaseAuthService.signInWithEmailAndPassword(credentials);
     await jest.advanceTimersByTimeAsync(PROFILE_READ_TIMEOUT_MS);
@@ -176,7 +177,7 @@ it.each(['before profile read', 'after profile read'])(
   async (timing) => {
     auth.signInWithEmailAndPassword.mockImplementation(async () => credential);
     if (timing === 'before profile read') auth.setCurrentUid('other-fixture');
-    database.once.mockImplementation(async () => {
+    database.get.mockImplementation(async () => {
       auth.setCurrentUid('other-fixture');
       return { val: () => ({ isOnboarded: true }) };
     });
@@ -187,7 +188,7 @@ it.each(['before profile read', 'after profile read'])(
       data: null,
       error: { code: 'auth/session-changed' },
     });
-    expect(database.once).toHaveBeenCalledTimes(timing === 'before profile read' ? 0 : 1);
+    expect(database.get).toHaveBeenCalledTimes(timing === 'before profile read' ? 0 : 1);
   },
 );
 
@@ -202,9 +203,9 @@ function mockProvisioning(failure?: string) {
     runStage('credential');
     return credential;
   });
-  credential.user.updateProfile.mockImplementation(async () => runStage('displayName'));
+  auth.updateProfile.mockImplementation(async () => runStage('displayName'));
   database.set.mockImplementation(async () => runStage('profile'));
-  database.once.mockImplementation(async () => {
+  database.get.mockImplementation(async () => {
     runStage('settings read');
     return { val: () => null };
   });
@@ -226,12 +227,18 @@ it('provisions the existing profile and settings payloads in order', async () =>
     'settings read',
     'settings write',
   ]);
-  expect(credential.user.updateProfile.mock.calls).toEqual([
-    [{ displayName: registration.displayName }],
+  expect(auth.updateProfile.mock.calls).toEqual([
+    [credential.user, { displayName: registration.displayName }],
   ]);
-  expect(database.ref.mock.calls).toEqual([[profilePath], [settingsPath], [settingsPath]]);
+  expect(database.ref.mock.calls).toEqual(
+    [profilePath, settingsPath, settingsPath].map((path) => [
+      jest.mocked(getDatabase).mock.results[0].value,
+      path,
+    ]),
+  );
   expect(database.set.mock.calls).toEqual([
     [
+      profilePath,
       {
         email: registration.email,
         displayName: registration.displayName,
@@ -241,7 +248,7 @@ it('provisions the existing profile and settings payloads in order', async () =>
       },
     ],
   ]);
-  expect(database.update.mock.calls).toEqual([[defaultSettings]]);
+  expect(database.update.mock.calls).toEqual([[settingsPath, defaultSettings]]);
 });
 
 it('stops provisioning when the UID changes after the profile write', async () => {
@@ -254,7 +261,9 @@ it('stops provisioning when the UID changes after the profile write', async () =
       error: { code: 'auth/session-changed' },
     },
   );
-  expect(database.ref.mock.calls).toEqual([[profilePath]]);
+  expect(database.ref.mock.calls).toEqual([
+    [jest.mocked(getDatabase).mock.results[0].value, profilePath],
+  ]);
   expect(database.update).not.toHaveBeenCalled();
 });
 

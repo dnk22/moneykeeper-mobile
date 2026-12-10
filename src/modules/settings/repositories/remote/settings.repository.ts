@@ -1,7 +1,7 @@
-// src/services/user/AppSettings.ts
-import { FB_PATH } from 'core/firebase/config';
-import { TSettings } from '../../types/settings.types';
-import { databaseService } from 'core/firebase/database-client';
+import { captureFirebaseSession, requireCurrentUid } from 'core/firebase/auth/auth.client';
+import { FB_PATH } from 'core/firebase/database/database.paths';
+import type { TSettings } from '../../types/settings.types';
+import { readUserData, updateUserData } from 'core/firebase/database/database.client';
 
 export class AppSettings {
   private static instance: AppSettings;
@@ -21,15 +21,12 @@ export class AppSettings {
    * @param path Đường dẫn tùy chọn để lấy thiết lập cụ thể.
    * @returns Trả về một phần của TSettings hoặc null nếu không có thiết lập nào.
    */
-  public async getSettingStatus(path?: string): Promise<Partial<TSettings> | null> {
+  public async getSettingStatus(
+    path?: string,
+    uid = requireCurrentUid(),
+  ): Promise<Partial<TSettings> | null> {
     const settingPath = path ? `${FB_PATH.SETTINGS}/${path}` : FB_PATH.SETTINGS;
-    const { data, error } = await databaseService.get<TSettings>(settingPath);
-
-    if (error) {
-      return null;
-    }
-
-    return data;
+    return readUserData<TSettings>(uid, settingPath);
   }
 
   /**
@@ -45,15 +42,13 @@ export class AppSettings {
     path?: string;
     newSettings: any;
   }): Promise<Error | void> {
-    if (path) {
-      const currentSettings = await this.getSettingStatus(path);
-      const updatedSettings = { ...currentSettings, ...newSettings };
-      await databaseService.update(`${FB_PATH.SETTINGS}/${path}`, { ...updatedSettings });
-      return;
-    }
-    const currentSettings = await this.getSettingStatus();
+    const uid = requireCurrentUid();
+    const assertSession = captureFirebaseSession(uid);
+    const currentSettings = await this.getSettingStatus(path, uid);
+    assertSession();
     const updatedSettings = { ...currentSettings, ...newSettings };
-    await databaseService.update(FB_PATH.SETTINGS, updatedSettings);
+    const settingPath = path ? `${FB_PATH.SETTINGS}/${path}` : FB_PATH.SETTINGS;
+    await updateUserData(uid, settingPath, updatedSettings);
   }
 }
 

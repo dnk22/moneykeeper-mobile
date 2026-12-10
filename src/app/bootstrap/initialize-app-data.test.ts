@@ -1,7 +1,7 @@
 import { ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE } from 'core/database/constants';
 import { database } from 'core/database/index';
-import { FB_PATH } from 'core/firebase/config';
-import { databaseService } from 'core/firebase/database-client';
+import { FB_PATH } from 'core/firebase/database/database.paths';
+import { readDefaultData, readUserData } from 'core/firebase/database/database.client';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { categoriesLocalQuery } from 'modules/category/repositories/local';
 import { useSettingsStore } from 'modules/settings/store';
@@ -42,7 +42,7 @@ jest.mock('modules/balance/repositories/local', () => ({
 jest.mock('modules/category/repositories/local', () => ({
   categoriesLocalQuery: { getLendBorrowData: jest.fn() },
 }));
-jest.mock('core/firebase/config', () => ({
+jest.mock('core/firebase/database/database.paths', () => ({
   FB_PATH: {
     DEFAULT_DATA_BANKS: 'default_data/banks',
     DEFAULT_DATA_CATEGORIES: 'default_data/categories',
@@ -52,14 +52,16 @@ jest.mock('core/firebase/config', () => ({
     TRANSACTIONS: 'transactions',
   },
 }));
-jest.mock('core/firebase/database-client', () => ({
-  databaseService: { getDefaultPath: jest.fn(), get: jest.fn() },
+jest.mock('core/firebase/auth/auth.client', () => ({ requireCurrentUid: () => 'synthetic-user' }));
+jest.mock('core/firebase/database/database.client', () => ({
+  readDefaultData: jest.fn(),
+  readUserData: jest.fn(),
 }));
 
 const mockReadLocalRows = jest.fn<Promise<{ present: number }[]>, [string]>();
 const query = jest.mocked(categoriesLocalQuery.getLendBorrowData);
-const getDefaultPath = jest.mocked(databaseService.getDefaultPath);
-const getUserPath = jest.mocked(databaseService.get);
+const getDefaultPath = jest.mocked(readDefaultData);
+const getUserPath = jest.mocked(readUserData);
 const remoteSettings = {
   config: { hideBalance: true },
   transactions: { display: { income: false } },
@@ -74,11 +76,10 @@ beforeEach(() => {
   jest.resetAllMocks();
   useSettingsStore.getState().resetSettings();
   useCategoryStore.getState().resetCategories();
-  getDefaultPath.mockResolvedValue({ data: null, error: null });
-  getUserPath.mockImplementation(async (path) => ({
-    data: path === FB_PATH.SETTINGS ? remoteSettings : null,
-    error: null,
-  }));
+  getDefaultPath.mockResolvedValue(null);
+  getUserPath.mockImplementation(async (_uid, path) =>
+    path === FB_PATH.SETTINGS ? remoteSettings : null,
+  );
 });
 
 it('uses the canonical category IDs and applies settings without a dispatch argument', async () => {
@@ -97,9 +98,9 @@ it('runs bootstrap reads and writes before mapping debt categories and applying 
   const events: string[] = [];
   getDefaultPath.mockImplementation(async (path) => {
     events.push(path);
-    return { data: null, error: null };
+    return null;
   });
-  getUserPath.mockImplementation(async (path) => {
+  getUserPath.mockImplementation(async (_uid, path) => {
     events.push(path);
     const snapshots = {
       [FB_PATH.ACCOUNTS]: { 'a-1': { id: 'a-1', initialAmount: 100 } },
@@ -108,7 +109,7 @@ it('runs bootstrap reads and writes before mapping debt categories and applying 
       },
       [FB_PATH.SETTINGS]: remoteSettings,
     };
-    return { data: snapshots[path] ?? null, error: null };
+    return snapshots[path] ?? null;
   });
   jest.mocked(database.batch).mockImplementation(async (...records) => {
     events.push('account and transaction batch');
@@ -157,7 +158,7 @@ it('runs bootstrap reads and writes before mapping debt categories and applying 
 
 it('does not read settings or restore debt mapping when a seed stage fails', async () => {
   getDefaultPath
-    .mockResolvedValueOnce({ data: null, error: null })
+    .mockResolvedValueOnce(null)
     .mockRejectedValueOnce(new Error('category source unavailable'));
 
   await expect(initializeAppData(jest.fn())).rejects.toMatchObject({
@@ -165,7 +166,7 @@ it('does not read settings or restore debt mapping when a seed stage fails', asy
     stage: 'Danh mục giao dịch',
     original: new Error('Failed to initialize categories: category source unavailable'),
   });
-  expect(getUserPath.mock.calls).toEqual([[FB_PATH.BANKS]]);
+  expect(getUserPath.mock.calls).toEqual([['synthetic-user', FB_PATH.BANKS]]);
   expect(database.batch).not.toHaveBeenCalled();
   expect(query).not.toHaveBeenCalled();
   expect(useSettingsStore.getState().settings.config.hideBalance).toBe(false);

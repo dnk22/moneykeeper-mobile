@@ -1,4 +1,2 @@
-export { firebaseAuthClient } from './auth-client';
-export { databaseService } from './database-client';
-export { FirebaseError } from './types';
-export type { FirebaseResponse } from './types';
+export { FirebaseError } from './shared/firebase.error';
+export type { FirebaseResponse } from './shared/firebase.types';

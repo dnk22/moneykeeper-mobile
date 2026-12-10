@@ -1,7 +1,10 @@
-import { firebaseAuthClient } from 'core/firebase/auth-client';
-import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'core/firebase/read-session-data';
-import { getProfileRecoveryReason, resolveProfileOnboarding } from 'modules/auth/utils/profile-onboarding';
-import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
+import { getCurrentUser, onAuthStateChanged } from 'core/firebase/auth/auth.client';
+import { PROFILE_READ_TIMEOUT_MS, readSessionData } from 'core/firebase/shared/firebase.timeout';
+import {
+  getProfileRecoveryReason,
+  resolveProfileOnboarding,
+} from 'modules/auth/utils/profile-onboarding';
+import type { User } from 'core/firebase/auth/auth.types';
 import { clearAllData } from 'core/database/index';
 import { useAuthStore } from 'modules/auth/store';
 import { useSettingsStore } from 'modules/settings/store';
@@ -9,13 +12,16 @@ import { updateOnboardingSettings } from 'modules/settings/services/onboarding-s
 import { markUserAsOnboarded } from 'modules/auth/services/user-profile.service';
 import { fireBaseAuthService as firebase } from 'modules/auth/services/auth.service';
 import { userService } from 'modules/auth/repositories/remote/user-profile.repository';
-import { FirebaseError } from 'core/firebase/types';
+import { FirebaseError } from 'core/firebase';
 import initializeAppData, {
   hasLocalData,
   restoreCategoryMapping,
 } from 'app/bootstrap/initialize-app-data';
 import { useAppStore } from 'app/store/app.store';
-import { InitializationStageError, withInitializationStage } from 'app/bootstrap/initialization-stage';
+import {
+  InitializationStageError,
+  withInitializationStage,
+} from 'app/bootstrap/initialization-stage';
 import { resetUserState } from 'app/store/reset-user-state';
 import { showToast } from 'ui/utils/toast';
 import type { TLogin, TRegister } from 'modules/auth/types/auth.types';
@@ -23,7 +29,7 @@ import type { TLogin, TRegister } from 'modules/auth/types/auth.types';
 const recoveryMessage = 'Không thể chuẩn bị dữ liệu. Vui lòng thử lại.';
 const cleanupMessage = 'Đăng xuất chưa hoàn tất. Vui lòng thử lại.';
 const ownershipMessage = 'Không thể xác minh dữ liệu trên thiết bị thuộc tài khoản này.';
-const currentUid = () => firebaseAuthClient.getCurrentUser()?.uid ?? null;
+const currentUid = () => getCurrentUser()?.uid ?? null;
 const authState = useAuthStore.getState;
 const setLoading = (loading: boolean) => useAppStore.getState().setAppLoading(loading);
 
@@ -45,7 +51,7 @@ export class AuthSession {
     this.active = true;
     this.observedUid = undefined;
     authState().transition('initializing');
-    const unsubscribe = firebaseAuthClient.onAuthStateChanged(this.onAuthStateChanged);
+    const unsubscribe = onAuthStateChanged(this.onAuthStateChanged);
     return () => {
       this.active = false;
       this.generation++;
@@ -64,7 +70,7 @@ export class AuthSession {
     };
   }
 
-  private onAuthStateChanged = (user: FirebaseAuthTypes.User | null) => {
+  private onAuthStateChanged = (user: User | null) => {
     const uid = user?.uid ?? null;
     if (!this.active || currentUid() !== uid || this.interactive || uid === this.observedUid)
       return;
@@ -90,8 +96,7 @@ export class AuthSession {
     assertActive();
     const { localData, onboarding } = authState();
     if (localData && localData.userId !== uid) throw new Error(ownershipMessage);
-    if (localData?.cleanupPending)
-      throw new Error(cleanupMessage);
+    if (localData?.cleanupPending) throw new Error(cleanupMessage);
     if (useSettingsStore.getState().ownerId !== uid) {
       resetUserState(localData);
       authState().transition('initializing', uid);
@@ -103,14 +108,20 @@ export class AuthSession {
       (onboarding?.userId === uid && localData?.isReady ? onboarding.isCompleted : undefined);
     if (isCompleted === undefined) {
       isCompleted = await withInitializationStage('Hồ sơ tài khoản', async () => {
-        const profile = await readSessionData(userService.getUserProfile(), PROFILE_READ_TIMEOUT_MS);
+        const profile = await readSessionData(
+          userService.getUserProfile(),
+          PROFILE_READ_TIMEOUT_MS,
+        );
         assertActive();
         return resolveProfileOnboarding(profile);
       });
     }
 
     if (!localData) {
-      const occupied = await withInitializationStage('Kiểm tra dữ liệu trên thiết bị', hasLocalData);
+      const occupied = await withInitializationStage(
+        'Kiểm tra dữ liệu trên thiết bị',
+        hasLocalData,
+      );
       assertActive();
       if (occupied) throw new Error(ownershipMessage);
       authState().setLocalData({ userId: uid, isReady: false });
@@ -164,24 +175,24 @@ export class AuthSession {
   }
 
   private errorMessage(error: unknown) {
-    const controlledMessages = [
-      ownershipMessage,
-      cleanupMessage,
-    ];
+    const controlledMessages = [ownershipMessage, cleanupMessage];
     const message =
       error instanceof Error && controlledMessages.includes(error.message)
         ? error.message
         : error instanceof InitializationStageError
-          ? `Không thể chuẩn bị dữ liệu: ${error.stage}. ${error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''}Vui lòng thử lại.`
-          : recoveryMessage;
+        ? `Không thể chuẩn bị dữ liệu: ${error.stage}. ${
+            error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''
+          }Vui lòng thử lại.`
+        : recoveryMessage;
     if (__DEV__) {
       const original = error instanceof InitializationStageError ? error.original : error;
       console.warn('[AuthSession] Failed', {
         stage: error instanceof InitializationStageError ? error.stage : 'Session',
         errorType: original instanceof Error ? original.name : typeof original,
-        errorCode: original instanceof FirebaseError && /^[a-z0-9/_-]{1,80}$/i.test(original.code)
-          ? original.code
-          : undefined,
+        errorCode:
+          original instanceof FirebaseError && /^[a-z0-9/_-]{1,80}$/i.test(original.code)
+            ? original.code
+            : undefined,
       });
     }
     return message;
@@ -207,7 +218,9 @@ export class AuthSession {
     setLoading(false);
     showToast({
       type: 'error',
-      text2: signOutFailed ? `${message} Không thể kết thúc phiên Firebase; hãy đăng nhập lại.` : message,
+      text2: signOutFailed
+        ? `${message} Không thể kết thúc phiên Firebase; hãy đăng nhập lại.`
+        : message,
       visibilityTime: 5000,
     });
   }
@@ -253,7 +266,10 @@ export class AuthSession {
         this.observedUid = uid;
         if (result.error) {
           if (uid) {
-            await this.endFailedSession(generation, new InitializationStageError('Hồ sơ tài khoản', result.error));
+            await this.endFailedSession(
+              generation,
+              new InitializationStageError('Hồ sơ tài khoản', result.error),
+            );
           } else {
             authState().transition('unauthenticated');
             setLoading(false);

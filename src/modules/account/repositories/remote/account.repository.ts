@@ -1,9 +1,14 @@
+import { requireCurrentUid } from 'core/firebase/auth/auth.client';
 // src/services/user/Accounts.ts
 import type { TAccount } from '../../types/account.types';
-import { FB_PATH } from 'core/firebase/config';
-import { FirebaseResponse } from 'core/firebase/types';
-import { databaseService } from 'core/firebase/database-client';
-import { convertDataToFb } from 'core/firebase/payload';
+import { FB_PATH } from 'core/firebase/database/database.paths';
+import { FirebaseResponse } from 'core/firebase';
+import {
+  setUserData,
+  updateUserData,
+  removeUserData,
+} from 'core/firebase/database/database.client';
+import { convertDataToFb } from 'core/firebase/shared/firebase.payload';
 
 export class Accounts {
   private static instance: Accounts;
@@ -23,20 +28,23 @@ export class Accounts {
     account: Partial<TAccount>;
   }): Promise<FirebaseResponse<void>> {
     const updatedAccount = convertDataToFb(account);
-    return await databaseService.set(`${FB_PATH.ACCOUNTS}/${account.id}`, updatedAccount);
+    await setUserData(requireCurrentUid(), `${FB_PATH.ACCOUNTS}/${account.id}`, updatedAccount);
+    return { data: undefined, error: null };
   }
 
   public async updateAccount({
     account,
   }: {
     account: Partial<TAccount>;
-  }): Promise<FirebaseResponse<void>> {
+  }): Promise<FirebaseResponse<object>> {
     const updatedAccount = convertDataToFb(account);
-    return await databaseService.update(`${FB_PATH.ACCOUNTS}/${account.id}`, updatedAccount);
+    await updateUserData(requireCurrentUid(), `${FB_PATH.ACCOUNTS}/${account.id}`, updatedAccount);
+    return { data: updatedAccount, error: null };
   }
 
   public async deleteAccountById(accountId: string): Promise<FirebaseResponse<void>> {
-    return await databaseService.remove(`${FB_PATH.ACCOUNTS}/${accountId}`);
+    await removeUserData(requireCurrentUid(), `${FB_PATH.ACCOUNTS}/${accountId}`);
+    return { data: undefined, error: null };
   }
 }
 

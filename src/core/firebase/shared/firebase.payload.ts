@@ -1,4 +1,4 @@
-export function convertDataToFb(data: any) {
+export function convertDataToFb(data: object) {
   return {
     ...data,
     _status: undefined,

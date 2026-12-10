@@ -1,9 +1,15 @@
+import { requireCurrentUid } from 'core/firebase/auth/auth.client';
 // src/services/user/Transactions.ts
 import type { TTransactions } from '../../types/transaction.types';
-import { FB_PATH } from 'core/firebase/config';
-import { databaseService } from 'core/firebase/database-client';
-import { convertDataToFb } from 'core/firebase/payload';
-import { FirebaseResponse } from 'core/firebase/types';
+import { FB_PATH } from 'core/firebase/database/database.paths';
+import {
+  setUserData,
+  updateUserData,
+  removeUserData,
+  removeUserLocations,
+} from 'core/firebase/database/database.client';
+import { convertDataToFb } from 'core/firebase/shared/firebase.payload';
+import { FirebaseResponse } from 'core/firebase';
 
 export class Transactions {
   private static instance: Transactions;
@@ -23,31 +29,37 @@ export class Transactions {
     transaction: Partial<TTransactions>;
   }): Promise<FirebaseResponse<void>> {
     const updatedTransaction = convertDataToFb(transaction);
-    return await databaseService.set(
+    await setUserData(
+      requireCurrentUid(),
       `${FB_PATH.TRANSACTIONS}/${transaction.id}`,
       updatedTransaction,
     );
+    return { data: undefined, error: null };
   }
 
   public async updateTransaction({
     transaction,
   }: {
     transaction: Partial<TTransactions>;
-  }): Promise<FirebaseResponse<void>> {
+  }): Promise<FirebaseResponse<object>> {
     const updatedTransaction = convertDataToFb(transaction);
-    return await databaseService.update(
+    await updateUserData(
+      requireCurrentUid(),
       `${FB_PATH.TRANSACTIONS}/${transaction.id}`,
       updatedTransaction,
     );
+    return { data: updatedTransaction, error: null };
   }
 
   public async deleteTransactionById(transactionId: string): Promise<FirebaseResponse<void>> {
-    return await databaseService.remove(`${FB_PATH.TRANSACTIONS}/${transactionId}`);
+    await removeUserData(requireCurrentUid(), `${FB_PATH.TRANSACTIONS}/${transactionId}`);
+    return { data: undefined, error: null };
   }
 
   public async deleteTransactions(ids: string[]): Promise<FirebaseResponse<void>> {
     const pathIdsDelete = ids.map((id) => `${FB_PATH.TRANSACTIONS}/${id}`);
-    return await databaseService.removeMultiple(pathIdsDelete);
+    await removeUserLocations(requireCurrentUid(), pathIdsDelete);
+    return { data: undefined, error: null };
   }
 }
 

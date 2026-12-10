@@ -1,4 +1,4 @@
-import { FirebaseError } from 'core/firebase/types';
+import { FirebaseError } from 'core/firebase';
 
 /** Firebase profiles predate the Zustand boolean-only session contract. */
 export function resolveProfileOnboarding(profile: unknown): boolean {
@@ -10,9 +10,14 @@ export function resolveProfileOnboarding(profile: unknown): boolean {
   if (value === true || value === 1 || value === 'true' || value === '1') return true;
   // The previous navigation treated an absent onboarding flag as incomplete.
   if (
-    value === false || value === 0 || value === 'false' || value === '0' ||
-    value === undefined || value === null
-  ) return false;
+    value === false ||
+    value === 0 ||
+    value === 'false' ||
+    value === '0' ||
+    value === undefined ||
+    value === null
+  )
+    return false;
 
   throw new FirebaseError('profile/invalid-onboarding', 'Invalid onboarding status');
 }

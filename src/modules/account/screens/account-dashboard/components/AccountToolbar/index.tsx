@@ -11,7 +11,7 @@ import RNText from 'ui/components/Text';
 import Switch from 'ui/components/Switch';
 
 import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
-import { FB_PATH } from 'core/firebase/config';
+import { FB_PATH } from 'core/firebase/database/database.paths';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { SyncQueueAction } from 'core/database/models/syncQueue.model';
 import { Autobrightness, Link, Setting4, Sort } from 'iconsax-react-native';
@@ -20,10 +20,12 @@ import styles from './styles';
 
 function Toolbar({ pageIndex }: { pageIndex: number }) {
   const { colors } = useCustomTheme();
-  const { groupByType, sortByName } = useSettingsStore(useShallow((state) => ({
-    groupByType: state.settings.accounts.groupByType,
-    sortByName: state.settings.accounts.sortByName,
-  })));
+  const { groupByType, sortByName } = useSettingsStore(
+    useShallow((state) => ({
+      groupByType: state.settings.accounts.groupByType,
+      sortByName: state.settings.accounts.sortByName,
+    })),
+  );
   const updateSettings = useSettingsStore((state) => state.updateSettings);
 
   const [isShowModal, setIsShowModal] = useState(false);

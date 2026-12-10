@@ -1,8 +1,13 @@
+import { requireCurrentUid } from 'core/firebase/auth/auth.client';
 // src/services/user/Categories.ts
-import { FB_PATH } from 'core/firebase/config';
-import { FirebaseResponse } from 'core/firebase/types';
-import { databaseService } from 'core/firebase/database-client';
-import { convertDataToFb } from 'core/firebase/payload';
+import { FB_PATH } from 'core/firebase/database/database.paths';
+import { FirebaseResponse } from 'core/firebase';
+import {
+  setUserData,
+  updateUserData,
+  removeUserData,
+} from 'core/firebase/database/database.client';
+import { convertDataToFb } from 'core/firebase/shared/firebase.payload';
 import { TTransactionsCategory } from '../../types/category.types';
 import { CategoriesDataDefault } from '../../data/transaction-category.default';
 
@@ -24,24 +29,32 @@ export class Categories {
     category: Partial<TTransactionsCategory>;
   }): Promise<FirebaseResponse<void>> {
     const updatedCategory = convertDataToFb(category);
-    return await databaseService.set(`${FB_PATH.CATEGORIES}/${category.id}`, updatedCategory);
+    await setUserData(requireCurrentUid(), `${FB_PATH.CATEGORIES}/${category.id}`, updatedCategory);
+    return { data: undefined, error: null };
   }
 
   public async updateCategory({
     category,
   }: {
     category: Partial<TTransactionsCategory>;
-  }): Promise<FirebaseResponse<void>> {
+  }): Promise<FirebaseResponse<object>> {
     const updatedCategory = convertDataToFb(category);
-    return await databaseService.update(`${FB_PATH.CATEGORIES}/${category.id}`, updatedCategory);
+    await updateUserData(
+      requireCurrentUid(),
+      `${FB_PATH.CATEGORIES}/${category.id}`,
+      updatedCategory,
+    );
+    return { data: updatedCategory, error: null };
   }
 
   public async deleteCategoryById(categoryId: string): Promise<FirebaseResponse<void>> {
-    return await databaseService.remove(`${FB_PATH.CATEGORIES}/${categoryId}`);
+    await removeUserData(requireCurrentUid(), `${FB_PATH.CATEGORIES}/${categoryId}`);
+    return { data: undefined, error: null };
   }
 
   public async setInitCategories(): Promise<FirebaseResponse<void>> {
-    return await databaseService.set(FB_PATH.CATEGORIES, CategoriesDataDefault);
+    await setUserData(requireCurrentUid(), FB_PATH.CATEGORIES, CategoriesDataDefault);
+    return { data: undefined, error: null };
   }
 }
 

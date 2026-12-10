@@ -1,4 +1,4 @@
-import { FirebaseError } from './types';
+import { FirebaseError } from './firebase.error';
 
 export const PROFILE_READ_TIMEOUT_MS = 30000;
 
