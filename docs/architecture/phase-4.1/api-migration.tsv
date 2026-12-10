@@ -1,0 +1,18 @@
+area	legacy_call_or_type	count	target	contract_note
+auth	auth.onAuthStateChanged	1	onAuthStateChanged(auth, callback)	return unsubscribe; guard stale callbacks
+auth	auth.signInWithEmailAndPassword	1	signInWithEmailAndPassword(auth, email, password)	credential and original code
+auth	auth.createUserWithEmailAndPassword	1	createUserWithEmailAndPassword(auth, email, password)	provisioning remains in module
+auth	auth.signOut	1	signOut(auth)	native session behavior
+auth	auth.sendPasswordResetEmail	1	sendPasswordResetEmail(auth, email)	preserve error codes
+auth	user.updateProfile	1	updateProfile(user, profile)	displayName/photoURL optional
+database	database.ref	7	ref(database, path)	explicit UID and exact paths
+database	reference.once	2	get(reference)	verify cache/offline/failure behavior
+database	reference.set	1	set(reference, payload)	preserve wire payload
+database	reference.update	2	update(reference, payload)	includes atomic root multi-location delete
+database	reference.remove	1	remove(reference)	preserve delete semantics
+database	reference.on	1	onValue(reference, callback, cancelCallback)	distinguish cancelled/absent; stale guards
+database	reference.off	1	returned unsubscribe	v27 off throws
+database	database.setPersistenceEnabled	1	setPersistenceEnabled(database, false)	async; before use; validate native ordering
+app	getApp function returned instead of instance	1	getApp()	native default app verified first
+types	FirebaseAuthTypes	multiple	User; UserCredential; UpdateProfile	root types; check credential runtime shape
+types	FirebaseDatabaseTypes	multiple	Database; DataSnapshot	root types
