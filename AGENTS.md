@@ -127,7 +127,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 ## 9. Security and Privacy
 
 - Do not commit secrets, private signing keys, tokens, or personal financial data. Do not expose them through logs, screenshots, test fixtures, analytics, or reports.
-- Use appropriate secure native storage for sensitive credentials and secrets. Do not treat bundled environment variables as confidential secrets. Phase 4.3 explicitly retains the existing static MMKV key strategy for non-credential metadata; this is not a confidentiality or tamper-proof guarantee. Verify effective build configuration without disclosing the key, preserve the current value and never silently downgrade encryption, regenerate a missing key, or wipe unreadable data. Key rotation, per-install keys, encryption migration and PIN/biometrics remain separate approved scopes.
+- Use appropriate secure native storage for sensitive credentials and secrets. Do not treat bundled environment variables as confidential secrets. Phase 4.3 explicitly retains the existing static MMKV key strategy for non-credential metadata; this is not a confidentiality or tamper-proof guarantee. Verify configuration without disclosing the key (native effective build verification deferred by owner for Phase 4.3; see spec), preserve the current value and never silently downgrade encryption, regenerate a missing key, or wipe unreadable data. Key rotation, per-install keys, encryption migration and PIN/biometrics remain separate approved scopes.
 - Request only permissions needed by the feature and handle denial gracefully.
 - Preserve authentication boundaries and user isolation. Do not bypass security checks to make tests or builds pass.
 - Use synthetic or sanitized financial data for testing. Avoid destructive actions against real user accounts and cloud environments.
@@ -145,7 +145,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - Keep native patches reproducible and version-controlled using the repository's patch mechanism. Never rely on untracked edits to `node_modules`.
 - Do not disable JSI, Hermes, or other important runtime capabilities as a silent workaround. Disclose the trade-off and obtain approval when the change is material.
 - Do not routinely delete `Podfile.lock` or other lockfiles. Distinguish normal builds from deliberate dependency resolution.
-- Validate both supported native platforms when changing native code unless the owner explicitly narrows the current phase. Phases 4.2 and 4.3 native scope is iOS only; Android native integration and validation are deferred, and shared dependency changes may affect Android. Report all unverified platforms and remaining gates; do not claim cross-platform support.
+- Validate both supported native platforms when changing native code unless the owner explicitly narrows the current phase. Phase 4.2 native scope is iOS only; Android native integration and validation are deferred. For Phase 4.3 the owner explicitly limits acceptance to unit and automated regression tests plus lightweight static checks; native iOS build/smoke is deferred to later business-module refactoring. This is a phase-specific development milestone, not a production waiver. Shared dependency changes may affect Android. Report all unverified platforms and remaining gates; do not claim cross-platform support.
 
 ## 11. Testing and Validation
 
@@ -155,7 +155,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - Run relevant type checking, lint, and tests. Add focused tests for changed behavior and regression-prone code.
 - For financial changes, cover precision, transfers, balance recalculation, invalid inputs, and failure paths as applicable.
 - For database changes, verify migration, persistence after restart, and atomicity. For synchronization changes, cover offline failures, retries, duplicate prevention, and reconciliation.
-- For native changes, run applicable iOS and Android debug/release builds and runtime smoke tests. Compilation alone does not prove database or native module runtime compatibility.
+- For native changes, run applicable iOS and Android debug/release builds and runtime smoke tests unless the owner explicitly defers them for the current phase. Phase 4.3 has an explicit native validation deferral; track these gates rather than reporting PASS. Compilation or mock tests alone do not prove database or native module runtime compatibility.
 - Do not claim a check passed unless it was executed successfully. Report blocked, skipped, failed, and unverified checks with reasons and concrete reproduction commands where possible.
 - Do not declare a migration ready to merge when a required compatibility or data-integrity gate remains unresolved. An explicit owner decision to close or defer a previous phase is not a test pass or production approval: retain historical evidence, outstanding gates and severity, and establish a new scoped baseline for the next task.
 
