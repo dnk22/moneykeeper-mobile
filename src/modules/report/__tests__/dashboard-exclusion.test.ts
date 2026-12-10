@@ -35,8 +35,22 @@ describe('Dashboard income and expense exclusions', () => {
       await read('month');
 
       expect(mockQuery).toHaveBeenCalledTimes(2);
-      expect(mockQuery.mock.calls[0][0]).toMatch(/AND\s+excludeReport\s*=\s*0/);
-      expect(mockQuery.mock.calls[1][0]).toMatch(/AND\s+t\.excludeReport\s*=\s*0/);
+      expect(mockQuery.mock.calls[0][0]).toMatch(/(?:AND|OR)\s+excludeReport\s*=\s*0/);
+      expect(mockQuery.mock.calls[1][0]).toMatch(/(?:AND|OR)\s+t\.excludeReport\s*=\s*0/);
+    },
+  );
+
+  it.each(readers)(
+    '%s includes legacy NULL flags without bypassing the other filters',
+    async (_source, read) => {
+      await read('month');
+
+      expect(mockQuery.mock.calls[0][0]).toMatch(
+        /AND\s+\(excludeReport\s+IS\s+NULL\s+OR\s+excludeReport\s*=\s*0\)/,
+      );
+      expect(mockQuery.mock.calls[1][0]).toMatch(
+        /AND\s+\(t\.excludeReport\s+IS\s+NULL\s+OR\s+t\.excludeReport\s*=\s*0\)/,
+      );
     },
   );
 });
