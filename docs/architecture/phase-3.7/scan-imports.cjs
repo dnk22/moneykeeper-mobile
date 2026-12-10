@@ -29,7 +29,11 @@ function localHint(specifier, file, aliases) {
   }
 
   const prefix = specifier.split('/')[0];
-  if (legacyRoots.has(prefix.toLowerCase())) return ['src/' + specifier, 'legacy-alias'];
+  const canonicalPrefix = prefix.toLowerCase();
+  if (legacyRoots.has(canonicalPrefix)) return ['src/' + specifier, 'legacy-alias'];
+  if (prefix !== canonicalPrefix && sourceAliases.has(canonicalPrefix)) {
+    return ['src/' + canonicalPrefix + specifier.slice(prefix.length), '', canonicalPrefix];
+  }
   if (sourceAliases.has(prefix) || aliases.has(prefix)) return ['src/' + specifier, ''];
   return ['', ''];
 }
@@ -75,7 +79,7 @@ function scan() {
     fs.writeFileSync(path.join(output, name), [header, ...rows].map((row) => row.map((value, index) => safe(value) || (index === row.length - 1 ? '—' : '')).join('\t')).join('\n') + '\n');
   }
   function resolve(specifier, file) {
-    const [location, finding] = localHint(specifier, file, aliases);
+    const [location, finding, expectedAlias] = localHint(specifier, file, aliases);
     const resolved = ts.resolveModuleName(specifier, path.resolve(file), options, ts.sys, cache).resolvedModule;
     const tsPath = resolved && !resolved.isExternalLibraryImport
       ? path.relative(process.cwd(), resolved.resolvedFileName) : '';
@@ -106,7 +110,11 @@ function scan() {
     ];
     const exact = candidates.filter((candidate) => files.has(candidate));
     const matched = exact[0] || candidates.map((candidate) => caseLookup.get(candidate.toLowerCase())).find(Boolean);
-    if (!matched) return ['unresolved-local', '', tsPath, 'No tracked iOS candidate', finding];
+    if (!matched) {
+      const note = expectedAlias ? 'No tracked iOS candidate | Expected alias ' + expectedAlias + '/*' : 'No tracked iOS candidate';
+      return ['unresolved-local', '', tsPath, note, finding];
+    }
+    if (expectedAlias) return ['case-mismatch', matched, tsPath, 'Expected alias ' + expectedAlias + '/*', finding];
     if (!exact.length) return ['case-mismatch', matched, tsPath, 'Reference casing differs from Git', finding];
     const owner = asset.test(matched) ? 'asset' : matched.endsWith('.d.ts') ? 'declaration' : 'local';
     const ambiguity = exact.length > 1 ? 'Multiple iOS candidates in resolver order: ' + exact.join(' | ') : '';
@@ -240,6 +248,7 @@ function scan() {
     const add = (kind, status) => boundary.push([kind, status, ...row]);
     if (legacy) add(legacy, 'violation');
     if (['case-mismatch', 'unresolved-local'].includes(resolution)) add(resolution, 'violation');
+    if (resolution === 'unresolved-local' && localHint(reference, from, aliases)[2]) add('case-mismatch', 'violation');
     if (['nonliteral', 'missing-package'].includes(resolution)) add(resolution, 'review');
     if (alternatives) add('platform-candidates', 'review');
     if (from.startsWith('src/core/') && /^src\/(app|modules|ui)\//.test(target)) add('core-reverse', 'violation');

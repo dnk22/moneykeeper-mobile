@@ -20,7 +20,7 @@ The [mapping](final-file-mapping.tsv) accounts for all 410 original source rows.
 
 [Project README](../../../README.md) and [architecture overview](../README.md) document the actual setup and dependencies. [AGENTS.md](../../../AGENTS.md) changes only Section 3. The rest of the file is byte-identical. The financial notes in `logic.md` retain their full old body after a historical notice.
 
-## Validation
+## Original Phase 3.7 validation
 
 Environment was Node 22.22.2, Yarn 3.6.4, TypeScript 5.9.3, Xcode 27.2 (27B52) and iOS 26.2 on an iPhone 17 Pro arm64 simulator. The installed Pods manifest matches `ios/Podfile.lock`.
 
@@ -51,6 +51,24 @@ xcodebuild -workspace ios/moneykeeper.xcworkspace -scheme moneykeeper \
 ```
 
 The Release app's HBC SHA-256 is `1566a8bafcaa245309384c52c5f6494949f40668ddfcee4aa31861f44b5ef70c`. Local build and smoke evidence reside in `/tmp/moneykeeper-phase37`.
+
+## Corrective follow-up
+
+The corrective baseline is `213ed9ba2347934658935a2cb624cd72689c6810` on `refactor/modular-architecture`. Fetch confirmed local and remote were at that revision. The tracked working tree was clean and both supplied briefs remained untracked.
+
+- **F-01** corrects classification of wrong-case spellings of the six active aliases, including missing targets. The scanner preserves the input spelling and records the expected alias and tracked path when available. The new fixture reproduced the reviewed scanner's `missing-package` classification for `Modules/auth/store`. [Dependency audit](dependency-audit.md)
+- **F-02** restores the original P0 severity for logout cleanup including pending sync, cleanup recovery and multi-step financial write atomicity. The register traces all three risks to Phase 3.0 and cites the current implementation. Existing P1 entries and the other debts are preserved. The P0 findings remain open and mitigation requires a separately approved task. [Technical debt register](technical-debt.md)
+
+| Corrective check | Actual result on Node 22.22.2 and Yarn 3.6.4 |
+| --- | --- |
+| `node --test docs/architecture/phase-3.7/verify-scanner.cjs` | **PASS.** The two existing tests passed before the change. With the added fixture, the reviewed scanner exited 1 on the casing assertion and the corrected scanner exited 0 with 3 passing tests. |
+| `node docs/architecture/phase-3.7/scan-imports.cjs "$OUT"` | **PASS.** The reviewed scan and two corrected runs exited 0. All four output TSVs match each other and the committed evidence byte-for-byte. The tree retains 2,683 edges, zero unresolved local paths, casing or boundary violations, legacy references or cycles, and one inherited external package gap. |
+| `yarn tsc --noEmit --pretty false` | **FAIL, inherited.** Exit 2 with 156 diagnostics. Output matches the original Phase 3.7 run byte-for-byte. |
+| `TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false` | **PASS.** Exit 0, with the same 121 tests in 19 suites by name and outcome. |
+| Risk register, protected scope and `git diff --check` | **PASS.** The three original P0 risks are traceable, and unrelated debt entries match the reviewed register. Five Phase 3.7 files changed. Source, assets, persistence, AGENTS.md, historical evidence, entry, configuration, dependencies and native paths match the reviewed commit. The six source roots, 410 mapping rows and 195 original assets are unchanged. |
+| ESLint, Metro/Hermes and native build/runtime | **NOT RUN for the corrective commit.** Results above are from the original Phase 3.7 implementation. |
+
+The corrective implementation and its scanner checks are complete. Overall migration acceptance is **PARTIAL**. Authenticated Firebase, same-UID offline and cold startup, onboarding, logout, native report parity and true in-place upgrade persistence remain open. Phase 3.8 execution and merge readiness require separate review.
 
 ## Protection and review
 
