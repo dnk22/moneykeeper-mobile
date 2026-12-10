@@ -13,8 +13,6 @@ ios_deployment_target = [Gem::Version.new('16.4'), Gem::Version.new(min_ios_vers
 platform :ios, ios_deployment_target.to_s
 prepare_react_native_project!
 
-# 1. Cấu hình Firebase Static Framework
-$RNFirebaseAsStaticFramework = true
 use_modular_headers!
 
 setup_permissions([
@@ -24,8 +22,8 @@ setup_permissions([
 target 'moneykeeper' do
   config = use_native_modules!
 
-  # 2. Quan trọng cho Swift & Firebase
-  use_frameworks! :linkage => :static
+  # Firebase Apple SDK 13 is resolved by RNFirebase SPM integration.
+  use_frameworks! :linkage => :dynamic
 
   # 3. Cấu hình React Native với New Arch
   use_react_native!(
@@ -62,6 +60,11 @@ target 'moneykeeper' do
         end
         config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
         config.build_settings['COMPILER_INDEX_STORE_ENABLE'] = 'NO'
+        if target.name == 'WatermelonDB' && use_hermes()
+          # WatermelonDB's dynamic framework links its JSI symbols from Hermes.
+          flags = Array(config.build_settings.fetch('OTHER_LDFLAGS', '$(inherited)'))
+          config.build_settings['OTHER_LDFLAGS'] = flags + ['-framework', 'hermesvm']
+        end
       end
     end
   end
