@@ -58,4 +58,4 @@ yarn react-native bundle --platform ios --dev false --entry-file index.js \
 
 Use the six aliases `app/*`, `modules/*`, `core/*`, `ui/*`, `resources/*`, and `assets/*`. Modules can use Core, shared UI, and approved App consumer contracts. Core and shared UI stay independent of business modules and App orchestration.
 
-`dev` is the development integration branch and `main` is the release branch. Follow [AGENTS.md](AGENTS.md) and the [migration history](docs/architecture/README.md). Use disposable simulator containers and authorized synthetic accounts. Protect database files, encryption material, pending sync records and real financial data during testing.
+`dev` is the development integration branch and `main` is the release branch. Follow [AGENTS.md](AGENTS.md), the [coding conventions](docs/engineering/coding-conventions.md) and the [migration history](docs/architecture/README.md). Use disposable simulator containers and authorized synthetic accounts. Protect database files, encryption material, pending sync records and real financial data during testing.

@@ -7,7 +7,7 @@ MoneyKeeper is a personal finance mobile application for accounts, transactions,
 - Treat offline-first, local-first operation as a product direction; do not assume unfinished legacy flows already satisfy it.
 - Read the relevant implementation and existing documentation before changing behavior. Use `package.json`, `yarn.lock`, and native configuration as the source of truth for installed versions and build settings.
 - React Native, TypeScript, React Navigation, StyleSheet, Yarn, and manually maintained iOS and Android projects are the established foundation. Preserve existing integrations unless the task authorizes changes.
-- Approved future directions include selective Expo SDK 58 integration, replacing WatermelonDB with a SQLite-based data layer, and a custom cloud synchronization engine. These are separate migrations, not descriptions of features already implemented.
+- Approved future directions include selective Expo SDK 58 integration and a custom cloud synchronization engine. Replacing WatermelonDB with a SQLite-based data layer is deferred until separately authorized. These are separate migrations, not descriptions of features already implemented.
 - Do not initiate a framework, database, authentication, or cloud migration merely because a target architecture is documented here.
 - Preserve platform compatibility. Treat iOS and Android differences explicitly; do not claim support for an untested platform.
 
@@ -19,6 +19,7 @@ MoneyKeeper is a personal finance mobile application for accounts, transactions,
 - Refactor incrementally. Do not combine unrelated cleanup, dependency upgrades, formatting changes, or UI redesigns with a focused task.
 - Do not invent product requirements or financial rules. Identify ambiguous behavior, state assumptions, and obtain approval before material changes to business semantics or data contracts.
 - Prefer explicit, testable logic over hidden side effects. Handle failures rather than silently swallowing them.
+- Refactor one approved business scope at a time. Record inherited defects and their severity, evidence, owner approval needs and intended remediation scope; do not silently fix unrelated behavior or silently waive unresolved release gates. New regressions and unsafe data behavior must be surfaced immediately. Deferring a fix does not establish correctness, acceptance or permission to release.
 
 ## 3. Architecture and Dependency Boundaries
 
@@ -53,6 +54,7 @@ Use the existing modular structure and keep implementation with its owner.
 - Extract components, hooks, utilities, constants, styles, and types when they have distinct responsibilities. Do not split files merely to satisfy arbitrary line counts.
 - Keep functions focused, name intermediate values clearly, and avoid unnecessary classes, generic abstractions, or wrapper layers.
 - Remove obsolete imports and temporary debugging code introduced by the task. Avoid unrelated formatting churn.
+- Follow [Coding Conventions](docs/engineering/coding-conventions.md) for new or materially changed code. Preserve existing public names, serialized values, file identities and contracts unless their change is explicitly in scope. Use the checked-in Prettier and TypeScript configuration; documented conventions do not imply that all legacy code already complies or that lint is operational.
 
 ## 5. Components, Hooks, and Native UI
 
@@ -65,6 +67,14 @@ Use the existing modular structure and keep implementation with its owner.
 - Account for safe areas, keyboard interactions, modal dismissal, accessibility labels, touch targets, and screen-reader behavior.
 - Provide appropriate loading, empty, error, and success feedback. Prevent accidental duplicate submissions; do not report success before the relevant operation succeeds.
 - Preserve existing UI/UX unless redesign is in scope. Maintain native interaction patterns on each platform.
+
+### State management (Zustand)
+
+- Keep transient component/form state local, domain state in its owning module, and application/session orchestration in the established App boundaries. Use WatermelonDB repositories for authoritative financial data, not a second persisted copy of financial records or computed totals in Zustand.
+- Use narrowly scoped, typed stores and actions. For new stores prefer `<domain>.store.ts` and `use<Domain>Store`. Subscribe to the smallest needed state with selectors; derive values instead of duplicating them, and use stable or shallow-compared selectors when returning composite values. Avoid new global stores or broad subscriptions without a justified shared need.
+- Keep state updates immutable and store actions focused. Do not hide database writes, network calls, navigation or cross-domain orchestration in selectors or persistence/hydration callbacks. Route business operations through the owning service, repository or App workflow.
+- Use the existing MMKV storage adapter, explicit persisted allowlists, versioned contracts, validated hydration and safe defaults for persisted Zustand state. Do not persist transient loading flags, refresh counters, credentials, tokens or raw PINs. Never change existing storage keys, encryption, persisted payloads, versions or migrations without an approved data-preservation plan.
+- Preserve UID ownership, readiness and cleanup markers. Keep cross-module reset orchestration in App, and do not clear storage globally or reset another module as an incidental UI action. Test hydration, corrupt payloads, scoped reset and identity isolation when relevant. Preserve and disclose known legacy recovery limitations rather than rewriting session policy in an unrelated task.
 
 ## 6. Financial Data Integrity
 
@@ -127,6 +137,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 
 - Inspect existing scripts and test conventions before running or adding checks. Use relevant installed skills when useful.
 - Establish the baseline for the changed area when practical, particularly for framework upgrades and financial migrations. Distinguish pre-existing failures from regressions.
+- For a business-module refactor, document the current behavior, approved target behavior, financial and persistence invariants, relevant callers, failure cases and acceptance criteria before changing semantics. Keep parity tests distinct from tests of approved business rules. Do not suppress a new regression by classifying it as legacy debt without evidence.
 - Run relevant type checking, lint, and tests. Add focused tests for changed behavior and regression-prone code.
 - For financial changes, cover precision, transfers, balance recalculation, invalid inputs, and failure paths as applicable.
 - For database changes, verify migration, persistence after restart, and atomicity. For synchronization changes, cover offline failures, retries, duplicate prevention, and reconciliation.
@@ -141,6 +152,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - Load only relevant installed skills; do not read every skill by default. Useful examples include React Native best practices, React Native upgrades, React Navigation, and React Native testing when installed.
 - Treat skills as technical guidance, not authorization to broaden scope or override repository constraints. Verify current upstream documentation when compatibility matters.
 - Preserve completed work when continuing a session. Avoid repeating completed analysis or builds unless verification requires it.
+- For multi-stage validation, maintain a sanitized checkpoint with the tested SHA, completed and remaining gates, evidence references and next safe action. Do not repeat financial/cloud mutations without checking their previous execution status. Separate concurrent agents by task, file ownership or Git worktree; do not modify an active frozen acceptance candidate or its fixtures without coordination.
 - Inspect the final diff for unrelated changes, security issues, and regressions before reporting completion.
 
 ## 13. Git and Collaboration
