@@ -6,7 +6,8 @@ import { appSettingsFb } from 'modules/settings/repositories/remote/settings.rep
 import { updateOnboardingSettings } from 'modules/settings/services/onboarding-settings.service';
 import { markUserAsOnboarded } from 'modules/auth/services/user-profile.service';
 import { updateCategoriesConfig } from 'modules/settings/services/settings.service';
-import { useAuthStore } from 'modules/auth/store';
+import { isAuthStorageReady, useAuthStore } from 'modules/auth/store';
+import { MMKV_KEY } from 'core/storage';
 import { useSettingsStore } from 'modules/settings/store';
 import { useAppStore } from 'app/store/app.store';
 import { resetUserState } from 'app/store/reset-user-state';
@@ -19,16 +20,33 @@ import { clearDatabase } from 'core/database/operations/database.cleanup';
 import { FirebaseError } from 'core/firebase';
 import { showToast } from 'ui/utils/toast';
 
-jest.mock('react-native-mmkv', () => ({
-  createMMKV: () => {
-    const values = new Map();
-    return {
-      getString: (key: string) => values.get(key),
-      set: (key: string, value: string) => values.set(key, value),
-      remove: (key: string) => values.delete(key),
-    };
-  },
-}));
+type FakeStorage = {
+  values: Map<string, string>;
+  failRead: boolean;
+  rejectWrite?: (value: string) => boolean;
+};
+
+jest.mock('react-native-mmkv', () => {
+  const storage: FakeStorage = { values: new Map(), failRead: false };
+  return {
+    storage,
+    createMMKV: () => ({
+      contains: (key: string) => storage.values.has(key),
+      getString: (key: string) => {
+        if (key === 'moneykeeper:auth' && storage.failRead)
+          throw new Error('synthetic read failed');
+        return storage.values.get(key);
+      },
+      set: (key: string, value: string) => {
+        if (key === 'moneykeeper:auth' && storage.rejectWrite?.(value)) {
+          throw new Error('synthetic write failed');
+        }
+        storage.values.set(key, value);
+      },
+      remove: (key: string) => storage.values.delete(key),
+    }),
+  };
+});
 jest.mock('core/firebase/auth/auth.client', () => ({
   getCurrentUser: jest.fn(),
   onAuthStateChanged: jest.fn(),
@@ -65,6 +83,7 @@ jest.mock('app/bootstrap/initialize-app-data', () => ({
   restoreCategoryMapping: jest.fn(),
 }));
 
+const { storage } = jest.requireMock<{ storage: FakeStorage }>('react-native-mmkv');
 const databaseId = '123456789abcdef0123456789abcdef0';
 const authClient = jest.mocked(firebaseAuthClient);
 const firebase = jest.mocked(fireBaseAuthService);
@@ -116,7 +135,19 @@ beforeEach(() => {
   session = new AuthSession();
   stop = session.start();
 });
-afterEach(() => stop());
+afterEach(async () => {
+  stop?.();
+  storage.failRead = false;
+  storage.rejectWrite = undefined;
+  if (!isAuthStorageReady()) {
+    // Replace only our synthetic fixture with a valid envelope, then verify it.
+    storage.values.set(
+      MMKV_KEY.AUTH,
+      JSON.stringify({ state: { onboarding: null, localData: null }, version: 1 }),
+    );
+    await useAuthStore.persist.rehydrate();
+  }
+});
 
 it('waits for the first callback and resumes the same ready owner offline', async () => {
   ready('A');
@@ -686,4 +717,221 @@ it('never clears a replacement file during an explicit cleanup retry', async () 
   expect(clearDatabase).not.toHaveBeenCalled();
   expect(firebase.signOut).not.toHaveBeenCalled();
   expect(useAuthStore.getState().localData).toMatchObject(pending);
+});
+
+it.each(['read failure', 'invalid JSON', 'unsupported version', 'bad database generation'])(
+  'blocks startup and every auth action without changing protected bytes on %s',
+  async (failure) => {
+    stop();
+    const valid = {
+      state: { onboarding: null, localData: { userId: 'A', databaseId, isReady: true } },
+      version: 1,
+    };
+    const bytes =
+      failure === 'invalid JSON'
+        ? '{invalid'
+        : failure === 'unsupported version'
+        ? JSON.stringify({ ...valid, version: 2 })
+        : failure === 'bad database generation'
+        ? JSON.stringify({
+            ...valid,
+            state: { ...valid.state, localData: { ...valid.state.localData, databaseId: 'bad' } },
+          })
+        : JSON.stringify(valid);
+    storage.values.set(MMKV_KEY.AUTH, bytes);
+    storage.failRead = failure === 'read failure';
+    await useAuthStore.persist.rehydrate();
+    expect(isAuthStorageReady()).toBe(false);
+
+    authClient.onAuthStateChanged.mockClear();
+    authClient.getCurrentUser.mockClear();
+    session = new AuthSession();
+    stop = session.start();
+    // Simulate an already queued callback from the listener that was disposed.
+    changeIdentity('A');
+    await afterQueue();
+    await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
+    await session.appSignup({
+      displayName: 'Fixture',
+      email: 'synthetic@example.test',
+      password: 'synthetic',
+    });
+    await session.completeOnboarding();
+    await session.appLogout();
+
+    expect(authClient.onAuthStateChanged).not.toHaveBeenCalled();
+    expect(authClient.getCurrentUser).not.toHaveBeenCalled();
+    expect(firebase.signInWithEmailAndPassword).not.toHaveBeenCalled();
+    expect(firebase.signUpWithEmailAndPassword).not.toHaveBeenCalled();
+    expect(updateOnboardingSettings).not.toHaveBeenCalled();
+    expect(markUserAsOnboarded).not.toHaveBeenCalled();
+    expect(firebase.signOut).not.toHaveBeenCalled();
+    expect(initializeDatabase).not.toHaveBeenCalled();
+    expect(clearDatabase).not.toHaveBeenCalled();
+    expect(storage.values.get(MMKV_KEY.AUTH)).toBe(bytes);
+    expect(useAuthStore.getState().status).toBe('unauthenticated');
+    expect(toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        text2: 'Không thể xác minh dữ liệu trên thiết bị thuộc tài khoản này.',
+      }),
+    );
+  },
+);
+
+it('does not bootstrap or sign out when the new database owner marker cannot be saved', async () => {
+  useAuthStore.getState().setLocalData(null);
+  useSettingsStore.setState({ ownerId: 'A' });
+  const original = storage.values.get(MMKV_KEY.AUTH);
+  storage.rejectWrite = (value) => JSON.parse(value).state.localData?.databaseId === databaseId;
+  changeIdentity('A');
+  await afterQueue();
+
+  expect(isAuthStorageReady()).toBe(false);
+  expect(occupied).toHaveBeenCalledTimes(1);
+  expect(init).not.toHaveBeenCalled();
+  expect(firebase.signOut).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
+  expect(storage.values.get(MMKV_KEY.AUTH)).toBe(original);
+  expect(useAuthStore.getState()).toMatchObject({ status: 'unauthenticated', localData: null });
+});
+
+it('never publishes ready or authenticated after its ownership write fails', async () => {
+  const bound = { userId: 'A', databaseId, isReady: false };
+  useAuthStore.getState().setLocalData(bound);
+  useSettingsStore.setState({ ownerId: 'A' });
+  const original = storage.values.get(MMKV_KEY.AUTH);
+  const observe = jest.fn();
+  const unsubscribe = useAuthStore.subscribe(observe);
+  try {
+    storage.rejectWrite = (value) => JSON.parse(value).state.localData?.isReady === true;
+    changeIdentity('A');
+    await afterQueue();
+  } finally {
+    unsubscribe();
+  }
+
+  expect(init).toHaveBeenCalledTimes(1);
+  expect(isAuthStorageReady()).toBe(false);
+  expect(observe).not.toHaveBeenCalledWith(
+    expect.objectContaining({ status: 'authenticated' }),
+    expect.anything(),
+  );
+  expect(observe).not.toHaveBeenCalledWith(
+    expect.objectContaining({ localData: expect.objectContaining({ isReady: true }) }),
+    expect.anything(),
+  );
+  expect(useAuthStore.getState()).toMatchObject({ status: 'unauthenticated', localData: bound });
+  expect(firebase.signOut).not.toHaveBeenCalled();
+  expect(storage.values.get(MMKV_KEY.AUTH)).toBe(original);
+});
+
+it('never clears the database or signs out when writing the pending cleanup marker fails', async () => {
+  ready('A');
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState().status).toBe('authenticated');
+  const original = storage.values.get(MMKV_KEY.AUTH);
+  jest.mocked(initializeDatabase).mockClear();
+
+  storage.rejectWrite = (value) => JSON.parse(value).state.localData?.cleanupPending === true;
+  await session.appLogout();
+
+  expect(isAuthStorageReady()).toBe(false);
+  expect(initializeDatabase).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
+  expect(firebase.signOut).not.toHaveBeenCalled();
+  expect(useSettingsStore.getState().ownerId).toBe('A');
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'unauthenticated',
+    localData: { userId: 'A', databaseId, isReady: true },
+  });
+  expect(storage.values.get(MMKV_KEY.AUTH)).toBe(original);
+});
+
+it('invalidates an in-progress restore when persistence fails before database initialization', async () => {
+  let releaseProfile: ((value: ReturnType<typeof profileFor>) => void) | undefined;
+  profile.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        releaseProfile = resolve;
+      }),
+  );
+  changeIdentity('A');
+  await afterQueue();
+  expect(profile).toHaveBeenCalledTimes(1);
+  expect(initializeDatabase).not.toHaveBeenCalled();
+
+  storage.values.set(MMKV_KEY.AUTH, '{queued callback fixture');
+  await useAuthStore.persist.rehydrate();
+  expect(isAuthStorageReady()).toBe(false);
+  releaseProfile?.(profileFor(true));
+  await afterQueue();
+
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
+  expect(useAppStore.getState().appLoading).toBe(false);
+  expect(initializeDatabase).not.toHaveBeenCalled();
+  expect(init).not.toHaveBeenCalled();
+  expect(firebase.signOut).not.toHaveBeenCalled();
+  expect(storage.values.get(MMKV_KEY.AUTH)).toBe('{queued callback fixture');
+});
+
+it('forces a fresh ownership check when manual hydration replaces a healthy auth snapshot', async () => {
+  ready('A');
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState().status).toBe('authenticated');
+  jest.mocked(initializeDatabase).mockClear();
+  toast.mockClear();
+  authClient.onAuthStateChanged.mockClear();
+
+  const replacement = JSON.stringify({
+    state: { onboarding: null, localData: { userId: 'B', databaseId, isReady: true } },
+    version: 1,
+  });
+  storage.values.set(MMKV_KEY.AUTH, replacement);
+  await useAuthStore.persist.rehydrate();
+
+  expect(isAuthStorageReady()).toBe(true);
+  expect(useAuthStore.getState().status).toBe('initializing');
+  expect(toast).not.toHaveBeenCalled(); // A successful hydration did not emit a failure.
+  expect(authClient.onAuthStateChanged).toHaveBeenCalledTimes(1);
+  changeIdentity('A');
+  await afterQueue();
+  expect(initializeDatabase).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
+  expect(storage.values.get(MMKV_KEY.AUTH)).toBe(replacement);
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'unauthenticated',
+    localData: { userId: 'B', databaseId, isReady: true },
+  });
+});
+
+it('restores a verified owner without rewriting unreadable noncritical settings', async () => {
+  ready('A');
+  useSettingsStore.setState({ ownerId: 'previous' });
+  const unreadable = '{synthetic-preferences';
+  storage.values.set(MMKV_KEY.SETTINGS, unreadable);
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  try {
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.persist.hasHydrated()).toBe(false);
+    changeIdentity('A');
+    await afterQueue();
+
+    expect(useAuthStore.getState()).toMatchObject({
+      status: 'authenticated',
+      localData: { userId: 'A', databaseId, isReady: true },
+    });
+    expect(useSettingsStore.getState().ownerId).toBe('A');
+    expect(storage.values.get(MMKV_KEY.SETTINGS)).toBe(unreadable);
+    expect(clearDatabase).not.toHaveBeenCalled();
+    expect(firebase.signOut).not.toHaveBeenCalled();
+  } finally {
+    storage.values.set(
+      MMKV_KEY.SETTINGS,
+      JSON.stringify({ version: 1, state: { ownerId: 'A', settings: {} } }),
+    );
+    await useSettingsStore.persist.rehydrate();
+    warn.mockRestore();
+  }
 });

@@ -7,8 +7,14 @@ import {
 import type { User } from 'core/firebase/auth/auth.types';
 import { initializeDatabase } from 'core/database/client/database.client';
 import { clearDatabase } from 'core/database/operations/database.cleanup';
-import { useAuthStore } from 'modules/auth/store';
-import { useSettingsStore } from 'modules/settings/store';
+import {
+  assertAuthStorageReady,
+  isAuthStorageHydrating,
+  isAuthStorageReady,
+  subscribeAuthStorage,
+  useAuthStore,
+} from 'modules/auth/store';
+import { setSettingsOwnerForSession, useSettingsStore } from 'modules/settings/store';
 import { updateOnboardingSettings } from 'modules/settings/services/onboarding-settings.service';
 import { markUserAsOnboarded } from 'modules/auth/services/user-profile.service';
 import { fireBaseAuthService as firebase } from 'modules/auth/services/auth.service';
@@ -46,20 +52,55 @@ export class AuthSession {
   private generation = 0;
   private active = false;
   private interactive = false;
+  private storageBlock: 'hydrating' | 'failed' | null = null;
   private observedUid: string | null | undefined;
 
   start = () => {
     this.active = true;
-    this.observedUid = undefined;
-    authState().transition('initializing');
-    const unsubscribe = onAuthStateChanged(this.onAuthStateChanged);
+    this.storageBlock = null;
+    let unsubscribeAuth: (() => void) | undefined;
+    const updateSubscription = () => {
+      if (!this.active) return;
+      if (!this.checkStorage()) {
+        unsubscribeAuth?.();
+        unsubscribeAuth = undefined;
+      } else if (!unsubscribeAuth) {
+        this.observedUid = undefined;
+        authState().transition('initializing');
+        unsubscribeAuth = onAuthStateChanged(this.onAuthStateChanged);
+      }
+    };
+    const unsubscribeStorage = subscribeAuthStorage(updateSubscription);
+    updateSubscription();
     return () => {
       this.active = false;
       this.generation++;
       this.interactive = false;
-      unsubscribe();
+      unsubscribeStorage();
+      unsubscribeAuth?.();
     };
   };
+
+  private checkStorage(reportAgain = false) {
+    if (isAuthStorageReady()) {
+      this.storageBlock = null;
+      return true;
+    }
+    if (!this.active) return false;
+    const previousBlock = this.storageBlock;
+    this.storageBlock = isAuthStorageHydrating() ? 'hydrating' : 'failed';
+    if (previousBlock === null) {
+      // Invalidate in-flight work without reading Firebase or persisting a reset.
+      this.generation++;
+      this.interactive = false;
+      authState().transition('unauthenticated');
+      setLoading(false);
+    }
+    if (this.storageBlock === 'failed' && (previousBlock !== 'failed' || reportAgain)) {
+      showToast({ type: 'error', text2: ownershipMessage, visibilityTime: 5000 });
+    }
+    return false;
+  }
 
   private valid(generation: number) {
     return this.active && generation === this.generation;
@@ -67,13 +108,20 @@ export class AuthSession {
 
   private guard(generation: number, uid: string | null) {
     return () => {
+      assertAuthStorageReady();
       if (!this.valid(generation) || currentUid() !== uid) throw new Error('Session changed');
     };
   }
 
   private onAuthStateChanged = (user: User | null) => {
     const uid = user?.uid ?? null;
-    if (!this.active || currentUid() !== uid || this.interactive || uid === this.observedUid)
+    if (
+      !this.active ||
+      !this.checkStorage() ||
+      currentUid() !== uid ||
+      this.interactive ||
+      uid === this.observedUid
+    )
       return;
     this.observedUid = uid;
     void this.restore(uid);
@@ -101,7 +149,7 @@ export class AuthSession {
     if (useSettingsStore.getState().ownerId !== uid) {
       resetUserState(localData);
       authState().transition('initializing', uid);
-      useSettingsStore.setState({ ownerId: uid });
+      setSettingsOwnerForSession(uid);
     }
 
     let isCompleted =
@@ -118,6 +166,7 @@ export class AuthSession {
       });
     }
 
+    assertActive();
     const databaseId = await withInitializationStage(
       'Kiểm tra dữ liệu trên thiết bị',
       initializeDatabase,
@@ -147,6 +196,7 @@ export class AuthSession {
     }
 
     authState().setOnboarding({ userId: uid, isCompleted });
+    assertActive();
     authState().transition('authenticated', uid);
     return isCompleted;
   }
@@ -172,7 +222,7 @@ export class AuthSession {
           if (!preserved) useAuthStore.persist.clearStorage();
         }
       } catch (error) {
-        if (this.valid(generation) && currentUid() === uid) {
+        if (this.valid(generation) && this.checkStorage() && currentUid() === uid) {
           await this.endFailedSession(generation, error);
         }
       } finally {
@@ -210,7 +260,7 @@ export class AuthSession {
    * A failed sign-out is retried before the next credential request.
    */
   private async endFailedSession(generation: number, error: unknown) {
-    if (!this.valid(generation)) return;
+    if (!this.valid(generation) || !this.checkStorage()) return;
     this.interactive = true;
     const message = this.errorMessage(error);
     let signOutFailed = false;
@@ -219,7 +269,7 @@ export class AuthSession {
     } catch {
       signOutFailed = true;
     }
-    if (!this.valid(generation)) return;
+    if (!this.valid(generation) || !this.checkStorage()) return;
     this.observedUid = currentUid();
     authState().transition('unauthenticated');
     setLoading(false);
@@ -234,10 +284,12 @@ export class AuthSession {
 
   // This helper never deletes local database rows or resets feature stores.
   private async signOutIdentity(generation: number) {
+    assertAuthStorageReady();
     if (!this.valid(generation)) throw new Error('Session changed');
     const uid = currentUid();
     if (uid) {
       const { error } = await firebase.signOut();
+      assertAuthStorageReady();
       if (error) throw error;
       if (!this.valid(generation) || currentUid()) throw new Error('Session changed');
     }
@@ -256,6 +308,9 @@ export class AuthSession {
     onboarding: (data: T) => boolean,
     responseUid: (data: T) => string,
   ) {
+    if (this.active && !this.checkStorage(true)) {
+      return { data: null, error: new FirebaseError('session/not-ready', ownershipMessage) };
+    }
     if (!this.active || this.interactive || authState().status !== 'unauthenticated') {
       return { data: null, error: new FirebaseError('session/busy', recoveryMessage) };
     }
@@ -268,6 +323,7 @@ export class AuthSession {
         await this.signOutIdentity(generation);
         this.guard(generation, null)();
         const result = await request();
+        assertAuthStorageReady();
         if (!this.valid(generation)) throw new Error('Session changed');
         const uid = currentUid();
         this.observedUid = uid;
@@ -289,7 +345,9 @@ export class AuthSession {
           throw new Error('Session changed');
         }
         authState().transition('initializing', uid);
-        await this.prepare(uid, this.guard(generation, uid), onboarding(result.data));
+        const assertActive = this.guard(generation, uid);
+        await this.prepare(uid, assertActive, onboarding(result.data));
+        assertActive();
         return result;
       } catch (error) {
         if (this.valid(generation)) await this.endFailedSession(generation, error);
@@ -316,6 +374,7 @@ export class AuthSession {
     );
 
   completeOnboarding = async () => {
+    if (!this.active || !this.checkStorage(true)) return;
     const { userId, status, onboarding, localData } = authState();
     if (
       !userId ||
@@ -343,7 +402,7 @@ export class AuthSession {
         await this.prepare(userId, assertActive, true);
       });
     } catch (error) {
-      if (this.valid(generation) && currentUid() === userId) {
+      if (this.valid(generation) && this.checkStorage() && currentUid() === userId) {
         authState().transition('initializing', userId);
         await this.endFailedSession(generation, error);
       }
@@ -354,7 +413,7 @@ export class AuthSession {
   };
 
   private reconcileIdentity() {
-    if (!this.active || this.interactive) return;
+    if (!this.active || !this.checkStorage() || this.interactive) return;
     const uid = currentUid();
     if (uid !== this.observedUid) {
       this.observedUid = uid;
@@ -363,7 +422,7 @@ export class AuthSession {
   }
 
   appLogout = async () => {
-    if (!this.active || this.interactive) return;
+    if (!this.active || !this.checkStorage(true) || this.interactive) return;
     this.interactive = true;
     const uid = currentUid();
     const generation = this.begin('initializing', uid);
@@ -394,7 +453,9 @@ export class AuthSession {
           // The explicit logout must never delete data whose owner cannot be verified.
           resetUserState(owner);
         }
+        assertActive();
         const { error } = await firebase.signOut();
+        assertAuthStorageReady();
         if (error) throw error;
         if (!this.valid(generation) || currentUid()) throw new Error('Session changed');
         if (owner?.userId === uid) authState().setLocalData(null);
@@ -403,7 +464,7 @@ export class AuthSession {
         if (!authState().localData) useAuthStore.persist.clearStorage();
       });
     } catch (error) {
-      if (this.valid(generation)) {
+      if (this.valid(generation) && this.checkStorage()) {
         this.observedUid = currentUid();
         authState().transition('unauthenticated');
         setLoading(false);

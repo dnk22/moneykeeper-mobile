@@ -10,9 +10,9 @@ import {
   transactionTable,
 } from 'core/database/schema/database.schema';
 import { categoriesLocalQuery } from 'modules/category/repositories/local';
-import { useSettingsStore } from 'modules/settings/store';
+import { updateSettingsForSession, useSettingsStore } from 'modules/settings/store';
 import { mergeSettings, withoutPin } from 'modules/settings/utils';
-import { useCategoryStore } from 'modules/category/store';
+import { setLendBorrowDataForSession, useCategoryStore } from 'modules/category/store';
 import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { FirebaseDataSource } from './firebase-data-source';
 import AppInitService from './index';
@@ -50,7 +50,7 @@ export async function restoreCategoryMapping(assertActive: () => void, refresh =
   const mapping = Object.fromEntries(rows.map((row) => [row.id, row.categoryName]));
   assertActive();
   // Missing debt categories affect only the corresponding transaction actions.
-  store.setLendBorrowData(mapping);
+  setLendBorrowDataForSession(mapping);
 }
 
 export default async function initializeAppData(assertActive: () => void) {
@@ -64,5 +64,5 @@ export default async function initializeAppData(assertActive: () => void) {
   );
   assertActive();
   const previous = useSettingsStore.getState().settings;
-  useSettingsStore.getState().updateSettings(withoutPin(mergeSettings(previous, settings)));
+  updateSettingsForSession(withoutPin(mergeSettings(previous, settings)));
 }

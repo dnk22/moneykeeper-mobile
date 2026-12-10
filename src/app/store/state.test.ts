@@ -1,13 +1,12 @@
 import { useSettingsStore } from 'modules/settings/store';
 import defaults from 'modules/settings/constants/settings.defaults';
 import { mergeSettings } from 'modules/settings/utils';
-import { useAuthStore } from 'modules/auth/store';
+import { isAuthStorageReady, useAuthStore } from 'modules/auth/store';
 import { useAccountStore } from 'modules/account/store';
 import { useCategoryStore } from 'modules/category/store';
 import { useTransactionStore } from 'modules/transaction/store';
 import { useFinancialStatementStore } from 'modules/report/store';
-import { storageService } from 'core/storage';
-import { MMKV_KEY } from 'core/storage/const';
+import { getItem, setItem, removeItem, MMKV_KEY } from 'core/storage';
 import { useAppStore } from './app.store';
 import { resetUserState } from './reset-user-state';
 
@@ -18,6 +17,7 @@ jest.mock('react-native-mmkv', () => ({
       set: (key: string, value: string) => items.set(key, value),
       getString: (key: string) => items.get(key),
       remove: (key: string) => items.delete(key),
+      contains: (key: string) => items.has(key),
     };
   },
 }));
@@ -52,8 +52,8 @@ it('rehydrates real settings JSON with new defaults and excludes PIN and actions
   useSettingsStore
     .getState()
     .updateSettings({ security: { pinCode: 'synthetic', biometricEnabled: true } });
-  expect(storageService.getItem(MMKV_KEY.SETTINGS)).not.toContain('synthetic');
-  storageService.setItem(
+  expect(getItem(MMKV_KEY.SETTINGS)).not.toContain('synthetic');
+  setItem(
     MMKV_KEY.SETTINGS,
     JSON.stringify({
       version: 1,
@@ -76,12 +76,17 @@ it('rehydrates real settings JSON with new defaults and excludes PIN and actions
 it('leaves malformed Zustand data recoverable without clearing unrelated storage', async () => {
   const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   try {
-    storageService.setItem(MMKV_KEY.SETTINGS, '{');
+    setItem(MMKV_KEY.SETTINGS, '{');
     await useSettingsStore.persist.rehydrate();
     expect(useSettingsStore.persist.hasHydrated()).toBe(false);
     expect(useSettingsStore.getState().settings).toBe(defaults);
     expect(warn).toHaveBeenCalled();
   } finally {
+    setItem(
+      MMKV_KEY.SETTINGS,
+      JSON.stringify({ version: 1, state: { settings: defaults, ownerId: null } }),
+    );
+    await useSettingsStore.persist.rehydrate();
     warn.mockRestore();
   }
 });
@@ -90,22 +95,22 @@ it('serializes only domain metadata, retains account map semantics, and clears k
   const accounts = useAccountStore.getState();
   accounts.updateAccountStatement({ A: { statementDate: 5, paymentDate: 12 } });
   accounts.updateAccountStatement({ B: { statementDate: 6, paymentDate: 13 } });
-  const saved = storageService.getItem(MMKV_KEY.ACCOUNTS);
+  const saved = getItem(MMKV_KEY.ACCOUNTS);
   expect(saved).toBeDefined();
   accounts.removeAccountStatement('A');
   expect(useAccountStore.getState().accountStatementInfo).not.toHaveProperty('A');
-  storageService.setItem(MMKV_KEY.ACCOUNTS, saved!);
+  setItem(MMKV_KEY.ACCOUNTS, saved!);
   await useAccountStore.persist.rehydrate();
   expect(useAccountStore.getState().accountStatementInfo).toHaveProperty('A');
   useCategoryStore.getState().setLendBorrowData({ synthetic: 'Lend' });
-  expect(storageService.getItem(MMKV_KEY.CATEGORIES)).toContain('synthetic');
+  expect(getItem(MMKV_KEY.CATEGORIES)).toContain('synthetic');
   useAuthStore.getState().setOnboarding({ userId: 'A', isCompleted: true });
   useAuthStore.getState().transition('authenticated', 'A');
-  expect(storageService.getItem(MMKV_KEY.AUTH)).not.toMatch(/status|authenticated/);
-  storageService.setItem('unrelated', 'keep');
+  expect(getItem(MMKV_KEY.AUTH)).not.toMatch(/status|authenticated/);
+  setItem('unrelated', 'keep');
   resetUserState();
-  for (const key of Object.values(MMKV_KEY)) expect(storageService.getItem(key)).toBeUndefined();
-  expect(storageService.getItem('unrelated')).toBe('keep');
+  for (const key of Object.values(MMKV_KEY)) expect(getItem(key)).toBeUndefined();
+  expect(getItem('unrelated')).toBe('keep');
   expect(useAccountStore.getState().accountStatementInfo).toEqual({});
   expect(useCategoryStore.getState().lendBorrowData).toEqual({});
 });
@@ -115,7 +120,7 @@ it('leaves Main before resetting Settings and retains only explicit auth cleanup
   useAuthStore.getState().setOnboarding({ userId: 'A', isCompleted: true });
   useAuthStore.getState().transition('authenticated', 'A');
   useSettingsStore.setState({ ownerId: 'A' });
-  storageService.setItem('unrelated', 'keep');
+  setItem('unrelated', 'keep');
   const observeSettingsReset = jest.fn(() => useAuthStore.getState().status);
   const unsubscribe = useSettingsStore.subscribe(observeSettingsReset);
 
@@ -133,12 +138,12 @@ it('leaves Main before resetting Settings and retains only explicit auth cleanup
     onboarding: null,
     localData: retained,
   });
-  expect(JSON.parse(storageService.getItem(MMKV_KEY.AUTH) ?? '{}')).toEqual({
+  expect(JSON.parse(getItem(MMKV_KEY.AUTH) ?? '{}')).toEqual({
     version: 1,
     state: { onboarding: null, localData: retained },
   });
-  expect(storageService.getItem(MMKV_KEY.SETTINGS)).toBeUndefined();
-  expect(storageService.getItem('unrelated')).toBe('keep');
+  expect(getItem(MMKV_KEY.SETTINGS)).toBeUndefined();
+  expect(getItem('unrelated')).toBe('keep');
 });
 
 it('keeps app loading, transaction counters and statement results in memory', () => {
@@ -163,7 +168,7 @@ it('keeps app loading, transaction counters and statement results in memory', ()
     refreshData: 1,
     dataSummary: [{ value: 5 }],
   });
-  for (const key of Object.values(MMKV_KEY)) expect(storageService.getItem(key)).toBeUndefined();
+  for (const key of Object.values(MMKV_KEY)) expect(getItem(key)).toBeUndefined();
   resetUserState();
   expect(useTransactionStore.getState().refreshVersion).toBe(0);
   expect(useFinancialStatementStore.getState().dataSummary).toEqual([]);
@@ -174,19 +179,108 @@ it('retains owner and cleanup markers while validating the readiness database ID
   const marker = { userId: 'A', isReady: true, cleanupPending: true, dataCleared: false };
 
   useAuthStore.getState().setLocalData({ ...marker, databaseId });
-  const saved = storageService.getItem(MMKV_KEY.AUTH);
+  const saved = getItem(MMKV_KEY.AUTH);
   expect(saved).toBeDefined();
   useAuthStore.getState().setLocalData(null);
-  storageService.setItem(MMKV_KEY.AUTH, saved ?? '');
+  setItem(MMKV_KEY.AUTH, saved ?? '');
   await useAuthStore.persist.rehydrate();
   expect(useAuthStore.getState().localData).toEqual({ ...marker, databaseId });
 
-  for (const invalidId of [undefined, 'malformed']) {
-    storageService.setItem(
+  setItem(
+    MMKV_KEY.AUTH,
+    JSON.stringify({ version: 1, state: { onboarding: null, localData: marker } }),
+  );
+  await useAuthStore.persist.rehydrate();
+  expect(isAuthStorageReady()).toBe(true);
+  expect(useAuthStore.getState().localData).toEqual(marker);
+});
+
+it.each([
+  ['invalid JSON', '{'],
+  [
+    'unsupported version',
+    JSON.stringify({ version: 2, state: { onboarding: null, localData: null } }),
+  ],
+  ['malformed envelope', 'null'],
+  ['missing ownership field', JSON.stringify({ version: 1, state: { onboarding: null } })],
+  [
+    'non-boolean readiness',
+    JSON.stringify({
+      version: 1,
+      state: { onboarding: null, localData: { userId: 'A', isReady: 'yes' } },
+    }),
+  ],
+  [
+    'invalid database generation',
+    JSON.stringify({
+      version: 1,
+      state: {
+        onboarding: null,
+        localData: { userId: 'A', isReady: true, databaseId: 'malformed' },
+      },
+    }),
+  ],
+  [
+    'invalid cleanup flag',
+    JSON.stringify({
+      version: 1,
+      state: { onboarding: null, localData: { userId: 'A', isReady: true, cleanupPending: 1 } },
+    }),
+  ],
+  [
+    'invalid onboarding marker',
+    JSON.stringify({
+      version: 1,
+      state: { onboarding: { userId: 'A', isCompleted: 'yes' }, localData: null },
+    }),
+  ],
+])('protects auth bytes on %s until a valid record is rehydrated', async (_case, raw) => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  try {
+    setItem(MMKV_KEY.AUTH, raw);
+    setItem(MMKV_KEY.LEGACY_LEND_BORROW_ID, 'synthetic-legacy');
+    await useAuthStore.persist.rehydrate();
+    expect(useAuthStore.persist.hasHydrated()).toBe(false);
+    expect(isAuthStorageReady()).toBe(false);
+    expect(() => useAuthStore.getState().setLocalData({ userId: 'B', isReady: true })).toThrow();
+    expect(() => useAuthStore.persist.clearStorage()).toThrow();
+    expect(() => resetUserState()).toThrow();
+    expect(useAuthStore.getState().localData).toBeNull();
+    expect(getItem(MMKV_KEY.AUTH)).toBe(raw);
+    expect(getItem(MMKV_KEY.LEGACY_LEND_BORROW_ID)).toBe('synthetic-legacy');
+    expect(warn).toHaveBeenCalledWith('MoneyKeeper could not verify local stored state.');
+
+    // A failed record disappearing is not recovery or a new install.
+    removeItem(MMKV_KEY.AUTH);
+    await useAuthStore.persist.rehydrate();
+    expect(isAuthStorageReady()).toBe(false);
+  } finally {
+    setItem(
       MMKV_KEY.AUTH,
-      JSON.stringify({ version: 1, state: { localData: { ...marker, databaseId: invalidId } } }),
+      JSON.stringify({ version: 1, state: { onboarding: null, localData: null } }),
     );
     await useAuthStore.persist.rehydrate();
-    expect(useAuthStore.getState().localData).toEqual(marker);
+    warn.mockRestore();
+  }
+  expect(isAuthStorageReady()).toBe(true);
+});
+
+it('scoped reset leaves corrupt noncritical preference bytes alone', async () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const corrupt = 'invalid-synthetic-settings';
+  try {
+    setItem(MMKV_KEY.SETTINGS, corrupt);
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.persist.hasHydrated()).toBe(false);
+    expect(() => resetUserState()).not.toThrow();
+    expect(useSettingsStore.getState().settings).toBe(defaults);
+    expect(getItem(MMKV_KEY.SETTINGS)).toBe(corrupt);
+  } finally {
+    setItem(
+      MMKV_KEY.SETTINGS,
+      JSON.stringify({ version: 1, state: { settings: defaults, ownerId: null } }),
+    );
+    await useSettingsStore.persist.rehydrate();
+    warn.mockRestore();
   }
 });

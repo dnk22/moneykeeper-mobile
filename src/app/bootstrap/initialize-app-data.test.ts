@@ -12,7 +12,12 @@ import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import initializeAppData, { hasLocalData, restoreCategoryMapping } from './initialize-app-data';
 
 jest.mock('react-native-mmkv', () => ({
-  createMMKV: () => ({ getString: jest.fn(), set: jest.fn(), remove: jest.fn() }),
+  createMMKV: () => ({
+    getString: jest.fn(),
+    set: jest.fn(),
+    remove: jest.fn(() => false),
+    contains: jest.fn(() => false),
+  }),
 }));
 jest.mock('core/database/client/database.client', () => ({
   withDatabase: async (work: (db: { get: typeof mockReadLocalRows }) => Promise<unknown>) =>
