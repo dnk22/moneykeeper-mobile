@@ -1,5 +1,5 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { accountLocalQuery } from '../repositories/local/account.repository';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
@@ -34,10 +34,10 @@ export async function requestUpdateAccount(account: TAccount): Promise<void> {
       });
 
       // Sync to firebase
-      await accountsFb.updateAccount({ account: updatedAccount._raw }).catch(async (error) => {
+      await accountsFb.updateAccount({ account: updatedAccount.syncPayload }).catch(async (error) => {
         await syncQueueLocalQuery.updateSyncQueueItem({
           recordId: updatedAccount.id,
-          payload: updatedAccount._raw,
+          payload: updatedAccount.syncPayload,
           tableName: ACCOUNTS,
           action: SyncQueueAction.UPDATE,
         });
@@ -55,10 +55,10 @@ export async function requestUpdateAccount(account: TAccount): Promise<void> {
       // create
       await accountLocalQuery.addAccount(account).then(async (newAccount) => {
         // Sync to firebase
-        await accountsFb.addNewAccount({ account: newAccount._raw }).catch(async (error) => {
+        await accountsFb.addNewAccount({ account: newAccount.syncPayload }).catch(async (error) => {
           await syncQueueLocalQuery.updateSyncQueueItem({
             recordId: newAccount.id,
-            payload: newAccount._raw,
+            payload: newAccount.syncPayload,
             tableName: ACCOUNTS,
             action: SyncQueueAction.CREATE,
           });

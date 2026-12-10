@@ -6,7 +6,7 @@ import { useCustomTheme } from 'resources/theme';
 import RNText from 'ui/components/Text';
 import ImageComponent from 'ui/components/ImageComponent';
 import { transactionLocalQuery } from 'modules/transaction/repositories/local';
-import type { TTransactions } from 'modules/transaction/types';
+import type { TTransactionListItem } from 'modules/transaction/types';
 import { isToday, isYesterday } from 'date-fns';
 import { formatDateLocal } from 'core/utils/date';
 import { formatNumber } from 'core/utils/math';
@@ -15,7 +15,7 @@ import { styles } from './styles';
 
 function RecentTransactions({ title }: { title: string }) {
   const { colors } = useCustomTheme();
-  const [transactionList, setTransactionList] = useState<TTransactions[]>([]);
+  const [transactionList, setTransactionList] = useState<TTransactionListItem[]>([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -36,13 +36,13 @@ function RecentTransactions({ title }: { title: string }) {
 
   const renderCategoryName = (
     type: TRANSACTION_TYPE,
-    categoryName?: string,
-    amount: number,
-    accountName?: string,
+    categoryName: string | null,
+    amount: number | null,
+    accountName: string | null,
   ) => {
     switch (type) {
       case TRANSACTION_TYPE.TRANSFER:
-        return `Chuyển khoản ${amount >= 0 ? 'từ' : 'tới'} ${accountName}`;
+        return `Chuyển khoản ${(amount ?? 0) >= 0 ? 'từ' : 'tới'} ${accountName}`;
       case TRANSACTION_TYPE.ADJUSTMENT:
         return 'Cân bằng số dư';
       default:
@@ -50,12 +50,12 @@ function RecentTransactions({ title }: { title: string }) {
     }
   };
 
-  const renderCategoryIcon = (type: TRANSACTION_TYPE, icon: string, amount: number) => {
+  const renderCategoryIcon = (type: TRANSACTION_TYPE, icon: string | null, amount: number | null) => {
     switch (type) {
       case TRANSACTION_TYPE.TRANSFER:
-        return amount >= 0 ? 'transferDown' : 'transferUp';
+        return (amount ?? 0) >= 0 ? 'transferDown' : 'transferUp';
       default:
-        return icon;
+        return icon ?? undefined;
     }
   };
 
@@ -105,8 +105,8 @@ function RecentTransactions({ title }: { title: string }) {
                 </View>
               </View>
               <View style={[styles.itemDateTime, styles.rowGap]}>
-                <RNText color={item.amount > 0 ? 'green' : 'red'}>
-                  {formatNumber(item.amount, true)}
+                <RNText color={(item.amount ?? 0) > 0 ? 'green' : 'red'}>
+                  {formatNumber(item.amount ?? undefined, true)}
                 </RNText>
                 <RNText preset="subTitle">{formatTransactionDate(item.recordAt)}</RNText>
               </View>

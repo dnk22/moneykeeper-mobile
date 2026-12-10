@@ -506,19 +506,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-proposal-decorators@npm:^7.23.0":
-  version: 7.29.0
-  resolution: "@babel/plugin-proposal-decorators@npm:7.29.0"
-  dependencies:
-    "@babel/helper-create-class-features-plugin": ^7.28.6
-    "@babel/helper-plugin-utils": ^7.28.6
-    "@babel/plugin-syntax-decorators": ^7.28.6
-  peerDependencies:
-    "@babel/core": ^7.0.0-0
-  checksum: e2aa792078a50e49b1fb2c0759863d4dc688aff19441b7f624361bde3f220b7dee7ab0ea73928e0e67ca21c89557c847ffe9f6e2c4bdcc9fbf066c6b5b372c54
-  languageName: node
-  linkType: hard
-
 "@babel/plugin-proposal-export-default-from@npm:^7.24.7":
   version: 7.27.1
   resolution: "@babel/plugin-proposal-export-default-from@npm:7.27.1"
@@ -580,17 +567,6 @@ __metadata:
   peerDependencies:
     "@babel/core": ^7.0.0-0
   checksum: 3e80814b5b6d4fe17826093918680a351c2d34398a914ce6e55d8083d72a9bdde4fbaf6a2dcea0e23a03de26dc2917ae3efd603d27099e2b98380345703bf948
-  languageName: node
-  linkType: hard
-
-"@babel/plugin-syntax-decorators@npm:^7.28.6":
-  version: 7.28.6
-  resolution: "@babel/plugin-syntax-decorators@npm:7.28.6"
-  dependencies:
-    "@babel/helper-plugin-utils": ^7.28.6
-  peerDependencies:
-    "@babel/core": ^7.0.0-0
-  checksum: f59a229e80398663c99519ab0785df389a802aedd6e0cfb6d37fa99a5802c22b270ff6273db7cf94cd8fcb9024feba11dcdbb0e907c5624e02c7fe5da056a91f
   languageName: node
   linkType: hard
 
@@ -1654,15 +1630,6 @@ __metadata:
   peerDependencies:
     "@babel/core": ^7.0.0-0
   checksum: aeb5e41d4521012c5efe5092802f231d7d56c6dcb87f85cd5468e42e561bf8928f127fbbc776e120a088b2aea8ab2fc21f2cbe8487508ecf77346921e2fc349d
-  languageName: node
-  linkType: hard
-
-"@babel/runtime@npm:7.26.0":
-  version: 7.26.0
-  resolution: "@babel/runtime@npm:7.26.0"
-  dependencies:
-    regenerator-runtime: ^0.14.0
-  checksum: c8e2c0504ab271b3467a261a8f119bf2603eb857a0d71e37791f4e3fae00f681365073cc79f141ddaa90c6077c60ba56448004ad5429d07ac73532be9f7cf28a
   languageName: node
   linkType: hard
 
@@ -2992,50 +2959,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nozbe/simdjson@npm:3.9.4":
-  version: 3.9.4
-  resolution: "@nozbe/simdjson@npm:3.9.4"
-  checksum: 629ff98185eae723303fd843f19c5e7211f9330da785ad8026f6c5ab29734b40d6adcd26f42a588f7af64ef3e856487ad44b6e9c5dee931c3f9e99dfd10bf72a
-  languageName: node
-  linkType: hard
-
-"@nozbe/sqlite@npm:3.46.0":
-  version: 3.46.0
-  resolution: "@nozbe/sqlite@npm:3.46.0"
-  checksum: 0e86ceb4b5c877e381c96eec5f7bb9e3d7a74e4050b57caa88d5f50f6baf9008d3a5ef1dc0155e0c7752e29320a468c650bf040eed4831e6fa048ea0656bd246
-  languageName: node
-  linkType: hard
-
-"@nozbe/watermelondb@npm:0.28.0":
-  version: 0.28.0
-  resolution: "@nozbe/watermelondb@npm:0.28.0"
-  dependencies:
-    "@babel/runtime": 7.26.0
-    "@nozbe/simdjson": 3.9.4
-    "@nozbe/sqlite": 3.46.0
-    hoist-non-react-statics: ^3.3.2
-    lokijs: "npm:@nozbe/lokijs@1.5.12-wmelon6"
-    rxjs: ^7.8.1
-    sql-escape-string: ^1.1.0
-  checksum: f563635fd01a0508a68e7af0d051506c0c61fc0a8eb453ff95bd90634204b126408fdbb6cec4bd94a87a9a0777c825f3a70c7e0e13b2493078a5f3f16973510a
-  languageName: node
-  linkType: hard
-
-"@nozbe/watermelondb@patch:@nozbe/watermelondb@npm%3A0.28.0#./.yarn/patches/@nozbe-watermelondb-npm-0.28.0-94a7b112f2.patch::locator=moneykeeper%40workspace%3A.":
-  version: 0.28.0
-  resolution: "@nozbe/watermelondb@patch:@nozbe/watermelondb@npm%3A0.28.0#./.yarn/patches/@nozbe-watermelondb-npm-0.28.0-94a7b112f2.patch::version=0.28.0&hash=498322&locator=moneykeeper%40workspace%3A."
-  dependencies:
-    "@babel/runtime": 7.26.0
-    "@nozbe/simdjson": 3.9.4
-    "@nozbe/sqlite": 3.46.0
-    hoist-non-react-statics: ^3.3.2
-    lokijs: "npm:@nozbe/lokijs@1.5.12-wmelon6"
-    rxjs: ^7.8.1
-    sql-escape-string: ^1.1.0
-  checksum: c8a9e53cf1bd95cfbdba3fae0060c8baa505a38ad403f59e29654e83c1b9293668f94e9fe7a078df7a5b5276803232a613dc04f26eccd79ca78bfcc93ad485e2
-  languageName: node
-  linkType: hard
-
 "@npmcli/agent@npm:^4.0.0":
   version: 4.0.0
   resolution: "@npmcli/agent@npm:4.0.0"
@@ -3062,6 +2985,20 @@ __metadata:
   version: 4.0.0
   resolution: "@npmcli/redact@npm:4.0.0"
   checksum: 4e029c44a8593304bb1aa5a8f1559cb8f37b4dc3880c589ce546da0b8cfa741d16a054db38ee309e81c2120c148ba33edbb3252f97a78b3234ba9ab3fa3e176c
+  languageName: node
+  linkType: hard
+
+"@op-engineering/op-sqlite@npm:19.0.7":
+  version: 19.0.7
+  resolution: "@op-engineering/op-sqlite@npm:19.0.7"
+  peerDependencies:
+    "@sqlite.org/sqlite-wasm": "*"
+    react: "*"
+    react-native: "*"
+  peerDependenciesMeta:
+    "@sqlite.org/sqlite-wasm":
+      optional: true
+  checksum: f6b10911fba3535a284e1469d277774c0af948b7e2a854e23b5afd585af342fd2099431c9eec13001a3f2b39bb8a49162d806432c0783d779a988cb9d8e05833
   languageName: node
   linkType: hard
 
@@ -6318,6 +6255,176 @@ __metadata:
   languageName: node
   linkType: hard
 
+"drizzle-kit@npm:1.0.0-rc.6":
+  version: 1.0.0-rc.6
+  resolution: "drizzle-kit@npm:1.0.0-rc.6"
+  peerDependencies:
+    drizzle-orm: ">=1.0.0-rc.5"
+    oxc-parser: ^0.157.0
+  peerDependenciesMeta:
+    drizzle-orm:
+      optional: true
+    oxc-parser:
+      optional: true
+  bin:
+    drizzle-kit: bin.js
+  checksum: 7b248040336f8e7e8feea88d1aaddf944e1e325631717cc991ddb093c706551dea3d46fd178592b2b217eb7f837856b3b030f8fbec03df3e56ea94177bd22b3d
+  languageName: node
+  linkType: hard
+
+"drizzle-orm@npm:1.0.0-rc.6":
+  version: 1.0.0-rc.6
+  resolution: "drizzle-orm@npm:1.0.0-rc.6"
+  peerDependencies:
+    "@aws-sdk/client-rds-data": ">=3"
+    "@aws/aurora-dsql-node-postgres-connector": ">=0.1.9"
+    "@aws/aurora-dsql-postgresjs-connector": ">=0.3.0"
+    "@cloudflare/workers-types": ">=4"
+    "@effect/sql-d1": ">=4.0.0"
+    "@effect/sql-libsql": ">=4.0.0"
+    "@effect/sql-mysql2": ">=4.0.0"
+    "@effect/sql-pg": ">=4.0.0"
+    "@effect/sql-pglite": ">=4.0.0"
+    "@effect/sql-sqlite-bun": ">=4.0.0"
+    "@effect/sql-sqlite-do": ">=4.0.0"
+    "@effect/sql-sqlite-node": ">=4.0.0"
+    "@effect/sql-sqlite-wasm": ">=4.0.0"
+    "@electric-sql/pglite": ">=0.2.0"
+    "@libsql/client": ">=0.10.0"
+    "@libsql/client-wasm": ">=0.10.0"
+    "@neondatabase/serverless": ">=0.10.0"
+    "@op-engineering/op-sqlite": ">=17"
+    "@opentelemetry/api": ^1.4.1
+    "@planetscale/database": ">=1.13"
+    "@sinclair/typebox": ">=0.34.8"
+    "@sqlitecloud/drivers": ">=1.0.653"
+    "@tidbcloud/serverless": "*"
+    "@tursodatabase/database": ">=0.7.1"
+    "@tursodatabase/database-common": ">=0.7.1"
+    "@tursodatabase/database-wasm": ">=0.7.1"
+    "@tursodatabase/serverless": ">=1.4.0"
+    "@tursodatabase/sync": ">=0.7.1"
+    "@types/better-sqlite3": "*"
+    "@types/mssql": ">=9.1.11"
+    "@types/pg": "*"
+    "@types/sql.js": "*"
+    "@vercel/postgres": ">=0.8.0"
+    "@xata.io/client": "*"
+    arktype: ">=2.0.0"
+    better-sqlite3: ">=9.3.0"
+    bun-types: "*"
+    effect: ">=4.0.0"
+    expo-sqlite: ">=14.0.0"
+    mssql: ">=11.0.1"
+    mysql2: ">=2"
+    pg: ">=8"
+    postgres: ">=3"
+    sql.js: ">=1"
+    sqlite3: ">=5"
+    typebox: ">=1.2.0"
+    valibot: ">=1.0.0-beta.7"
+    zod: ^3.25.0 || ^4.0.0
+  peerDependenciesMeta:
+    "@aws-sdk/client-rds-data":
+      optional: true
+    "@aws/aurora-dsql-node-postgres-connector":
+      optional: true
+    "@aws/aurora-dsql-postgresjs-connector":
+      optional: true
+    "@cloudflare/workers-types":
+      optional: true
+    "@effect/sql-d1":
+      optional: true
+    "@effect/sql-libsql":
+      optional: true
+    "@effect/sql-mysql2":
+      optional: true
+    "@effect/sql-pg":
+      optional: true
+    "@effect/sql-pglite":
+      optional: true
+    "@effect/sql-sqlite-bun":
+      optional: true
+    "@effect/sql-sqlite-do":
+      optional: true
+    "@effect/sql-sqlite-node":
+      optional: true
+    "@effect/sql-sqlite-wasm":
+      optional: true
+    "@electric-sql/pglite":
+      optional: true
+    "@libsql/client":
+      optional: true
+    "@libsql/client-wasm":
+      optional: true
+    "@neondatabase/serverless":
+      optional: true
+    "@op-engineering/op-sqlite":
+      optional: true
+    "@opentelemetry/api":
+      optional: true
+    "@planetscale/database":
+      optional: true
+    "@sinclair/typebox":
+      optional: true
+    "@sqlitecloud/drivers":
+      optional: true
+    "@tidbcloud/serverless":
+      optional: true
+    "@tursodatabase/database":
+      optional: true
+    "@tursodatabase/database-common":
+      optional: true
+    "@tursodatabase/database-wasm":
+      optional: true
+    "@tursodatabase/serverless":
+      optional: true
+    "@tursodatabase/sync":
+      optional: true
+    "@types/better-sqlite3":
+      optional: true
+    "@types/mssql":
+      optional: true
+    "@types/pg":
+      optional: true
+    "@types/sql.js":
+      optional: true
+    "@vercel/postgres":
+      optional: true
+    "@xata.io/client":
+      optional: true
+    arktype:
+      optional: true
+    better-sqlite3:
+      optional: true
+    bun-types:
+      optional: true
+    effect:
+      optional: true
+    expo-sqlite:
+      optional: true
+    mssql:
+      optional: true
+    mysql2:
+      optional: true
+    pg:
+      optional: true
+    postgres:
+      optional: true
+    sql.js:
+      optional: true
+    sqlite3:
+      optional: true
+    typebox:
+      optional: true
+    valibot:
+      optional: true
+    zod:
+      optional: true
+  checksum: a0d6499c1444cf1a4f8148a318247741361fba673e486e01a7c21724540f34fbff57742ebddbff83f111d67e26a7f3590b5da7ec3f0858e56340f82e02f66b11
+  languageName: node
+  linkType: hard
+
 "dunder-proto@npm:^1.0.0, dunder-proto@npm:^1.0.1":
   version: 1.0.1
   resolution: "dunder-proto@npm:1.0.1"
@@ -7690,15 +7797,6 @@ __metadata:
   dependencies:
     hermes-estree: 0.25.1
   checksum: 4edcfaa3030931343b540182b83c432aba4cdcb1925952521ab4cfb7ab90c2c1543dfcb042ccd51d5e81e4bfe2809420e85902c2ff95ef7c6c64644ce17138ea
-  languageName: node
-  linkType: hard
-
-"hoist-non-react-statics@npm:^3.3.2":
-  version: 3.3.2
-  resolution: "hoist-non-react-statics@npm:3.3.2"
-  dependencies:
-    react-is: ^16.7.0
-  checksum: b1538270429b13901ee586aa44f4cc3ecd8831c061d06cb8322e50ea17b3f5ce4d0e2e66394761e6c8e152cd8c34fb3b4b690116c6ce2bd45b18c746516cb9e8
   languageName: node
   linkType: hard
 
@@ -9138,13 +9236,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lokijs@npm:@nozbe/lokijs@1.5.12-wmelon6":
-  version: 1.5.12-wmelon6
-  resolution: "@nozbe/lokijs@npm:1.5.12-wmelon6"
-  checksum: a7200cccdc836e808650bc73f7045251ff65fd4cb335be2e21a65f516746a1d22e3051658820c719cec486fa193902be55a16df16b287297370088c0d18ae76a
-  languageName: node
-  linkType: hard
-
 "long@npm:^5.0.0":
   version: 5.3.2
   resolution: "long@npm:5.3.2"
@@ -9759,7 +9850,6 @@ __metadata:
   resolution: "moneykeeper@workspace:."
   dependencies:
     "@babel/core": ^7.25.2
-    "@babel/plugin-proposal-decorators": ^7.23.0
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
     "@d11/react-native-fast-image": ^8.13.0
@@ -9767,7 +9857,7 @@ __metadata:
     "@hookform/resolvers": ^5.2.2
     "@lodev09/react-native-true-sheet": 4.2.1
     "@notifee/react-native": ^9.1.8
-    "@nozbe/watermelondb": ^0.28.0
+    "@op-engineering/op-sqlite": 19.0.7
     "@react-native-community/blur": ^4.4.1
     "@react-native-community/cli": 20.2.0
     "@react-native-community/cli-platform-android": 20.2.0
@@ -9799,6 +9889,8 @@ __metadata:
     babel-jest: ^29.6.3
     babel-plugin-module-resolver: ^5.0.0
     date-fns: ^4.1.0
+    drizzle-kit: 1.0.0-rc.6
+    drizzle-orm: 1.0.0-rc.6
     eslint: ^8.19.0
     eslint-config-prettier: ^8.6.0
     eslint-plugin-prettier: ^4.2.1
@@ -10783,7 +10875,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-is@npm:^16.13.1, react-is@npm:^16.7.0":
+"react-is@npm:^16.13.1":
   version: 16.13.1
   resolution: "react-is@npm:16.13.1"
   checksum: f7a19ac3496de32ca9ae12aa030f00f14a3d45374f1ceca0af707c831b2a6098ef0d6bdae51bd437b0a306d7f01d4677fcc8de7c0d331eb47ad0f46130e53c5f
@@ -11255,13 +11347,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"regenerator-runtime@npm:^0.14.0":
-  version: 0.14.1
-  resolution: "regenerator-runtime@npm:0.14.1"
-  checksum: 9f57c93277b5585d3c83b0cf76be47b473ae8c6d9142a46ce8b0291a04bb2cf902059f0f8445dcabb3fb7378e5fe4bb4ea1e008876343d42e46d3b484534ce38
-  languageName: node
-  linkType: hard
-
 "regexp.prototype.flags@npm:^1.5.3, regexp.prototype.flags@npm:^1.5.4":
   version: 1.5.4
   resolution: "regexp.prototype.flags@npm:1.5.4"
@@ -11507,15 +11592,6 @@ __metadata:
   dependencies:
     tslib: ^1.9.0
   checksum: bc334edef1bb8bbf56590b0b25734ba0deaf8825b703256a93714308ea36dff8a11d25533671adf8e104e5e8f256aa6fdfe39b2e248cdbd7a5f90c260acbbd1b
-  languageName: node
-  linkType: hard
-
-"rxjs@npm:^7.8.1":
-  version: 7.8.2
-  resolution: "rxjs@npm:7.8.2"
-  dependencies:
-    tslib: ^2.1.0
-  checksum: 2f233d7c832a6c255dabe0759014d7d9b1c9f1cb2f2f0d59690fd11c883c9826ea35a51740c06ab45b6ade0d9087bde9192f165cba20b6730d344b831ef80744
   languageName: node
   linkType: hard
 
@@ -11943,13 +12019,6 @@ __metadata:
   version: 1.0.3
   resolution: "sprintf-js@npm:1.0.3"
   checksum: 19d79aec211f09b99ec3099b5b2ae2f6e9cdefe50bc91ac4c69144b6d3928a640bb6ae5b3def70c2e85a2c3d9f5ec2719921e3a59d3ca3ef4b2fd1a4656a0df3
-  languageName: node
-  linkType: hard
-
-"sql-escape-string@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "sql-escape-string@npm:1.1.0"
-  checksum: 4e65c06031ba81d2bf3d94301b606d2c0254a2b0725ae426bb32015e407dedd45942c85386a8cacad64a76714d296652f94500331657a7676a57b1be48b85380
   languageName: node
   linkType: hard
 

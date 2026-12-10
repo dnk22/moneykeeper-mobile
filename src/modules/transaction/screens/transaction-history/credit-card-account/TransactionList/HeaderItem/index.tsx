@@ -38,9 +38,9 @@ function HeaderItem({ transaction }: { transaction: GroupedTransactionProps }) {
       return total;
     }
     transaction.data
-      .filter((item) => (type === TRANSACTION_TYPE.INCOME ? item.amount > 0 : item.amount < 0))
+      .filter((item) => (type === TRANSACTION_TYPE.INCOME ? (item.amount ?? 0) > 0 : (item.amount ?? 0) < 0))
       .forEach((item) => {
-        total += item.amount;
+        total += item.amount ?? 0;
       });
     return total;
   };

@@ -1,8 +1,9 @@
 import { TRANSACTIONS } from 'core/database/constants';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { transactionLocalQuery } from '../repositories/local/transaction.repository';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
+import type { TBalance } from 'modules/balance/types';
 import type { TTransactions } from '../types/transaction.types';
 import { transactionsFb } from '../repositories/remote/transaction.repository';
 import { formatDataBeforeSubmit } from './transaction.helpers';
@@ -37,11 +38,11 @@ export const updateTransaction = async ({ data }: { data: TTransactions }) => {
       const transactionCreated = await transactionLocalQuery.addNewTransaction(requestData);
       // // Sync to firebase
       await transactionsFb
-        .addNewTransaction({ transaction: transactionCreated._raw })
+        .addNewTransaction({ transaction: transactionCreated.syncPayload })
         .catch(async (error) => {
           await syncQueueLocalQuery.updateSyncQueueItem({
             recordId: transactionCreated.id,
-            payload: transactionCreated._raw,
+            payload: transactionCreated.syncPayload,
             tableName: TRANSACTIONS,
             action: SyncQueueAction.CREATE,
           });
@@ -57,14 +58,14 @@ export const updateTransaction = async ({ data }: { data: TTransactions }) => {
       const { id, ...dataWithoutId } = requestData;
       await transactionLocalQuery
         .updateTransaction({ id, data: dataWithoutId })
-        .then(async ({ isUpdateBalance, prevTransaction, transactionUpdated }: any) => {
+        .then(async ({ isUpdateBalance, prevTransaction, transactionUpdated }) => {
           // sync to firebase
           await transactionsFb
-            .updateTransaction({ transaction: transactionUpdated._raw })
+            .updateTransaction({ transaction: transactionUpdated.syncPayload })
             .catch(async (error) => {
               await syncQueueLocalQuery.updateSyncQueueItem({
                 recordId: transactionUpdated.id,
-                payload: transactionUpdated._raw,
+                payload: transactionUpdated.syncPayload,
                 tableName: TRANSACTIONS,
                 action: SyncQueueAction.UPDATE,
               });
@@ -73,7 +74,7 @@ export const updateTransaction = async ({ data }: { data: TTransactions }) => {
           const listAccountNeedUpdateBalance = [
             ...new Set(
               [prevTransaction.accountId, prevTransaction.toAccountId].filter(
-                (item) => item && item !== transactionUpdated.toAccountId,
+                (item): item is string => Boolean(item) && item !== transactionUpdated.toAccountId,
               ),
             ),
           ];
@@ -142,25 +143,25 @@ export const updateTransactionTransfer = async ({ data }: { data: TTransactions 
       const transactionCreated = await transactionLocalQuery.addNewTransaction(requestData);
       // // Sync to firebase
       await transactionsFb
-        .addNewTransaction({ transaction: transactionCreated._raw })
+        .addNewTransaction({ transaction: transactionCreated.syncPayload })
         .catch(async (error) => {
           await syncQueueLocalQuery.updateSyncQueueItem({
             recordId: transactionCreated.id,
-            payload: transactionCreated._raw,
+            payload: transactionCreated.syncPayload,
             tableName: TRANSACTIONS,
             action: SyncQueueAction.CREATE,
           });
         });
 
       // update balance
-      const requestDataBalance = {
-        [requestData.accountId]: {
+      const requestDataBalance: Record<string, TBalance> = {
+        [String(requestData.accountId)]: {
           transactionId: transactionCreated.id,
           accountId: transactionCreated.accountId,
           movementAmount: transactionCreated.amount,
           dateRecord: transactionCreated.recordAt,
         },
-        [requestData.toAccountId]: {
+        [String(requestData.toAccountId)]: {
           transactionId: transactionCreated.id,
           accountId: transactionCreated.toAccountId,
           movementAmount: transactionCreated.toAmount,
@@ -171,21 +172,21 @@ export const updateTransactionTransfer = async ({ data }: { data: TTransactions 
       // Update balances and calculate new balances for accounts involved in the transaction
       for await (const item of [requestData.accountId, requestData.toAccountId]) {
         await balanceLocalQuery.addNewBalance({
-          ...requestDataBalance[item],
+          ...requestDataBalance[String(item)],
         });
       }
     } else {
       const { id, ...dataWithoutId } = requestData;
       await transactionLocalQuery
         .updateTransaction({ id, data: dataWithoutId })
-        .then(async ({ isUpdateBalance, prevTransaction, transactionUpdated }: any) => {
+        .then(async ({ isUpdateBalance, prevTransaction, transactionUpdated }) => {
           // sync to firebase
           await transactionsFb
-            .updateTransaction({ transaction: transactionUpdated._raw })
+            .updateTransaction({ transaction: transactionUpdated.syncPayload })
             .catch(async (error) => {
               await syncQueueLocalQuery.updateSyncQueueItem({
                 recordId: transactionUpdated.id,
-                payload: transactionUpdated._raw,
+                payload: transactionUpdated.syncPayload,
                 tableName: TRANSACTIONS,
                 action: SyncQueueAction.UPDATE,
               });
@@ -197,20 +198,20 @@ export const updateTransactionTransfer = async ({ data }: { data: TTransactions 
           const listAccountNeedUpdateBalance = [
             ...new Set(
               [prevTransaction.accountId, prevTransaction.toAccountId].filter(
-                (item) => item && !listCurrentAccount.includes(item),
+                (item): item is string => Boolean(item) && !listCurrentAccount.includes(item),
               ),
             ),
           ];
 
-          const requestDataBalance = {
-            [transactionUpdated.accountId]: {
+          const requestDataBalance: Record<string, TBalance> = {
+            [String(transactionUpdated.accountId)]: {
               transactionId: transactionUpdated.id,
               accountId: prevTransaction.accountId,
               newAccountId: transactionUpdated.accountId,
               movementAmount: transactionUpdated.amount,
               dateRecord: transactionUpdated.recordAt,
             },
-            [transactionUpdated.toAccountId]: {
+            [String(transactionUpdated.toAccountId)]: {
               transactionId: transactionUpdated.id,
               accountId: prevTransaction.toAccountId,
               newAccountId: transactionUpdated.toAccountId,
@@ -220,7 +221,7 @@ export const updateTransactionTransfer = async ({ data }: { data: TTransactions 
           };
           if (isUpdateBalance) {
             for await (const item of listCurrentAccount) {
-              await balanceLocalQuery.updateBalance({ ...requestDataBalance[item] });
+              await balanceLocalQuery.updateBalance({ ...requestDataBalance[String(item)] });
             }
             // nếu list account cần update nhiều hơn 1 account thì sẽ tính toán lại số dư
             if (listAccountNeedUpdateBalance.length) {
@@ -263,7 +264,7 @@ export const deleteTransactionById = async (id: string) => {
     await transactionsFb.deleteTransactionById(transactionDeleted.id).catch(async (error) => {
       await syncQueueLocalQuery.updateSyncQueueItem({
         recordId: transactionDeleted.id,
-        payload: transactionDeleted._raw,
+        payload: transactionDeleted.syncPayload,
         tableName: TRANSACTIONS,
         action: SyncQueueAction.DELETE,
       });

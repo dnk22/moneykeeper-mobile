@@ -51,7 +51,7 @@ function Item({ account, isItemSelected, onItemPress }: ItemProps) {
               {account.accountName}
             </RNText>
             <RNText numberOfLines={1} style={styles.itemSubTitle}>
-              {formatNumber(account.closingAmount, true)}
+              {formatNumber(account.closingAmount ?? undefined, true)}
             </RNText>
           </View>
           {isItemSelected && isItemSelected === account.id && (

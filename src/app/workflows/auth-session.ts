@@ -5,7 +5,8 @@ import {
   resolveProfileOnboarding,
 } from 'modules/auth/utils/profile-onboarding';
 import type { User } from 'core/firebase/auth/auth.types';
-import { clearAllData } from 'core/database/index';
+import { initializeDatabase } from 'core/database/client/database.client';
+import { clearDatabase } from 'core/database/operations/database.cleanup';
 import { useAuthStore } from 'modules/auth/store';
 import { useSettingsStore } from 'modules/settings/store';
 import { updateOnboardingSettings } from 'modules/settings/services/onboarding-settings.service';
@@ -117,18 +118,24 @@ export class AuthSession {
       });
     }
 
-    if (!localData) {
+    const databaseId = await withInitializationStage(
+      'Kiểm tra dữ liệu trên thiết bị',
+      initializeDatabase,
+    );
+    assertActive();
+    const matchesDatabase = localData?.databaseId === databaseId;
+    if (!matchesDatabase) {
       const occupied = await withInitializationStage(
         'Kiểm tra dữ liệu trên thiết bị',
         hasLocalData,
       );
       assertActive();
       if (occupied) throw new Error(ownershipMessage);
-      authState().setLocalData({ userId: uid, isReady: false });
+      authState().setLocalData({ userId: uid, databaseId, isReady: false });
     }
 
     if (isCompleted) {
-      if (localData?.isReady) {
+      if (matchesDatabase && localData?.isReady) {
         await withInitializationStage('Danh mục vay và cho vay', () =>
           restoreCategoryMapping(assertActive),
         );
@@ -136,7 +143,7 @@ export class AuthSession {
         await withInitializationStage('Khởi tạo dữ liệu', () => initializeAppData(assertActive));
       }
       assertActive();
-      authState().setLocalData({ userId: uid, isReady: true });
+      authState().setLocalData({ userId: uid, databaseId, isReady: true });
     }
 
     authState().setOnboarding({ userId: uid, isCompleted });
@@ -225,7 +232,7 @@ export class AuthSession {
     });
   }
 
-  // This helper never deletes WatermelonDB rows or resets feature stores.
+  // This helper never deletes local database rows or resets feature stores.
   private async signOutIdentity(generation: number) {
     if (!this.valid(generation)) throw new Error('Session changed');
     const uid = currentUid();
@@ -369,12 +376,17 @@ export class AuthSession {
           const pending = {
             userId: uid,
             isReady: false,
+            databaseId: owner.databaseId,
             cleanupPending: true,
             dataCleared: owner.dataCleared,
           };
           resetUserState(pending);
           if (!pending.dataCleared) {
-            await clearAllData();
+            if (!pending.databaseId) throw new Error(ownershipMessage);
+            const databaseId = await initializeDatabase();
+            assertActive();
+            if (databaseId !== pending.databaseId) throw new Error(ownershipMessage);
+            await clearDatabase(databaseId);
             assertActive();
             authState().setLocalData({ ...pending, dataCleared: true });
           }

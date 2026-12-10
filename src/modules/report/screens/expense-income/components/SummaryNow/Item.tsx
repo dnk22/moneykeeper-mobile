@@ -19,7 +19,10 @@ function Item({
   endDate?: Date;
 }) {
   const { colors } = useCustomTheme();
-  const [data, setData] = useState({ totalIncome: 0, totalExpense: 0 });
+  const [data, setData] = useState<{
+    totalIncome: number | null;
+    totalExpense: number | null;
+  }>({ totalIncome: 0, totalExpense: 0 });
 
   useFocusEffect(
     useCallback(() => {

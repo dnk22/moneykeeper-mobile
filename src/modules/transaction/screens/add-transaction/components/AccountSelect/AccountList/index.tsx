@@ -4,8 +4,6 @@ import FlatListComponent from 'ui/components/FlatList';
 import Empty from 'ui/components/Empty';
 import RNText from 'ui/components/Text';
 import type { TAccount } from 'modules/account/types';
-import { Observable } from '@nozbe/watermelondb/utils/rx';
-import { AccountModel } from 'core/database/models';
 import { groupAccountDataByKey } from 'modules/account/utils';
 import { accountLocalQuery } from 'modules/account/repositories/local';
 import type { TGetAllAccountsOptions } from 'modules/account/types';
@@ -17,7 +15,6 @@ type AccountListProps = {
   isItemSelected?: string;
   onActionPress?: (account: TAccount) => void;
   onItemPress?: (account: TAccount) => void;
-  accountsObservables?: Observable<AccountModel[]>;
   excludeId?: string;
   scrollableRef?: React.Ref<React.ComponentRef<typeof FlatListComponent>>;
 };

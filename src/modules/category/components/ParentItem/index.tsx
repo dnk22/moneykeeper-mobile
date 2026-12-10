@@ -61,7 +61,7 @@ function ParentItem({ data }: ParentItemProps) {
         <View style={styles.itemHeader}>
           <ShakeAnimation isActiveAnim={isEditable}>
             <View style={styles.iconView}>
-              <ImageComponent name={data.icon} size={22} />
+              <ImageComponent name={data.icon ?? undefined} size={22} />
             </View>
           </ShakeAnimation>
           <RNText numberOfLines={1} style={styles.headerTitle} fontSize={18}>
@@ -84,7 +84,7 @@ function ParentItem({ data }: ParentItemProps) {
             <View style={[styles.itemChild, { width: ITEM_WIDTH }]}>
               <ShakeAnimation isActiveAnim={isEditable}>
                 <View style={styles.iconView}>
-                  <ImageComponent name={child.icon} size={22} />
+                  <ImageComponent name={child.icon ?? undefined} size={22} />
                 </View>
               </ShakeAnimation>
               <RNText numberOfLines={1} fontSize={12} style={{ opacity: 0.8 }}>

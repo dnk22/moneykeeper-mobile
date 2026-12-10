@@ -1,9 +1,9 @@
 export type TBalance = {
   transactionId?: string;
-  accountId: string;
-  newAccountId?: string;
-  openAmount?: number;
+  accountId: string | null;
+  newAccountId?: string | null;
+  openAmount?: number | string;
   movementAmount?: number;
-  closingAmount?: number;
+  closingAmount?: number | string;
   dateRecord?: number | Date;
 };

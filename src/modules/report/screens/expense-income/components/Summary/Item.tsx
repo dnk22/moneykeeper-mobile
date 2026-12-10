@@ -7,13 +7,14 @@ import RNText from 'ui/components/Text';
 import { formatNumber } from 'core/utils/math';
 import { formatDateLocal } from 'core/utils/date';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from '../../../../constants/report.constants';
+import type { TQueryGetExpenseIncomeReportGroupByDate } from '../../../../repositories/local/report.query';
 import styles from '../../styles';
 
 function Item({
   data,
   type,
 }: {
-  data: { date: Date; totalIncome: number; totalExpense: number };
+  data: TQueryGetExpenseIncomeReportGroupByDate;
   type: VIEW_EXPENSE_INCOME_REPORT_BY;
 }) {
   const { colors } = useCustomTheme();
@@ -28,26 +29,30 @@ function Item({
   return (
     <View style={[styles.group, { backgroundColor: colors.surface }]}>
       <RNText preset="widgetTitle" color={colors.primary} style={styles.dateTitle}>
-        {formatDateLocal(data.date, formatDateByType)}
+        {data.date ? formatDateLocal(new Date(data.date), formatDateByType) : ''}
       </RNText>
       <View style={styles.itemDetail}>
         <View style={styles.col}>
           <RNText style={styles.itemTitle} fontSize={14}>
             Thu
           </RNText>
-          <RNText color={colors.success}>{formatNumber(data.totalIncome, true)}</RNText>
+          <RNText color={colors.success}>
+            {formatNumber(data.totalIncome ?? undefined, true)}
+          </RNText>
         </View>
         <View style={styles.col}>
           <RNText style={styles.itemTitle} fontSize={14}>
             Chi
           </RNText>
-          <RNText color={colors.error}>{formatNumber(data.totalExpense, true)}</RNText>
+          <RNText color={colors.error}>{formatNumber(data.totalExpense ?? undefined, true)}</RNText>
         </View>
         <View style={styles.col}>
           <RNText style={styles.itemTitle} fontSize={14}>
             Dư
           </RNText>
-          <RNText>{formatNumber(data.totalIncome - data.totalExpense || 0, true)}</RNText>
+          <RNText>
+            {formatNumber((data.totalIncome ?? 0) - (data.totalExpense ?? 0) || 0, true)}
+          </RNText>
         </View>
       </View>
     </View>

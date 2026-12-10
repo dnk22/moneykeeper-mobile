@@ -32,12 +32,13 @@ function CategorySelect({ onPress, onChange }: CategorySelectProps) {
     }
     try {
       categoriesLocalQuery.getCategoryById(id).then((res) => {
+        if (!res) return;
         // if data no change , don't setState
         if (!isEqual(res, categorySelected)) {
-          setCategorySelected(res);
+          setCategorySelected(res.id ? res : undefined);
           // mode là ADJUSTMENT thì không set lại transactionType
           if (getValues('transactionType') !== TRANSACTION_TYPE.ADJUSTMENT) {
-            setValue('transactionType', res.categoryType);
+            setValue('transactionType', res.id ? res.categoryType : undefined);
           }
         }
       });
@@ -67,7 +68,7 @@ function CategorySelect({ onPress, onChange }: CategorySelectProps) {
     <InputSelection
       required
       fieldName="categoryId"
-      iconName={categorySelected?.icon}
+      iconName={categorySelected?.icon ?? undefined}
       placeholder="Chọn danh mục"
       displayValue={categorySelected?.categoryName}
       onSelect={handleOnSelectCategory}

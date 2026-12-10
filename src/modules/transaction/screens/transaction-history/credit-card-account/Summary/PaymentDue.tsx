@@ -26,7 +26,7 @@ function PaymentDue() {
         startDate: statement.startDate,
         endDate: statement.endDate,
       }).then((res) => {
-        setTotalExpense(res);
+        setTotalExpense(res ?? 0);
       });
     }, [accountId, statement]),
   );

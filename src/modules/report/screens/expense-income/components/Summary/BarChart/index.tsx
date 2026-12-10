@@ -4,7 +4,7 @@ import { BarChart } from 'react-native-gifted-charts';
 import { useCustomTheme } from 'resources/theme';
 import RNText from 'ui/components/Text';
 
-import { TQueryGetExpenseIncomeReportGroupByDate } from '../../../../../repositories/local/report.query';
+import type { TQueryGetExpenseIncomeReportGroupByDate } from '../../../../../repositories/local/report.query';
 import { VIEW_EXPENSE_INCOME_REPORT_BY } from '../../../../../constants/report.constants';
 import { formatDateLocal } from 'core/utils/date';
 import styles from './styles';
@@ -27,14 +27,14 @@ function BarChartComponent({
 
   const dataFormatted = [...data].reverse().map((item) => [
     {
-      value: item.totalIncome,
-      label: formatDateLocal(item.date, formatDateByType),
+      value: item.totalIncome ?? undefined,
+      label: item.date ? formatDateLocal(new Date(item.date), formatDateByType) : '',
       spacing: 4,
       labelWidth: 40,
       labelTextStyle: { color: 'gray' },
       frontColor: colors.success,
     },
-    { value: item.totalExpense, frontColor: colors.error },
+    { value: item.totalExpense ?? undefined, frontColor: colors.error },
   ]);
 
   const formatYLabel = (label: string) => String(Number(+label / 1000000).toFixed(0));

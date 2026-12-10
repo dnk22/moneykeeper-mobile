@@ -89,7 +89,7 @@ function UpdateTransactionCategory({
             <View style={[styles.group, { backgroundColor: colors.surface }]}>
               <InputSelection
                 placeholder="Chọn nhóm"
-                iconName={parentGroup?.icon}
+                iconName={parentGroup?.icon ?? undefined}
                 displayValue={parentGroup?.categoryName}
                 onSelect={handleOnSelectParent}
                 onDelete={handleOnDeleteParent}

@@ -31,8 +31,8 @@ function DebtLoanStatement({ isDebt }: { isDebt: boolean }) {
       queryGetDebtLoanStatementSummary({ isDebt }).then((res) => {
         if (res && res.length) {
           setDebtLoanStatement({
-            total: Math.abs(res[0].total),
-            collected: Math.abs(res[0].collected),
+            total: Math.abs(res[0].total ?? 0),
+            collected: Math.abs(res[0].collected ?? 0),
           });
         }
       });

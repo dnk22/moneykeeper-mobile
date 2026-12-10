@@ -1,230 +1,323 @@
-import { database } from 'core/database/index';
-import CategoriesModel from 'core/database/models/transactionCategory.model';
-import { TRANSACTION_CATEGORY } from 'core/database/constants';
-import { TTransactionsCategory } from '../../types/category.types';
-import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from '../../constants/category.constants';
-import { Q } from '@nozbe/watermelondb';
+import { and, desc, eq, inArray, isNotNull, isNull, ne, notInArray, sql } from 'drizzle-orm';
+import { withDatabase, withDatabaseTransaction } from 'core/database/client/database.client';
+import { categoryTable } from 'core/database/schema/database.schema';
+import {
+  columnBoolean,
+  columnNumber,
+  columnText,
+  updatedSyncMetadata,
+} from 'core/database/shared/database-compatibility';
+import { createLocalRecordId } from 'core/database/shared/database.id';
+import type { TTransactionsCategory } from '../../types/category.types';
+import {
+  TRANSACTION_CATEGORY_TYPE,
+  TRANSACTION_LEND_BORROW_NAME,
+} from '../../constants/category.constants';
 
-export class CategoriesLocalData {
-  private static instance: CategoriesLocalData;
+const debtCategoryNames = Object.values(TRANSACTION_LEND_BORROW_NAME);
+const active = sql`${categoryTable._status} IS NOT 'deleted'`;
 
-  private categoriesCollection =
-    database.collections.get<CategoriesModel>(TRANSACTION_CATEGORY);
+type CategoryRecord = typeof categoryTable.$inferSelect;
+type CategoryInput = Partial<TTransactionsCategory>;
+type CategoryFields = Pick<
+  CategoryRecord,
+  | 'categoryName'
+  | 'categoryType'
+  | 'dictionaryKey'
+  | 'parentId'
+  | 'description'
+  | 'icon'
+  | 'isSystem'
+  | 'useCount'
+  | 'sortOrder'
+  | 'lastUseAt'
+>;
 
-  private constructor() {}
-
-  public static getInstance(): CategoriesLocalData {
-    if (!CategoriesLocalData.instance) {
-      CategoriesLocalData.instance = new CategoriesLocalData();
-    }
-    return CategoriesLocalData.instance;
-  }
-
-  private throwError(code: string, message?: string): never {
-    throw new Error(message || `Transaction category operation failed: ${code}`);
-  }
-
-  /**
-   * Truy vấn các danh mục cho vay/mượn
-   * @returns Promise chứa danh sách các danh mục cho vay/mượn
-   */
-  public async getLendBorrowData() {
-    try {
-      return await database.read(async () => {
-        return this.categoriesCollection
-          .query(Q.where('categoryName', Q.oneOf(Object.values(TRANSACTION_LEND_BORROW_NAME))))
-          .unsafeFetchRaw();
-      });
-    } catch (error) {
-      this.throwError('GET-LEND-BORROW', 'Failed to get lend/borrow categories');
-    }
-  }
-
-  /**
-   * Truy vấn danh mục thu/chi từ database
-   * @param options - Các tùy chọn truy vấn
-   * @param options.type - Loại danh mục (thu/chi - EXPENSE/INCOME)
-   * @returns Promise chứa danh sách các danh mục theo loại, không bao gồm các danh mục cho vay/mượn
-   * @throws Error khi không thể truy vấn dữ liệu
-   */
-  public async getExpenseIncome({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
-    const lendBorrow = Object.values(TRANSACTION_LEND_BORROW_NAME).map((item) => `"${item}"`);
-    const query = `SELECT id, categoryName, categoryType, parentId, dictionaryKey, icon, isSystem, sortOrder 
-      FROM ${TRANSACTION_CATEGORY}
-      WHERE _status!='deleted' AND categoryType=${type} AND categoryName NOT IN (${lendBorrow})`;
-    try {
-      return await database.read(async () => {
-        return await this.categoriesCollection.query(Q.unsafeSqlQuery(query)).unsafeFetchRaw();
-      });
-    } catch (error) {
-      this.throwError('GET-EXP-INC', 'Failed to get expense/income categories');
-    }
-  }
-
-  /**
-   * Truy vấn thông tin một danh mục theo ID
-   * @param id - ID của danh mục cần truy vấn
-   * @returns Promise chứa thông tin danh mục hoặc object rỗng nếu không tìm thấy
-   */
-  public async getCategoryById(id: string) {
-    try {
-      const query = `SELECT * FROM ${TRANSACTION_CATEGORY} WHERE id='${id}' AND _status != 'deleted'`;
-      return await database.read(async () => {
-        const res = await this.categoriesCollection.query(Q.unsafeSqlQuery(query)).unsafeFetchRaw();
-        return res[0] || {};
-      });
-    } catch (error) {
-      console.log(error, 'fetch getCategoryById err');
-      return null;
+function categoryPatch(input: CategoryInput): Partial<CategoryFields> {
+  const patch: Partial<CategoryFields> = {};
+  // Explicitly map fields the old model actually persisted; decorators trimmed the two text fields.
+  for (const [name, value] of Object.entries(input)) {
+    switch (name) {
+      case 'categoryName':
+        patch[name] = columnText(value, true) ?? '';
+        break;
+      case 'categoryType':
+      case 'dictionaryKey':
+        patch[name] = columnNumber(value) ?? 0;
+        break;
+      case 'parentId':
+      case 'icon':
+        patch[name] = columnText(value);
+        break;
+      case 'description':
+        patch[name] = columnText(value, true);
+        break;
+      case 'isSystem':
+        patch[name] = columnBoolean(value);
+        break;
+      case 'useCount':
+      case 'sortOrder':
+      case 'lastUseAt':
+        patch[name] = columnNumber(value);
+        break;
     }
   }
 
-  /**
-   * Truy vấn danh sách danh mục cha
-   * @param type - Loại danh mục cần truy vấn
-   * @returns Promise chứa danh sách các danh mục cha
-   */
-  public async getParentCategoryList(type: TRANSACTION_CATEGORY_TYPE) {
-    return await database.read(async () => {
-      return await this.categoriesCollection
-        .query(
-          Q.and(
-            Q.where('parentId', Q.eq(null)),
-            Q.where('categoryType', type),
-            Q.where('_status', Q.notEq('deleted')),
-            Q.where(
-              'categoryName',
-              Q.notIn(Object.values(TRANSACTION_LEND_BORROW_NAME).map((item) => `"${item}"`)),
-            ),
-          ),
-        )
-        .unsafeFetchRaw();
+  return patch;
+}
+
+function categoryValues(
+  id: string,
+  patch: Partial<CategoryFields>,
+): typeof categoryTable.$inferInsert {
+  return { id, categoryName: '', categoryType: 0, dictionaryKey: 0, ...patch };
+}
+
+function asRawCategory<T extends { isSystem: boolean | null }>(row: T) {
+  const isSystem: 0 | 1 | null = row.isSystem === null ? null : row.isSystem ? 1 : 0;
+  return { ...row, isSystem };
+}
+
+async function getLendBorrowData() {
+  try {
+    return await withDatabase(async (db) => {
+      const rows = await db
+        .select()
+        .from(categoryTable)
+        .where(and(active, inArray(categoryTable.categoryName, debtCategoryNames)))
+        .all();
+      return rows.map(asRawCategory);
     });
-  }
-
-  /**
-   * Truy vấn danh mục được sử dụng nhiều nhất hoặc gần đây nhất
-   * @param options - Các tùy chọn truy vấn
-   * @param options.categoryType - Loại danh mục
-   * @param options.column - Cột để sắp xếp (lastUseAt hoặc useCount)
-   * @returns Promise chứa danh sách các danh mục
-   */
-  public async getMostUsedOrRecentCategories({
-    categoryType,
-    column,
-  }: {
-    categoryType: TRANSACTION_CATEGORY_TYPE;
-    column: 'lastUseAt' | 'useCount';
-  }) {
-    try {
-      return await database.read(async () => {
-        return await this.categoriesCollection
-          .query(
-            Q.and(
-              Q.where('_status', Q.notEq('deleted')),
-              Q.where('categoryType', categoryType),
-              Q.where(column, Q.notEq(column === 'lastUseAt' ? null : 0)),
-              Q.where('categoryName', Q.notIn(Object.values(TRANSACTION_LEND_BORROW_NAME))),
-            ),
-            Q.take(10),
-            Q.sortBy(column, Q.desc),
-          )
-          .fetch();
-      });
-    } catch (error) {
-      this.throwError('GET-MOST-USED', 'Failed to get most used categories');
-    }
-  }
-
-  /**
-   * Thêm một danh mục mới
-   * @param category - Dữ liệu danh mục cần thêm
-   * @returns Promise chứa danh mục mới được tạo
-   */
-  public async addCategory(category: TTransactionsCategory) {
-    try {
-      return await database.write(async () => {
-        const res = await this.categoriesCollection.create((item) => {
-          Object.assign(item, category);
-        });
-        return res._raw;
-      });
-    } catch (error) {
-      this.throwError('ADD-CAT', 'Failed to add category');
-    }
-  }
-
-  /**
-   * Cập nhật thông tin một danh mục
-   * @param id - ID của danh mục cần cập nhật
-   * @param category - Dữ liệu cần cập nhật
-   */
-  public async updateCategory({ id, category }: { id: string; category: TTransactionsCategory }) {
-    try {
-      await database.write(async () => {
-        const categoryCollection = await this.categoriesCollection.find(id);
-        await categoryCollection.update((item) => {
-          Object.assign(item, category);
-        });
-      });
-    } catch (error) {
-      this.throwError('UPDATE-CAT', 'Failed to update category');
-    }
-  }
-
-  /**
-   * Cập nhật số lần sử dụng của danh mục
-   * @param id - ID của danh mục cần cập nhật
-   */
-  public async updateCategoryUseCount(id: string) {
-    try {
-      const date = new Date();
-      return await database.write(async () => {
-        const category = await this.categoriesCollection.find(id);
-        return await category.update((item) => {
-          item.useCount = item.useCount + 1;
-          item.lastUseAt = date.getTime();
-        });
-      });
-    } catch (error) {
-      this.throwError('UPDATE-USE-COUNT', 'Failed to update category use count');
-    }
-  }
-
-  /**
-   * Xóa một danh mục và các danh mục con của nó
-   * @param id - ID của danh mục cần xóa
-   * @returns Promise chứa kết quả xóa
-   */
-  /**
-   * Xóa một danh mục và tất cả các danh mục con của nó
-   * Thao tác này sẽ xóa cả danh mục cha được chỉ định và toàn bộ danh mục con liên quan
-   * @param id - ID của danh mục cha cần xóa
-   * @returns Promise chứa kết quả xóa với cấu trúc:
-   *          - status: boolean - true nếu xóa thành công
-   *          - message: string - thông báo kết quả hoặc lỗi nếu có
-   */
-  public async deleteCategoryById(id: string) {
-    return await database.write(async () => {
-      // Tìm danh mục cha
-      const parentCategory = await this.categoriesCollection.find(id);
-
-      // Tìm tất cả danh mục con
-      const childCategories = await this.categoriesCollection
-        .query(Q.where('parentId', id))
-        .fetch();
-
-      if (childCategories.length > 0) {
-        // Xóa tất cả danh mục con
-        for (const category of childCategories) {
-          await category.markAsDeleted();
-        }
-      }
-
-      // Xóa danh mục cha
-      return await parentCategory.markAsDeleted();
-    });
+  } catch {
+    throw new Error('Failed to get lend/borrow categories');
   }
 }
 
-export const categoriesLocalQuery = CategoriesLocalData.getInstance();
+async function getExpenseIncome({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
+  try {
+    return await withDatabase(async (db) => {
+      const rows = await db
+        .select({
+          id: categoryTable.id,
+          categoryName: categoryTable.categoryName,
+          categoryType: categoryTable.categoryType,
+          parentId: categoryTable.parentId,
+          dictionaryKey: categoryTable.dictionaryKey,
+          icon: categoryTable.icon,
+          isSystem: categoryTable.isSystem,
+          sortOrder: categoryTable.sortOrder,
+        })
+        .from(categoryTable)
+        .where(
+          and(
+            ne(categoryTable._status, 'deleted'),
+            eq(categoryTable.categoryType, type),
+            notInArray(categoryTable.categoryName, debtCategoryNames),
+          ),
+        )
+        .all();
+      return rows.map(asRawCategory);
+    });
+  } catch {
+    throw new Error('Failed to get expense/income categories');
+  }
+}
+
+async function getCategoryById(id: string) {
+  try {
+    return await withDatabase(async (db) => {
+      const row = await db
+        .select()
+        .from(categoryTable)
+        .where(and(eq(categoryTable.id, id), ne(categoryTable._status, 'deleted')))
+        .get();
+      const missing: { id?: never } = {};
+      return row ? asRawCategory(row) : missing;
+    });
+  } catch {
+    // This query historically distinguishes an absent row ({}) from a failed lookup (null).
+    return null;
+  }
+}
+
+async function getParentCategoryList(type: TRANSACTION_CATEGORY_TYPE) {
+  return withDatabase(async (db) => {
+    const rows = await db
+      .select()
+      .from(categoryTable)
+      .where(
+        and(
+          active,
+          isNull(categoryTable.parentId),
+          eq(categoryTable.categoryType, type),
+          // Preserve the old bound values, which included literal quotes in this query only.
+          notInArray(
+            categoryTable.categoryName,
+            debtCategoryNames.map((name) => `"${name}"`),
+          ),
+        ),
+      )
+      .all();
+    return rows.map(asRawCategory);
+  });
+}
+
+async function getMostUsedOrRecentCategories({
+  categoryType,
+  column,
+}: {
+  categoryType: TRANSACTION_CATEGORY_TYPE;
+  column: 'lastUseAt' | 'useCount';
+}) {
+  const recent = column === 'lastUseAt';
+  const ordering = recent ? categoryTable.lastUseAt : categoryTable.useCount;
+  try {
+    return await withDatabase(async (db) =>
+      db
+        .select()
+        .from(categoryTable)
+        .where(
+          and(
+            active,
+            eq(categoryTable.categoryType, categoryType),
+            recent ? isNotNull(categoryTable.lastUseAt) : sql`${categoryTable.useCount} IS NOT 0`,
+            notInArray(categoryTable.categoryName, debtCategoryNames),
+          ),
+        )
+        .orderBy(desc(ordering))
+        .limit(10)
+        .all(),
+    );
+  } catch {
+    throw new Error('Failed to get most used categories');
+  }
+}
+
+async function addCategory(category: CategoryInput) {
+  try {
+    return await withDatabase(async (db) => {
+      const row = await db
+        .insert(categoryTable)
+        .values(categoryValues(createLocalRecordId(), categoryPatch(category)))
+        .returning()
+        .get();
+      if (!row) throw new Error('Category insert did not return a record.');
+      // Creation historically returned the model payload (including boolean/null and sync metadata).
+      return row;
+    });
+  } catch {
+    throw new Error('Failed to add category');
+  }
+}
+
+async function updateCategory({ id, category }: { id: string; category: CategoryInput }) {
+  const patch = categoryPatch(category);
+  try {
+    await withDatabase(async (db) => {
+      const previous = await db
+        .select()
+        .from(categoryTable)
+        .where(and(active, eq(categoryTable.id, id)))
+        .get();
+      if (!previous) throw new Error('Category not found.');
+      await db
+        .update(categoryTable)
+        .set({ ...patch, ...updatedSyncMetadata(previous, previous, patch, Object.keys(patch)) })
+        .where(eq(categoryTable.id, id))
+        .run();
+    });
+  } catch {
+    throw new Error('Failed to update category');
+  }
+}
+
+async function updateCategoryUseCount(id: string) {
+  const lastUseAt = Date.now();
+  try {
+    return await withDatabase(async (db) => {
+      const previous = await db
+        .select()
+        .from(categoryTable)
+        .where(and(active, eq(categoryTable.id, id)))
+        .get();
+      if (!previous) throw new Error('Category not found.');
+      const patch = { useCount: (previous.useCount ?? 0) + 1, lastUseAt };
+      const metadata = updatedSyncMetadata(previous, previous, patch, ['useCount', 'lastUseAt']);
+      await db
+        .update(categoryTable)
+        .set({ ...patch, ...metadata })
+        .where(eq(categoryTable.id, id))
+        .run();
+      return { ...previous, ...patch, ...metadata };
+    });
+  } catch {
+    throw new Error('Failed to update category use count');
+  }
+}
+
+async function deleteCategoryById(id: string): Promise<void> {
+  await withDatabase(async (db) => {
+    const parent = await db
+      .select({ id: categoryTable.id })
+      .from(categoryTable)
+      .where(eq(categoryTable.id, id))
+      .get();
+    if (!parent) throw new Error('Category not found.');
+    await db
+      .update(categoryTable)
+      .set({ _status: 'deleted' })
+      .where(and(active, eq(categoryTable.parentId, id)))
+      .run();
+    await db
+      .update(categoryTable)
+      .set({ _status: 'deleted' })
+      .where(eq(categoryTable.id, id))
+      .run();
+  });
+}
+
+export async function upsertInitialCategories(
+  items: readonly TTransactionsCategory[],
+  assertActive: () => void,
+) {
+  if (!items.length) return;
+  await withDatabaseTransaction(async (db) => {
+    const seen = new Set<string>();
+    for (const item of items) {
+      assertActive();
+      if (seen.has(item.id)) throw new Error('Duplicate category ID in initialization data.');
+      seen.add(item.id);
+      const previous = await db
+        .select()
+        .from(categoryTable)
+        .where(eq(categoryTable.id, item.id))
+        .get();
+      const patch = categoryPatch(item);
+      if (!previous) {
+        await db.insert(categoryTable).values(categoryValues(item.id, patch)).run();
+      } else {
+        if (previous._status === 'deleted' && Object.keys(patch).length) {
+          throw new Error('Cannot initialize a deleted category.');
+        }
+        await db
+          .update(categoryTable)
+          .set({ ...patch, ...updatedSyncMetadata(previous, previous, patch, Object.keys(patch)) })
+          .where(eq(categoryTable.id, item.id))
+          .run();
+      }
+    }
+    assertActive();
+  });
+}
+
+export const categoriesLocalQuery = {
+  getLendBorrowData,
+  getExpenseIncome,
+  getCategoryById,
+  getParentCategoryList,
+  getMostUsedOrRecentCategories,
+  addCategory,
+  updateCategory,
+  updateCategoryUseCount,
+  deleteCategoryById,
+};

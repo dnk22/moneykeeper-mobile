@@ -1,5 +1,5 @@
 import { TRANSACTION_CATEGORY } from 'core/database/constants';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { categoriesLocalQuery } from '../repositories/local/category.repository';
 import { categoriesFb } from '../repositories/remote/category.repository';

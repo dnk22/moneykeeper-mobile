@@ -11,7 +11,7 @@ import type { AccountParamListProps } from 'app/navigation/types';
 import { ROUTES } from 'app/navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
-import type { TTransactions } from '../../../../../types/transaction.types';
+import type { TTransactionListItem } from '../../../../../types/transaction.types';
 import { deleteTransactionById } from '../../../../../services/transaction.service';
 import { formatNumber } from 'core/utils/math';
 import { showToast } from 'ui/utils/toast';
@@ -22,7 +22,7 @@ function TransactionItem({
   data,
   display,
 }: {
-  data: TTransactions;
+  data: TTransactionListItem;
   display: Record<string, boolean>;
 }) {
   const { colors } = useCustomTheme();
@@ -70,7 +70,7 @@ function TransactionItem({
   const renderCategoryName = () => {
     switch (data.transactionType) {
       case TRANSACTION_TYPE.TRANSFER:
-        return `Chuyển khoản ${data.amount >= 0 ? 'từ' : 'tới'} ${data.accountName}`;
+        return `Chuyển khoản ${(data.amount ?? 0) >= 0 ? 'từ' : 'tới'} ${data.accountName}`;
       case TRANSACTION_TYPE.ADJUSTMENT:
         return 'Cân bằng số dư';
       default:
@@ -81,9 +81,9 @@ function TransactionItem({
   const renderCategoryIcon = () => {
     switch (data.transactionType) {
       case TRANSACTION_TYPE.TRANSFER:
-        return data.amount >= 0 ? 'transferDown' : 'transferUp';
+        return (data.amount ?? 0) >= 0 ? 'transferDown' : 'transferUp';
       default:
-        return data?.categoryIcon;
+        return data.categoryIcon ?? undefined;
     }
   };
 
@@ -112,12 +112,12 @@ function TransactionItem({
               </View>
             </View>
             <View style={styles.amountInfo}>
-              <RNText color={data?.amount < 0 ? 'red' : 'green'}>
-                {formatNumber(Math.abs(data?.amount), true)}
+              <RNText color={(data.amount ?? 0) < 0 ? 'red' : 'green'}>
+                {formatNumber(Math.abs(data.amount ?? 0), true)}
               </RNText>
               {display.amount && (
                 <RNText fontSize={13} color="gray">
-                  {`(${formatNumber(data?.closingAmount, true)})`}
+                  {`(${formatNumber(data.closingAmount ?? undefined, true)})`}
                 </RNText>
               )}
             </View>

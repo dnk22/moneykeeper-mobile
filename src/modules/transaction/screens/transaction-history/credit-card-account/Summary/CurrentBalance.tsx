@@ -23,7 +23,7 @@ function CurrentBalance() {
       queryGetCurrentBalanceCreditCardByAccountId({
         accountId,
       }).then((res) => {
-        setTotalExpense(res);
+        setTotalExpense(res ?? 0);
       });
     }, [accountId, statement, refreshData]),
   );

@@ -1,0 +1,18 @@
+gate	status	baseline	candidate	reproduction_or_evidence
+Yarn install	PASS	Immutable exit 0	Immutable exit 0; same inherited peer warnings	Yarn 3.6.4 (node .yarn/releases/yarn-3.6.4.cjs install --immutable)
+Published packages/adapters	PASS_LINUX	WatermelonDB 0.28.0	Exact registry and tarball versions/exports/peers verified; Node SQLite adapter probe passed	npm view <approved-exact-package> version engines peerDependencies dist.integrity; npm pack --ignore-scripts; resolve public adapter/migrator
+Jest full	PASS	130/130 in 20 suites	168/168 in 24 suites	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false
+TypeScript	INHERITED	140 errors, exit 2	108 inherited, 32 eliminated, 0 added, exit 2	yarn tsc --noEmit --pretty false; compare path/code/message, repeat with --noErrorTruncation to verify changed union display order
+ESLint	BLOCKED_INHERITED	Missing jsx-a11y plugin, exit 2	Same missing plugin, exit 2	yarn eslint src
+Import scanner	PASS	2710 edges, 1 existing missing package, 0 cycles	2792 edges, 1 same missing package, 0 cycles or prohibited boundary violations	node docs/architecture/phase-3.7/scan-imports.cjs "$OUT"; new review-only findings are test imports
+Scanner self-tests	PASS	3/3	3/3	node --test docs/architecture/phase-3.7/verify-scanner.cjs
+Migration generation	PASS	Not applicable	Kit generate: no diff; check PASS; bundled TS byte-for-byte reproducible	yarn db:generate; yarn db:check
+Core SQLite fixture	PASS_NODE_SQLITE	Legacy schema 7 tables and 81 application columns	14/14, schema names/columns and existing index names matched, SQLite integrity ok, old DB sentinel untouched	Jest database.integration.test.js (official Drizzle adapter, synthetic OP port)
+Catalog/queue SQLite fixture	PASS_NODE_SQLITE	Legacy contract characterized	6/6 including superseded bootstrap rollback and queue payload matching	node --test docs/architecture/phase-4.2/catalog-contract.test.cjs
+Finance SQLite fixture	PASS_NODE_SQLITE	Inherited workflow tests	31 targeted tests including 5 real-SQL fixtures and existing workflow behavior	Jest finance-repositories, finance-record-contract, financial-characterization; actual SQLite plus synthetic OP port/mocks
+Reports SQLite parity	PASS_NODE_SQLITE	Exact baseline historical SQL on SQLite	272/272, 304 SELECTs each side; C1 NULL/0 [40,45,30] via both APIs	TZ=Asia/Ho_Chi_Minh node docs/architecture/phase-4.2/report-sql-parity.cjs
+Production JS and compiler	PASS_LINUX	Not needed for implementation delta	Metro production iOS-target output; Linux Hermes bytecode; compile warnings only	Yarn react-native bundle --platform ios --dev false --entry-file index.js --bundle-output "$OUT/main.js" --assets-dest "$OUT/assets"; node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -O -emit-binary -out "$OUT/main.hbc" "$OUT/main.js"
+Autolinking and stale dependency scan	PASS_STATIC	Watermelon autolink	OP-SQLite 19.0.7 iOS podspec resolved; no active Watermelon imports, package, patch or autolink	yarn react-native config and source/lock scan
+Pod install and SPM linkage	DEFERRED_TO_CODEX	iOS historical Phase 4.1 only	Not run, Podfile.lock still baseline	See codex-handoff.md
+Native iOS runtime, Firebase and MMKV regression	DEFERRED_TO_CODEX	Historical native baseline is not this test	Not run on Linux	See codex-handoff.md
+Android and release	OUT_OF_SCOPE	Not requested	No changes or validation	No release or merge approved

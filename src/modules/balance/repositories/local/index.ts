@@ -1,1 +1,5 @@
-export { BalanceLocalDataSource, balanceLocalQuery } from './balance.repository';
+export {
+  BalanceLocalDataSource,
+  balanceLocalQuery,
+  deleteBalancesByTransactionIdsInScope,
+} from './balance.repository';

@@ -1,17 +1,14 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { MMKV_KEY } from 'core/storage/const';
-import {
-  isPlainRecord,
-  reportHydrationError,
-  zustandStorage,
-} from 'core/storage/zustand.adapter';
+import { isPlainRecord, reportHydrationError, zustandStorage } from 'core/storage/zustand.adapter';
 
 export type AuthStatus = 'initializing' | 'unauthenticated' | 'authenticating' | 'authenticated';
 type Onboarding = { userId: string; isCompleted: boolean };
 export type LocalData = {
   userId: string;
   isReady: boolean;
+  databaseId?: string;
   cleanupPending?: boolean;
   dataCleared?: boolean;
 };
@@ -69,6 +66,10 @@ export const useAuthStore = create<AuthStore>()(
               ? {
                   userId: localUid,
                   isReady: localData.isReady,
+                  ...(typeof localData.databaseId === 'string' &&
+                  /^[0-9a-f]{32}$/.test(localData.databaseId)
+                    ? { databaseId: localData.databaseId }
+                    : {}),
                   cleanupPending: localData.cleanupPending === true,
                   dataCleared: localData.dataCleared === true,
                 }

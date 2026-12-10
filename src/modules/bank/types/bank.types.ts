@@ -4,7 +4,7 @@ export type TBank = {
   bankName: string;
   shortName?: string;
   icon: string;
-  isSystem: boolean;
+  isSystem: boolean | 0 | 1;
   isWallet?: boolean;
   type?: string;
 };

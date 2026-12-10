@@ -27,7 +27,7 @@ function ExpenseIncomeTab({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
   const { name } = useRoute<TransactionCategoryParamProps['route']>();
 
   const { isEditable, setUpdateMode } = useContext(CategoryContext);
-  const [data, setCategoryData] = useState<any>([]);
+  const [data, setCategoryData] = useState<TTransactionsCategory[]>([]);
   const [searchText, setSearchText] = useState('');
 
   useFocusEffect(

@@ -168,3 +168,25 @@ it('keeps app loading, transaction counters and statement results in memory', ()
   expect(useTransactionStore.getState().refreshVersion).toBe(0);
   expect(useFinancialStatementStore.getState().dataSummary).toEqual([]);
 });
+
+it('retains owner and cleanup markers while validating the readiness database ID', async () => {
+  const databaseId = '123456789abcdef0123456789abcdef0';
+  const marker = { userId: 'A', isReady: true, cleanupPending: true, dataCleared: false };
+
+  useAuthStore.getState().setLocalData({ ...marker, databaseId });
+  const saved = storageService.getItem(MMKV_KEY.AUTH);
+  expect(saved).toBeDefined();
+  useAuthStore.getState().setLocalData(null);
+  storageService.setItem(MMKV_KEY.AUTH, saved ?? '');
+  await useAuthStore.persist.rehydrate();
+  expect(useAuthStore.getState().localData).toEqual({ ...marker, databaseId });
+
+  for (const invalidId of [undefined, 'malformed']) {
+    storageService.setItem(
+      MMKV_KEY.AUTH,
+      JSON.stringify({ version: 1, state: { localData: { ...marker, databaseId: invalidId } } }),
+    );
+    await useAuthStore.persist.rehydrate();
+    expect(useAuthStore.getState().localData).toEqual(marker);
+  }
+});

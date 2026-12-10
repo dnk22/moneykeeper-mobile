@@ -1,86 +1,120 @@
-// src/database/local/SyncQueueLocalDataSource.ts
+import { and, eq, sql } from 'drizzle-orm';
+import { withDatabase, withDatabaseTransaction } from 'core/database/client/database.client';
+import { syncQueueTable } from 'core/database/schema/database.schema';
+import { createLocalRecordId } from 'core/database/shared/database.id';
+import { updatedSyncMetadata } from 'core/database/shared/database-compatibility';
+import type { SyncQueueRecord, TSyncQueue } from '../../sync-queue.types';
 
-import { database } from 'core/database/index';
-import { SYNC_QUEUE } from 'core/database/constants';
-import SyncQueueModel, { TSyncQueue } from 'core/database/models/syncQueue.model';
-import { Q } from '@nozbe/watermelondb';
+const active = sql`${syncQueueTable._status} IS NOT 'deleted'`;
+const itemFields = {
+  id: syncQueueTable.id,
+  recordId: syncQueueTable.recordId,
+  tableName: syncQueueTable.tableName,
+  payload: syncQueueTable.payload,
+  action: syncQueueTable.action,
+};
 
-export class SyncQueueLocalDataSource {
-  private static instance: SyncQueueLocalDataSource;
-  private syncQueueCollection = database.collections.get<SyncQueueModel>(SYNC_QUEUE);
+async function updateSyncQueueItem(itemData: TSyncQueue): Promise<SyncQueueRecord> {
+  // A missing payload used to be written through a required string field as ''.
+  const payload = JSON.stringify(itemData.payload) ?? '';
+  const patch: { tableName: string; payload: string; recordId?: string; action?: number } = {
+    tableName: itemData.tableName,
+    payload,
+  };
+  if ('recordId' in itemData)
+    patch.recordId = typeof itemData.recordId === 'string' ? itemData.recordId : '';
+  if ('action' in itemData)
+    patch.action = typeof itemData.action === 'number' ? itemData.action : 0;
 
-  private constructor() {}
+  return withDatabaseTransaction(async (db) => {
+    const existing = await db
+      .select()
+      .from(syncQueueTable)
+      .where(
+        and(
+          active,
+          eq(syncQueueTable.tableName, itemData.tableName),
+          itemData.recordId ? eq(syncQueueTable.recordId, itemData.recordId) : undefined,
+        ),
+      )
+      .limit(1)
+      .get();
 
-  public static getInstance(): SyncQueueLocalDataSource {
-    if (!SyncQueueLocalDataSource.instance) {
-      SyncQueueLocalDataSource.instance = new SyncQueueLocalDataSource();
+    if (existing) {
+      await db
+        .update(syncQueueTable)
+        .set({
+          ...patch,
+          ...updatedSyncMetadata(
+            existing,
+            existing,
+            patch,
+            Object.keys(itemData).concat('payload'),
+          ),
+        })
+        .where(eq(syncQueueTable.id, existing.id))
+        .run();
+      return {
+        id: existing.id,
+        recordId: patch.recordId ?? existing.recordId,
+        tableName: patch.tableName,
+        payload,
+        action: patch.action ?? existing.action,
+      };
     }
-    return SyncQueueLocalDataSource.instance;
-  }
 
-  /**
-   * Cập nhật trạng thái của một mục trong hàng đợi đồng bộ.
-   */
-  public async updateSyncQueueItem(itemData: TSyncQueue): Promise<SyncQueueModel | any> {
-    const dataConverted = {
-      ...itemData,
-      payload: JSON.stringify(itemData.payload),
+    const entry: SyncQueueRecord = {
+      id: createLocalRecordId(),
+      recordId: patch.recordId ?? '',
+      tableName: patch.tableName,
+      payload,
+      action: patch.action ?? 0,
     };
-    return await database.write(async () => {
-      // Tìm mục sync queue dựa trên recordId và tableName
-      const query = [Q.where('tableName', itemData.tableName)];
-      if (itemData.recordId) {
-        query.push(Q.where('recordId', itemData.recordId));
-      }
-      const itemsToUpdate = await this.syncQueueCollection.query(query).fetch();
+    // The old model did not declare createdAt/updatedAt decorators.
+    await db
+      .insert(syncQueueTable)
+      .values({ ...entry, created_at: 0, updated_at: 0 })
+      .run();
+    return entry;
+  });
+}
 
-      // Có thì update, không thì tạo mới
-      if (itemsToUpdate.length > 0) {
-        const itemToUpdate = itemsToUpdate[0];
-        await itemToUpdate.update((item) => {
-          Object.assign(item, dataConverted);
-        });
-        return itemToUpdate;
-      } else {
-        const newItem = await this.syncQueueCollection.create((item) => {
-          Object.assign(item, dataConverted);
-        });
-        return newItem;
-      }
-    });
-  }
+async function removeSyncQueueItem(itemId: string): Promise<void> {
+  await withDatabase(async (db) => {
+    const removed = await db
+      .delete(syncQueueTable)
+      .where(eq(syncQueueTable.id, itemId))
+      .returning({ id: syncQueueTable.id })
+      .get();
+    if (!removed) throw new Error('Sync queue item not found.');
+  });
+}
 
-  /**
-   * Xóa một mục khỏi hàng đợi đồng bộ (sau khi đã đồng bộ thành công).
-   */
-  public async removeSyncQueueItem(itemId: string): Promise<void> {
-    return await database.write(async () => {
-      const itemToDelete = await this.syncQueueCollection.find(itemId);
-      await itemToDelete.destroyPermanently(); // Xóa vĩnh viễn khỏi DB
-    });
-  }
-
-  /**
-   * Lấy một mục theo ID.
-   */
-  public async getSyncQueueItemById(itemId: string): Promise<SyncQueueModel | null> {
-    try {
-      return await database.read(async () => {
-        return await this.syncQueueCollection.find(itemId);
-      });
-    } catch (error) {
-      return null;
-    }
-  }
-
-  /**
-   * Xóa tất cả các mục trong hàng đợi đồng bộ.
-   */
-  public async clearAllSyncQueueItems(): Promise<void> {
-    await database.write(async () => {
-      await this.syncQueueCollection.query().destroyAllPermanently();
-    });
+async function getSyncQueueItemById(itemId: string): Promise<SyncQueueRecord | null> {
+  try {
+    return await withDatabase(
+      async (db) =>
+        (await db
+          .select(itemFields)
+          .from(syncQueueTable)
+          .where(eq(syncQueueTable.id, itemId))
+          .get()) ?? null,
+    );
+  } catch {
+    // Existing lookup contract returns null on failure as well as absence.
+    return null;
   }
 }
 
-export const syncQueueLocalQuery = SyncQueueLocalDataSource.getInstance();
+async function clearAllSyncQueueItems(): Promise<void> {
+  await withDatabase(async (db) => {
+    await db.delete(syncQueueTable).where(active).run();
+  });
+}
+
+export const syncQueueLocalQuery = {
+  updateSyncQueueItem,
+  removeSyncQueueItem,
+  getSyncQueueItemById,
+  clearAllSyncQueueItems,
+};

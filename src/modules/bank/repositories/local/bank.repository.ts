@@ -1,104 +1,129 @@
-import { database } from 'core/database/index';
-import { Q } from '@nozbe/watermelondb';
-import { BankModel } from 'core/database/models';
-import { BANKS } from 'core/database/constants';
+import { and, count, eq, like, or, sql } from 'drizzle-orm';
+import { withDatabase, withDatabaseTransaction } from 'core/database/client/database.client';
+import { bankTable } from 'core/database/schema/database.schema';
+import {
+  columnBoolean,
+  columnText,
+  updatedSyncMetadata,
+} from 'core/database/shared/database-compatibility';
+import { sanitizeSearchPattern } from 'core/database/shared/database.search';
 import { BANK_TYPE } from '../../constants/bank.constants';
+import type { TBank } from '../../types/bank.types';
 
-export class BanksLocalDataSource {
-  private static instance: BanksLocalDataSource;
-  
-  private banksCollection = database.collections.get<BankModel>(BANKS);
+const active = sql`${bankTable._status} IS NOT 'deleted'`;
+type BankRecord = typeof bankTable.$inferSelect;
+type BankFields = Pick<
+  BankRecord,
+  'bankCode' | 'bankName' | 'shortName' | 'icon' | 'isSystem' | 'type'
+>;
 
-  private constructor() {}
+async function getAllBanks({
+  type = BANK_TYPE.BANK,
+  text = '',
+}: {
+  type?: BANK_TYPE;
+  text?: string;
+}): Promise<TBank[]> {
+  return withDatabase(async (db) => {
+    const typedFilter = eq(bankTable.type, type.toString());
+    const pattern = `${sanitizeSearchPattern(text)}%`;
+    // BANK is 0. An empty BANK request previously returned every type, with no type predicate.
+    const filter =
+      !type && !text
+        ? active
+        : and(
+            active,
+            typedFilter,
+            text.trim()
+              ? or(
+                  like(bankTable.shortName, pattern),
+                  like(bankTable.bankCode, pattern),
+                  like(bankTable.bankName, pattern),
+                )
+              : undefined,
+          );
+    const rows = await db.select().from(bankTable).where(filter).all();
+    return rows.map((row) => ({ ...row, isSystem: row.isSystem ? 1 : 0 }));
+  });
+}
 
-  /**
-   * Lấy instance duy nhất của class (Singleton pattern)
-   * @returns Instance của BanksLocalDataSource
-   */
-  public static getInstance(): BanksLocalDataSource {
-    if (!BanksLocalDataSource.instance) {
-      BanksLocalDataSource.instance = new BanksLocalDataSource();
-    }
-    return BanksLocalDataSource.instance;
-  }
-
-  /**
-   * Truy vấn danh sách ngân hàng với bộ lọc
-   * @param options - Các tùy chọn truy vấn
-   * @param options.type - Loại ngân hàng (mặc định là BANK_TYPE.BANK)
-   * @param options.text - Từ khóa tìm kiếm (tìm theo tên, mã ngân hàng)
-   * @returns Promise chứa danh sách ngân hàng thỏa mãn điều kiện
-   * 
-   * Phương thức này sẽ:
-   * 1. Tạo query cơ bản theo loại ngân hàng
-   * 2. Nếu có text tìm kiếm, thêm điều kiện tìm theo shortName, bankCode, bankName
-   * 3. Trả về kết quả dạng raw data
-   */
-  public async getAllBanks({
-    type = BANK_TYPE.BANK,
-    text = '',
-  }: {
-    type?: BANK_TYPE;
-    text?: string;
-  }) {
-    return await database.read(async () => {
-      const baseQuery = Q.where('type', type.toString());
-
-      if (!type && !text) {
-        return await this.banksCollection.query().unsafeFetchRaw();
-      }
-
-      if (!text.trim()) {
-        return await this.banksCollection.query(baseQuery).unsafeFetchRaw();
-      }
-
-      const searchText = Q.sanitizeLikeString(text);
-      return await this.banksCollection
-        .query(
-          baseQuery,
-          Q.or(
-            Q.where('shortName', Q.like(`${searchText}%`)),
-            Q.where('bankCode', Q.like(`${searchText}%`)),
-            Q.where('bankName', Q.like(`${searchText}%`)),
-          ),
-        )
-        .unsafeFetchRaw();
+async function isBankDataExist() {
+  try {
+    return await withDatabase(async (db) => {
+      const result = await db.select({ count: count() }).from(bankTable).where(active).get();
+      return result?.count;
     });
-  }
-
-  /**
-   * Kiểm tra xem có dữ liệu ngân hàng trong database hay không
-   * @returns Promise chứa số lượng bản ghi ngân hàng hoặc undefined nếu có lỗi
-   * 
-   * Phương thức này sẽ:
-   * 1. Đếm số lượng bản ghi trong bảng Banks
-   * 2. Log lỗi nếu có và trả về undefined
-   */
-  public async isBankDataExist() {
-    try {
-      return await database.read(async () => {
-        return await this.banksCollection.query().fetchCount();
-      });
-    } catch (error) {
-      console.log(error, 'get bank count exist err');
-    }
-  }
-
-  /**
-   * Truy vấn thông tin một ngân hàng theo ID
-   * @param id - ID của ngân hàng cần truy vấn
-   * @returns Promise chứa thông tin ngân hàng
-   * 
-   * Phương thức này sẽ:
-   * 1. Tìm và trả về ngân hàng theo ID
-   * 2. Trả về undefined nếu không tìm thấy
-   */
-  public async getBankById(id: string) {
-    return await database.read(async () => {
-      return await this.banksCollection.find(id);
-    });
+  } catch {
+    return undefined;
   }
 }
 
-export const banksLocalQuery = BanksLocalDataSource.getInstance();
+async function getBankById(id: string) {
+  return withDatabase(async (db) => {
+    const row = await db.select().from(bankTable).where(eq(bankTable.id, id)).get();
+    if (!row) throw new Error('Bank not found.');
+    return row;
+  });
+}
 
+function bankPatch(input: TBank): Partial<BankFields> {
+  const patch: Partial<BankFields> = {};
+  for (const [name, value] of Object.entries(input)) {
+    switch (name) {
+      case 'bankCode':
+      case 'shortName':
+      case 'icon':
+      case 'type':
+        patch[name] = columnText(value) ?? '';
+        break;
+      case 'bankName':
+        patch[name] = columnText(value, true) ?? '';
+        break;
+      case 'isSystem':
+        patch[name] = columnBoolean(value) ?? false;
+        break;
+    }
+  }
+  return patch;
+}
+
+export async function upsertInitialBanks(items: readonly TBank[], assertActive: () => void) {
+  if (!items.length) return;
+  await withDatabaseTransaction(async (db) => {
+    const seen = new Set<string>();
+    for (const item of items) {
+      assertActive();
+      if (seen.has(item.id)) throw new Error('Duplicate bank ID in initialization data.');
+      seen.add(item.id);
+      const previous = await db.select().from(bankTable).where(eq(bankTable.id, item.id)).get();
+      const patch = bankPatch(item);
+      if (!previous) {
+        await db
+          .insert(bankTable)
+          .values({
+            id: item.id,
+            bankCode: '',
+            bankName: '',
+            shortName: '',
+            icon: '',
+            isSystem: false,
+            type: '',
+            ...patch,
+          })
+          .run();
+      } else {
+        if (previous._status === 'deleted' && Object.keys(patch).length) {
+          throw new Error('Cannot initialize a deleted bank.');
+        }
+        await db
+          .update(bankTable)
+          .set({ ...patch, ...updatedSyncMetadata(previous, previous, patch, Object.keys(patch)) })
+          .where(eq(bankTable.id, item.id))
+          .run();
+      }
+    }
+    assertActive();
+  });
+}
+
+export const banksLocalQuery = { getAllBanks, isBankDataExist, getBankById };

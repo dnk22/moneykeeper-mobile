@@ -36,7 +36,14 @@ export const useExpenseAndIncome = () => {
   useEffect(() => {
     getExpenseIncomeInRangeDate(dateView).then((res) => {
       if (res?.totalAmount?.length) {
-        setData({ ...res, totalAmount: res.totalAmount[0] });
+        const { income, expense } = res.totalAmount[0];
+        setData({
+          categoryGroup: res.categoryGroup,
+          totalAmount: {
+            income: income ?? 0,
+            expense: expense ?? 0,
+          },
+        });
       }
     });
   }, [dateView]);

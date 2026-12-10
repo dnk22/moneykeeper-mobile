@@ -1,5 +1,5 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { accountLocalQuery } from 'modules/account/repositories/local';
 import { transactionLocalQuery } from 'modules/transaction/repositories/local';
@@ -52,13 +52,13 @@ const accountInput = {
 } satisfies TAccount;
 const account = { ...accountInput, id: 'account-a' };
 const rawAccount = { id: account.id, initialAmount: 100 };
-const accountModel = { ...account, _raw: rawAccount };
+const accountModel = { ...account, syncPayload: rawAccount };
 const transactionInput: TTransactions = {
   id: '', amount: '1,250', toAmount: 0, transactionType: TRANSACTION_TYPE.EXPENSE,
   closingAmount: 0, categoryId: 'new-category', recordAt: at, accountId: account.id, toAccountId: '',
 };
 const rawTransaction = { id: 'tx', categoryId: 'new-category' };
-const tx = { ...transactionInput, id: 'tx', amount: -1250, _raw: rawTransaction };
+const tx = { ...transactionInput, id: 'tx', amount: -1250, syncPayload: rawTransaction };
 const failure = new Error('fixture rejection');
 
 function order(...methods: unknown[]) {

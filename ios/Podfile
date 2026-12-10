@@ -31,9 +31,6 @@ target 'moneykeeper' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  # 4. Các thư viện đặc thù không autolink hoàn toàn hoặc cần config riêng
-  pod 'simdjson', path: '../node_modules/@nozbe/simdjson'
-  
   post_install do |installer|
     # 5. Đảm bảo config hệ thống của React Native được thực thi
     react_native_post_install(
@@ -60,11 +57,6 @@ target 'moneykeeper' do
         end
         config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
         config.build_settings['COMPILER_INDEX_STORE_ENABLE'] = 'NO'
-        if target.name == 'WatermelonDB' && use_hermes()
-          # WatermelonDB's dynamic framework links its JSI symbols from Hermes.
-          flags = Array(config.build_settings.fetch('OTHER_LDFLAGS', '$(inherited)'))
-          config.build_settings['OTHER_LDFLAGS'] = flags + ['-framework', 'hermesvm']
-        end
       end
     end
   end

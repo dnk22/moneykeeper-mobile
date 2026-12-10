@@ -14,8 +14,8 @@ import initializeAppData, {
   hasLocalData,
   restoreCategoryMapping,
 } from 'app/bootstrap/initialize-app-data';
-import { clearAllData } from 'core/database/index';
-import { SYNC_QUEUE } from 'core/database/constants';
+import { initializeDatabase } from 'core/database/client/database.client';
+import { clearDatabase } from 'core/database/operations/database.cleanup';
 import { FirebaseError } from 'core/firebase';
 import { showToast } from 'ui/utils/toast';
 
@@ -55,25 +55,8 @@ jest.mock('modules/settings/services/onboarding-settings.service', () => ({
 jest.mock('modules/auth/services/user-profile.service', () => ({
   markUserAsOnboarded: jest.fn(async () => ({ success: true })),
 }));
-jest.mock('core/database/index', () => ({ clearAllData: jest.fn() }));
-jest.mock('@nozbe/watermelondb', () => {
-  class DisposableDatabase {
-    readonly write = async (work: () => Promise<void>) => work();
-    readonly collections = {
-      get: (table: string) => ({
-        query: () => ({
-          destroyAllPermanently: async () => {
-            mockDisposableTables.get(table)?.clear();
-          },
-        }),
-      }),
-    };
-  }
-  return { Database: DisposableDatabase };
-});
-jest.mock('@nozbe/watermelondb/adapters/sqlite', () => class DisposableAdapter {});
-jest.mock('core/database/models', () => ({}));
-jest.mock('core/database/schema', () => ({}));
+jest.mock('core/database/client/database.client', () => ({ initializeDatabase: jest.fn() }));
+jest.mock('core/database/operations/database.cleanup', () => ({ clearDatabase: jest.fn() }));
 jest.mock('ui/utils/toast', () => ({ showToast: jest.fn() }));
 jest.mock('app/bootstrap/initialize-app-data', () => ({
   __esModule: true,
@@ -82,7 +65,7 @@ jest.mock('app/bootstrap/initialize-app-data', () => ({
   restoreCategoryMapping: jest.fn(),
 }));
 
-const mockDisposableTables = new Map<string, Set<string>>();
+const databaseId = '123456789abcdef0123456789abcdef0';
 const authClient = jest.mocked(firebaseAuthClient);
 const firebase = jest.mocked(fireBaseAuthService);
 const profile = jest.mocked(userService.getUserProfile);
@@ -102,7 +85,7 @@ function changeIdentity(uid: string | null) {
   emit(uid ? { uid } : null);
 }
 function ready(uid: string) {
-  useAuthStore.getState().setLocalData({ userId: uid, isReady: true });
+  useAuthStore.getState().setLocalData({ userId: uid, databaseId, isReady: true });
   useAuthStore.getState().setOnboarding({ userId: uid, isCompleted: true });
   useSettingsStore.setState({ ownerId: uid });
 }
@@ -112,7 +95,6 @@ function profileFor(isOnboarded: boolean) {
 
 beforeEach(() => {
   jest.resetAllMocks();
-  mockDisposableTables.clear();
   resetUserState();
   useAppStore.getState().resetApp();
   activeUid = null;
@@ -122,10 +104,11 @@ beforeEach(() => {
     return jest.fn();
   });
   occupied.mockResolvedValue(false);
+  jest.mocked(initializeDatabase).mockResolvedValue(databaseId);
   profile.mockResolvedValue(profileFor(true));
   init.mockResolvedValue(undefined);
   jest.mocked(restoreCategoryMapping).mockResolvedValue(undefined);
-  jest.mocked(clearAllData).mockResolvedValue(undefined);
+  jest.mocked(clearDatabase).mockResolvedValue(undefined);
   firebase.signOut.mockImplementation(async () => {
     changeIdentity(null);
     return { data: null, error: null };
@@ -162,7 +145,7 @@ it('gates Main during login and retries after failed initialization and restart'
   });
   expect(useAppStore.getState().appLoading).toBe(false);
   expect(activeUid).toBeNull();
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
   stop();
   session = new AuthSession();
   stop = session.start();
@@ -193,7 +176,7 @@ it('invalidates stale initialization and refuses another UID while the data is o
     status: 'unauthenticated',
     localData: { userId: 'A', isReady: false },
   });
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
   expect(toast).toHaveBeenLastCalledWith(
     expect.objectContaining({ text2: expect.stringContaining('xác minh') }),
   );
@@ -205,7 +188,7 @@ it('refuses a populated unowned database without initializing or clearing it', a
   await afterQueue();
   expect(useAuthStore.getState().status).toBe('unauthenticated');
   expect(init).not.toHaveBeenCalled();
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
 });
 
 it('keeps navigation gated if explicit sign-out fails after database cleanup', async () => {
@@ -214,7 +197,7 @@ it('keeps navigation gated if explicit sign-out fails after database cleanup', a
   await afterQueue();
   firebase.signOut.mockResolvedValue({ data: null, error: new FirebaseError('test', 'failed') });
   await session.appLogout();
-  expect(clearAllData).toHaveBeenCalledTimes(1);
+  expect(clearDatabase).toHaveBeenCalledTimes(1);
   expect(useAuthStore.getState()).toMatchObject({
     status: 'unauthenticated',
     localData: { userId: 'A', cleanupPending: true, dataCleared: true },
@@ -239,7 +222,7 @@ it('keeps navigation gated if explicit sign-out fails after database cleanup', a
     return { data: { isOnBoard: true, uid: 'A' }, error: null };
   });
   await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
-  expect(clearAllData).toHaveBeenCalledTimes(1);
+  expect(clearDatabase).toHaveBeenCalledTimes(1);
   expect(useAuthStore.getState()).toMatchObject({
     status: 'authenticated',
     localData: { userId: 'A', isReady: true },
@@ -355,7 +338,7 @@ it('exposes the failing bootstrap stage without exposing the underlying payload'
   );
   expect(toast.mock.lastCall?.[0].text2).not.toContain('private diagnostic details');
   expect(init).not.toHaveBeenCalled();
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
 });
 
 it('normalizes an existing profile with a numeric onboarding flag', async () => {
@@ -411,7 +394,7 @@ it('returns to login even if failed initialization cannot sign out, and retries 
   expect(useAuthStore.getState().status).toBe('unauthenticated');
   expect(useAppStore.getState().appLoading).toBe(false);
   expect(activeUid).toBe('A');
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
 
   firebase.signInWithEmailAndPassword.mockImplementationOnce(async () => {
     expect(activeUid).toBeNull();
@@ -421,7 +404,7 @@ it('returns to login even if failed initialization cannot sign out, and retries 
   await session.appLogin({ email: 'synthetic@example.test', password: 'synthetic' });
   expect(firebase.signOut).toHaveBeenCalledTimes(2);
   expect(useAuthStore.getState().status).toBe('authenticated');
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
 });
 
 it('ignores duplicate Firebase callbacks while the first restore is still initializing', async () => {
@@ -465,7 +448,7 @@ it('rejects a credential response for a UID other than the current Firebase iden
   expect(activeUid).toBeNull();
   expect(occupied).not.toHaveBeenCalled();
   expect(init).not.toHaveBeenCalled();
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
 });
 
 it('clears the verified owner’s synthetic pending sync queue before Firebase sign-out', async () => {
@@ -473,10 +456,10 @@ it('clears the verified owner’s synthetic pending sync queue before Firebase s
   changeIdentity('A');
   await afterQueue();
   const queue = new Set(['pending-fixture']);
-  mockDisposableTables.set(SYNC_QUEUE, queue);
-  const { clearAllData: clearDisposableData } =
-    jest.requireActual<typeof import('core/database/index')>('core/database/index');
-  jest.mocked(clearAllData).mockImplementationOnce(clearDisposableData);
+  jest.mocked(clearDatabase).mockImplementationOnce(async (identity) => {
+    expect(identity).toBe(databaseId);
+    queue.clear();
+  });
   let pendingAtSignOut: number | undefined;
   let cleanupRecordedAtSignOut: boolean | undefined;
   firebase.signOut.mockImplementationOnce(async () => {
@@ -503,7 +486,7 @@ it('signs out without clearing local data when its owner does not match the curr
   await session.appLogout();
 
   expect(firebase.signOut).toHaveBeenCalledTimes(1);
-  expect(clearAllData).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
   expect(useAuthStore.getState()).toMatchObject({
     status: 'unauthenticated',
     localData: { userId: 'A', isReady: true },
@@ -514,7 +497,7 @@ it('retains the incomplete cleanup marker after a deletion failure and during la
   ready('A');
   changeIdentity('A');
   await afterQueue();
-  jest.mocked(clearAllData).mockRejectedValueOnce(new Error('synthetic partial cleanup'));
+  jest.mocked(clearDatabase).mockRejectedValueOnce(new Error('synthetic partial cleanup'));
 
   await session.appLogout();
 
@@ -535,7 +518,7 @@ it('retains the incomplete cleanup marker after a deletion failure and during la
 
   expect(result?.error?.code).toBe('session/not-ready');
   expect(firebase.signOut).toHaveBeenCalledTimes(2);
-  expect(clearAllData).toHaveBeenCalledTimes(1);
+  expect(clearDatabase).toHaveBeenCalledTimes(1);
   expect(init).not.toHaveBeenCalled();
   expect(useAuthStore.getState()).toMatchObject({
     status: 'unauthenticated',
@@ -562,7 +545,7 @@ it.each(['settings save', 'profile completion'] as const)(
     expect(saveSettings).toHaveBeenCalledTimes(1);
     expect(markComplete).toHaveBeenCalledTimes(failedStage === 'settings save' ? 0 : 1);
     expect(init).not.toHaveBeenCalled();
-    expect(clearAllData).not.toHaveBeenCalled();
+    expect(clearDatabase).not.toHaveBeenCalled();
     expect(useAuthStore.getState()).toMatchObject({
       status: 'unauthenticated',
       onboarding: { userId: 'A', isCompleted: false },
@@ -605,4 +588,102 @@ it('publishes onboarding completion only after the successful local preparation 
     localData: { userId: 'A', isReady: true },
   });
   expect(useAppStore.getState().appLoading).toBe(false);
+});
+
+it('rebinds legacy readiness only after bootstrap for a new empty database', async () => {
+  useAuthStore.getState().setLocalData({ userId: 'A', isReady: true });
+  useAuthStore.getState().setOnboarding({ userId: 'A', isCompleted: true });
+  init.mockImplementationOnce(async () => {
+    expect(useAuthStore.getState()).toMatchObject({
+      status: 'initializing',
+      localData: { userId: 'A', databaseId, isReady: false },
+    });
+  });
+  changeIdentity('A');
+  await afterQueue();
+  expect(occupied).toHaveBeenCalledTimes(1);
+  expect(init).toHaveBeenCalledTimes(1);
+  expect(restoreCategoryMapping).not.toHaveBeenCalled();
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'authenticated',
+    localData: { userId: 'A', databaseId, isReady: true },
+  });
+  stop();
+  session = new AuthSession();
+  stop = session.start();
+  changeIdentity('A');
+  await afterQueue();
+  expect(init).toHaveBeenCalledTimes(1);
+  expect(occupied).toHaveBeenCalledTimes(1);
+  expect(restoreCategoryMapping).toHaveBeenCalledTimes(1);
+});
+
+it('keeps a legacy-ready session gated when the new file cannot bootstrap offline', async () => {
+  useAuthStore.getState().setLocalData({ userId: 'A', isReady: true });
+  useAuthStore.getState().setOnboarding({ userId: 'A', isCompleted: true });
+  init.mockRejectedValueOnce(new Error('offline'));
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'unauthenticated',
+    localData: { userId: 'A', databaseId, isReady: false },
+  });
+  expect(restoreCategoryMapping).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
+});
+
+it('refuses to adopt an occupied replacement file even when the stored UID is unchanged', async () => {
+  ready('A');
+  jest.mocked(initializeDatabase).mockResolvedValueOnce('fedcba0987654321fedcba0987654321');
+  occupied.mockResolvedValueOnce(true);
+  changeIdentity('A');
+  await afterQueue();
+  expect(useAuthStore.getState()).toMatchObject({
+    status: 'unauthenticated',
+    localData: { userId: 'A', databaseId, isReady: true },
+  });
+  expect(init).not.toHaveBeenCalled();
+  expect(clearDatabase).not.toHaveBeenCalled();
+});
+
+it('does not open a local file whose stored owner differs from Firebase', async () => {
+  ready('A');
+  changeIdentity('B');
+  await afterQueue();
+  expect(initializeDatabase).not.toHaveBeenCalled();
+  expect(init).not.toHaveBeenCalled();
+  expect(useAuthStore.getState().status).toBe('unauthenticated');
+});
+
+it('opens the bound database before an explicit cleanup retry after restart', async () => {
+  activeUid = 'A';
+  useAuthStore.getState().setLocalData({
+    userId: 'A',
+    databaseId,
+    cleanupPending: true,
+    isReady: false,
+  });
+  jest.mocked(clearDatabase).mockImplementationOnce(async (identity) => {
+    expect(initializeDatabase).toHaveBeenCalledTimes(1);
+    expect(identity).toBe(databaseId);
+  });
+
+  await session.appLogout();
+
+  expect(clearDatabase).toHaveBeenCalledTimes(1);
+  expect(firebase.signOut).toHaveBeenCalledTimes(1);
+  expect(useAuthStore.getState().localData).toBeNull();
+});
+
+it('never clears a replacement file during an explicit cleanup retry', async () => {
+  activeUid = 'A';
+  const pending = { userId: 'A', databaseId, cleanupPending: true, isReady: false };
+  useAuthStore.getState().setLocalData(pending);
+  jest.mocked(initializeDatabase).mockResolvedValueOnce('fedcba0987654321fedcba0987654321');
+
+  await session.appLogout();
+
+  expect(clearDatabase).not.toHaveBeenCalled();
+  expect(firebase.signOut).not.toHaveBeenCalled();
+  expect(useAuthStore.getState().localData).toMatchObject(pending);
 });

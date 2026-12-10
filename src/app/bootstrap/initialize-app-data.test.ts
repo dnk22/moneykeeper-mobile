@@ -1,5 +1,7 @@
-import { ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE } from 'core/database/constants';
-import { database } from 'core/database/index';
+import { getTableName, is, Table } from 'drizzle-orm';
+import type { SQL } from 'drizzle-orm';
+import { upsertBootstrapAccount } from 'modules/account/repositories/local/account.repository';
+import { upsertBootstrapTransaction } from 'modules/transaction/repositories/local/transaction.repository';
 import { FB_PATH } from 'core/firebase/database/database.paths';
 import { readDefaultData, readUserData } from 'core/firebase/database/database.client';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
@@ -12,27 +14,23 @@ import initializeAppData, { hasLocalData, restoreCategoryMapping } from './initi
 jest.mock('react-native-mmkv', () => ({
   createMMKV: () => ({ getString: jest.fn(), set: jest.fn(), remove: jest.fn() }),
 }));
-jest.mock('core/database/index', () => ({
-  database: {
-    batch: jest.fn(),
-    collections: {
-      get: () => ({
-        prepareCreate: (prepare: (row: { _raw: { id: string } }) => void) => {
-          const row = { _raw: { id: '' } };
-          prepare(row);
-          return row;
-        },
-        query: () => ({ unsafeFetchRaw: async () => [] }),
-      }),
-    },
-    read: (work: () => Promise<unknown>) => work(),
-    write: (work: () => Promise<unknown>) => work(),
-    get: (table: string) => ({
-      query: () => ({ unsafeFetchRaw: () => mockReadLocalRows(table) }),
-    }),
-  },
+jest.mock('core/database/client/database.client', () => ({
+  withDatabase: async (work: (db: { get: typeof mockReadLocalRows }) => Promise<unknown>) =>
+    work({ get: mockReadLocalRows }),
+  withDatabaseTransaction: async (work: (tx: object) => Promise<unknown>) => work(mockTransaction),
 }));
-jest.mock('core/database/models', () => ({}));
+jest.mock('modules/account/repositories/local/account.repository', () => ({
+  upsertBootstrapAccount: jest.fn(),
+}));
+jest.mock('modules/transaction/repositories/local/transaction.repository', () => ({
+  upsertBootstrapTransaction: jest.fn(),
+}));
+jest.mock('modules/bank/repositories/local/bank.repository', () => ({
+  upsertInitialBanks: jest.fn(),
+}));
+jest.mock('modules/category/repositories/local/category.repository', () => ({
+  upsertInitialCategories: jest.fn(),
+}));
 jest.mock('modules/balance/repositories/local', () => ({
   balanceLocalQuery: {
     updateBalance: jest.fn(),
@@ -58,7 +56,10 @@ jest.mock('core/firebase/database/database.client', () => ({
   readUserData: jest.fn(),
 }));
 
-const mockReadLocalRows = jest.fn<Promise<{ present: number }[]>, [string]>();
+const mockReadLocalRows = jest.fn<Promise<{ present: number }>, [SQL]>();
+const mockTransaction = {};
+const upsertAccount = jest.mocked(upsertBootstrapAccount);
+const upsertTransaction = jest.mocked(upsertBootstrapTransaction);
 const query = jest.mocked(categoriesLocalQuery.getLendBorrowData);
 const getDefaultPath = jest.mocked(readDefaultData);
 const getUserPath = jest.mocked(readUserData);
@@ -70,6 +71,18 @@ const remoteSettings = {
 const rows = Object.values(TRANSACTION_LEND_BORROW_NAME).map((categoryName, index) => ({
   id: String(index),
   categoryName,
+  categoryType: 0,
+  dictionaryKey: 0,
+  remoteId: null,
+  parentId: null,
+  description: null,
+  icon: null,
+  isSystem: null,
+  useCount: null,
+  sortOrder: null,
+  lastUseAt: null,
+  _status: 'created' as const,
+  _changed: '',
 }));
 
 beforeEach(() => {
@@ -111,9 +124,15 @@ it('runs bootstrap reads and writes before mapping debt categories and applying 
     };
     return snapshots[path] ?? null;
   });
-  jest.mocked(database.batch).mockImplementation(async (...records) => {
-    events.push('account and transaction batch');
-    expect(records).toMatchObject([{ _raw: { id: 'a-1' } }, { _raw: { id: 't-1' } }]);
+  upsertAccount.mockImplementation(async (tx, record) => {
+    expect(tx).toBe(mockTransaction);
+    expect(record.id).toBe('a-1');
+    events.push('account batch write');
+  });
+  upsertTransaction.mockImplementation(async (tx, record) => {
+    expect(tx).toBe(mockTransaction);
+    expect(record.id).toBe('t-1');
+    events.push('transaction batch write');
   });
   jest.mocked(balanceLocalQuery.updateBalance).mockImplementation(async () => {
     events.push('update balance');
@@ -137,7 +156,8 @@ it('runs bootstrap reads and writes before mapping debt categories and applying 
     FB_PATH.DEFAULT_DATA_CATEGORIES,
     FB_PATH.ACCOUNTS,
     FB_PATH.TRANSACTIONS,
-    'account and transaction batch',
+    'account batch write',
+    'transaction batch write',
     'update balance',
     'update balance',
     'calculate balance',
@@ -164,10 +184,11 @@ it('does not read settings or restore debt mapping when a seed stage fails', asy
   await expect(initializeAppData(jest.fn())).rejects.toMatchObject({
     name: 'InitializationStageError',
     stage: 'Danh mục giao dịch',
-    original: new Error('Failed to initialize categories: category source unavailable'),
+    original: new Error('category source unavailable'),
   });
   expect(getUserPath.mock.calls).toEqual([['synthetic-user', FB_PATH.BANKS]]);
-  expect(database.batch).not.toHaveBeenCalled();
+  expect(upsertAccount).not.toHaveBeenCalled();
+  expect(upsertTransaction).not.toHaveBeenCalled();
   expect(query).not.toHaveBeenCalled();
   expect(useSettingsStore.getState().settings.config.hideBalance).toBe(false);
 });
@@ -190,15 +211,17 @@ it('does not apply settings or debt categories if the identity changes during ma
 });
 
 it('counts pending sync records as local data, even with no account rows', async () => {
-  mockReadLocalRows.mockImplementation(async (table) => [
-    { present: Number(table === SYNC_QUEUE) },
-  ]);
+  const tablesRead: string[] = [];
+  mockReadLocalRows.mockImplementation(async (query) => {
+    const table = query.queryChunks.find((chunk) => is(chunk, Table));
+    if (!table || !is(table, Table)) throw new Error('Expected a bound schema table');
+    const name = getTableName(table);
+    tablesRead.push(name);
+    return { present: Number(name === 'sync_queue') };
+  });
 
   await expect(hasLocalData()).resolves.toBe(true);
-
-  expect(mockReadLocalRows.mock.calls).toEqual(
-    [ACCOUNTS, BALANCE, BANKS, CONTACT, SYNC_QUEUE].map((table) => [table]),
-  );
+  expect(tablesRead).toEqual(['account', 'balance', 'bank', 'contact', 'sync_queue']);
 });
 
 it('restores available debt categories without blocking startup when one is missing', async () => {
@@ -219,4 +242,15 @@ it('allows an empty debt category mapping without fabricating IDs', async () => 
 it('still propagates a real database query failure', async () => {
   query.mockRejectedValue(new Error('database unavailable'));
   await expect(restoreCategoryMapping(jest.fn())).rejects.toThrow('database unavailable');
+});
+
+it('rebuilds debt mapping from the new database instead of accepting a full legacy cache', async () => {
+  const staleMapping = Object.fromEntries(rows.map((row) => ['old-' + row.id, row.categoryName]));
+  useCategoryStore.getState().setLendBorrowData(staleMapping);
+  query.mockResolvedValue(rows);
+  await initializeAppData(jest.fn());
+  expect(query).toHaveBeenCalledTimes(1);
+  expect(useCategoryStore.getState().lendBorrowData).toEqual(
+    Object.fromEntries(rows.map((row) => [row.id, row.categoryName])),
+  );
 });

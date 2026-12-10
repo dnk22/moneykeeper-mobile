@@ -1,26 +1,18 @@
-import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
+import type { SQL } from 'drizzle-orm';
+import { SQLiteDialect } from 'drizzle-orm/sqlite-core';
+import {
+  TRANSACTION_CATEGORY_TYPE,
+  TRANSACTION_LEND_BORROW_NAME,
+} from 'modules/category/constants';
 import { queryGetDebtLoanDetailByPerson } from '../repositories/local/report.query';
 import { reportLocalQuery } from '../repositories/local/report.repository';
 
-jest.mock('@nozbe/watermelondb', () => ({
-  Q: jest.requireActual('@nozbe/watermelondb/QueryDescription'),
+const mockAll = jest.fn<Promise<unknown>, [SQL]>();
+const dialect = new SQLiteDialect({ useJitMappers: false });
+
+jest.mock('core/database/client/database.client', () => ({
+  withDatabase: (read: (db: { all: typeof mockAll }) => Promise<unknown>) => read({ all: mockAll }),
 }));
-
-jest.mock('core/database/index', () => {
-  const unsafeFetchRaw = jest.fn();
-  const query = jest.fn(() => ({ unsafeFetchRaw }));
-  const get = () => ({ query });
-  return {
-    database: { read: (run: () => Promise<unknown>) => run(), get, collections: { get } },
-    query,
-    unsafeFetchRaw,
-  };
-});
-
-const { query, unsafeFetchRaw } = jest.requireMock('core/database/index') as {
-  query: jest.Mock;
-  unsafeFetchRaw: jest.Mock;
-};
 
 const paths = [
   { label: 'query', fetch: queryGetDebtLoanDetailByPerson },
@@ -30,24 +22,39 @@ const paths = [
   },
 ];
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => mockAll.mockReset());
 
-it.each(paths)('binds a name containing an apostrophe in the $label path', async ({ fetch }) => {
-  const relatedPerson = "O'Connor";
-  const details = [{ id: 'fixture-debt', amount: -20 }];
-  unsafeFetchRaw.mockResolvedValueOnce(details);
+it.each(paths)(
+  'binds an apostrophe and wildcard characters literally in the $label path',
+  async ({ fetch }) => {
+    const relatedPerson = "O'Connor_%";
+    const details = [{ id: 'fixture-debt', amount: -20 }];
+    mockAll.mockResolvedValueOnce(details);
 
-  await expect(fetch({ relatedPerson, type: TRANSACTION_CATEGORY_TYPE.EXPENSE })).resolves.toEqual(
-    details,
+    await expect(
+      fetch({ relatedPerson, type: TRANSACTION_CATEGORY_TYPE.EXPENSE }),
+    ).resolves.toEqual(details);
+
+    expect(mockAll).toHaveBeenCalledTimes(1);
+    const query = dialect.sqlToQuery(mockAll.mock.calls[0][0]);
+    expect(query.sql).toContain('trans.relatedPerson = ?');
+    expect(query.sql).not.toContain(relatedPerson);
+    expect(query.params).toEqual([
+      relatedPerson,
+      TRANSACTION_LEND_BORROW_NAME.LEND,
+      TRANSACTION_LEND_BORROW_NAME.COLLECT_DEBTS,
+    ]);
+  },
+);
+
+it('does not turn a failed report read into an empty result', async () => {
+  const input = { relatedPerson: 'Synthetic', type: TRANSACTION_CATEGORY_TYPE.EXPENSE };
+  const error = new Error('Safe technical database error');
+  mockAll.mockRejectedValueOnce(error);
+  await expect(queryGetDebtLoanDetailByPerson(input)).rejects.toBe(error);
+
+  mockAll.mockRejectedValueOnce(error);
+  await expect(reportLocalQuery.queryGetDebtLoanDetailByPerson(input)).rejects.toThrow(
+    'Failed to get debt/loan detail by person',
   );
-
-  expect(query).toHaveBeenCalledTimes(1);
-  expect(query).toHaveBeenCalledWith(
-    expect.objectContaining({
-      type: 'sqlQuery',
-      sql: expect.stringContaining('trans.relatedPerson = ?'),
-      values: [relatedPerson],
-    }),
-  );
-  expect(query.mock.calls[0][0].sql).not.toContain(relatedPerson);
 });

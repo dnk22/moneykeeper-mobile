@@ -10,29 +10,54 @@ export type TTransactions = {
   categoryIcon?: any;
   categoryId: string;
   categoryName?: string;
-  descriptions?: string;
+  descriptions?: string | null;
   recordAt: number | Date;
-  accountId: string;
-  toAccountId: string;
+  accountId: string | null;
+  toAccountId: string | null;
   accountName?: string;
-  location?: string;
-  eventName?: string;
+  location?: string | null;
+  eventName?: string | null;
   payFor?: string;
-  relatedPerson?: string;
-  giver?: string;
-  payee?: string;
-  fee?: number;
-  feeType?: string;
-  excludeReport?: number;
+  relatedPerson?: string | null;
+  giver?: string | null;
+  payee?: string | null;
+  fee?: number | null;
+  feeType?: string | null;
+  excludeReport?: boolean | number | null;
   attachment?: any;
   userId?: string;
   createdAt?: any;
   updatedAt?: any;
 };
 
-export type GroupedTransactionProps = {
+// Raw SQL reads preserve the SQLite boolean representation and timestamp values.
+export type TTransactionDetail = TTransactions & {
+  amount: number;
+  excludeReport: 0 | 1 | null;
+  recordAt: number;
+};
+
+// History uses left joins: a missing balance/category/account remains null.
+export type TTransactionListItem = {
+  id: string;
+  accountId: string | null;
+  toAccountId: string | null;
+  categoryId: string;
+  transactionType: TRANSACTION_TYPE;
+  descriptions: string | null;
+  recordAt: number;
+  _id: number | null;
+  categoryIcon: string | null;
+  categoryName: string | null;
+  closingAmount: number | null;
+  amount: number | null;
+  accountName: string | null;
+  toAccountName?: string | null;
+};
+
+export type GroupedTransactionProps<T = TTransactionListItem> = {
   date: string;
-  data: TTransactions[];
+  data: T[];
 };
 
 export type StatementViewProps = {
@@ -57,7 +82,7 @@ export type GetTransactionByDateOptions = {
 
 export type GetTransactionsListByMonthOptions = {
   accountId: string;
-  startDate: Date;
-  endDate: Date;
-  getAll?: boolean | string;
+  startDate?: Date;
+  endDate?: Date;
+  getAll?: boolean | string | Date;
 };

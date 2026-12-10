@@ -1,22 +1,14 @@
+import type { SQL } from 'drizzle-orm';
+import { SQLiteDialect } from 'drizzle-orm/sqlite-core';
 import { getExpenseIncomeInRangeDate } from '../repositories/local';
 import { reportLocalQuery } from '../repositories/local/report.repository';
 
-const mockQuery = jest.fn();
+const mockAll = jest.fn<Promise<unknown>, [SQL]>();
+const dialect = new SQLiteDialect({ useJitMappers: false });
 
-jest.mock('@nozbe/watermelondb', () => ({
-  Q: { unsafeSqlQuery: (sql: string) => sql },
+jest.mock('core/database/client/database.client', () => ({
+  withDatabase: (read: (db: { all: typeof mockAll }) => Promise<unknown>) => read({ all: mockAll }),
 }));
-
-jest.mock('core/database/index', () => {
-  const get = () => ({ query: (sql: string) => mockQuery(sql) });
-  return {
-    database: {
-      collections: { get },
-      get,
-      read: (run: () => Promise<unknown>) => run(),
-    },
-  };
-});
 
 const readers: Array<[string, (range: string) => Promise<unknown>]> = [
   ['functional query', getExpenseIncomeInRangeDate],
@@ -25,18 +17,21 @@ const readers: Array<[string, (range: string) => Promise<unknown>]> = [
 
 describe('Dashboard income and expense exclusions', () => {
   beforeEach(() => {
-    mockQuery.mockReset();
-    mockQuery.mockReturnValue({ unsafeFetchRaw: async () => [] });
+    mockAll.mockReset();
+    mockAll.mockResolvedValue([]);
   });
 
   it.each(readers)(
-    '%s filters excluded transactions from totals and category breakdown',
+    '%s filters explicitly excluded transactions from both projections',
     async (_source, read) => {
       await read('month');
 
-      expect(mockQuery).toHaveBeenCalledTimes(2);
-      expect(mockQuery.mock.calls[0][0]).toMatch(/(?:AND|OR)\s+excludeReport\s*=\s*0/);
-      expect(mockQuery.mock.calls[1][0]).toMatch(/(?:AND|OR)\s+t\.excludeReport\s*=\s*0/);
+      expect(mockAll).toHaveBeenCalledTimes(2);
+      const [{ sql: totals }, { sql: groups }] = mockAll.mock.calls.map(([sql]) =>
+        dialect.sqlToQuery(sql),
+      );
+      expect(totals).toMatch(/(?:AND|OR)\s+excludeReport\s*=\s*0/);
+      expect(groups).toMatch(/(?:AND|OR)\s+t\.excludeReport\s*=\s*0/);
     },
   );
 
@@ -45,12 +40,15 @@ describe('Dashboard income and expense exclusions', () => {
     async (_source, read) => {
       await read('month');
 
-      expect(mockQuery.mock.calls[0][0]).toMatch(
-        /AND\s+\(excludeReport\s+IS\s+NULL\s+OR\s+excludeReport\s*=\s*0\)/,
+      const [{ sql: totals }, { sql: groups }] = mockAll.mock.calls.map(([sql]) =>
+        dialect.sqlToQuery(sql),
       );
-      expect(mockQuery.mock.calls[1][0]).toMatch(
+      expect(totals).toMatch(/AND\s+\(excludeReport\s+IS\s+NULL\s+OR\s+excludeReport\s*=\s*0\)/);
+      expect(groups).toMatch(
         /AND\s+\(t\.excludeReport\s+IS\s+NULL\s+OR\s+t\.excludeReport\s*=\s*0\)/,
       );
+      expect(totals).toMatch(/recordAt BETWEEN \? AND \?/);
+      expect(groups).toMatch(/recordAt BETWEEN \? AND \?/);
     },
   );
 });

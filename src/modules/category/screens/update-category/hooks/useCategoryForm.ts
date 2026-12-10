@@ -3,7 +3,6 @@ import type { TransactionCategoryParamProps } from 'app/navigation/types';
 import { useForm, useWatch } from 'react-hook-form';
 import { TTransactionsCategory } from '../../../types/category.types';
 import { ROUTES } from 'app/navigation/constants/routes';
-import { CategoriesModel } from 'core/database/models';
 import { deleteCategoryById, updateTransactionCategory } from '../../../services/category.service';
 import { categoriesLocalQuery } from '../../../repositories/local/category.repository';
 import { TRANSACTION_CATEGORY_TYPE } from '../../../constants/category.constants';
@@ -19,7 +18,7 @@ function useCategoryForm({
   >['navigation'];
 }) {
   const { params } = route;
-  const [parentGroup, setParentGroup] = useState<CategoriesModel | undefined>(undefined);
+  const [parentGroup, setParentGroup] = useState<TTransactionsCategory | undefined>(undefined);
 
   const formMethods = useForm<TTransactionsCategory>({
     defaultValues: {
@@ -34,7 +33,7 @@ function useCategoryForm({
   useEffect(() => {
     if (params?.transactionCategoryId) {
       categoriesLocalQuery.getCategoryById(params.transactionCategoryId).then((res) => {
-        reset(res);
+        reset(res ?? undefined);
       });
     }
   }, [params?.transactionCategoryId]);
@@ -60,7 +59,7 @@ function useCategoryForm({
   useEffect(() => {
     if (parentId) {
       categoriesLocalQuery.getCategoryById(parentId).then((res) => {
-        setParentGroup(res);
+        setParentGroup(res?.id ? res : undefined);
       });
     } else {
       setValue('parentId', null);

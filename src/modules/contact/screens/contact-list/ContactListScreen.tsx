@@ -32,12 +32,13 @@ function Contact({
   const [searchText, setSearchText] = useState('');
   const [isContactMode, setContactMode] = useState(false);
   const [isInputFocus, setInputFocus] = useState(false);
-  const [contactData, setContactData] = useState([]);
+  const [contactData, setContactData] = useState<TContact[]>([]);
   const [contactDataFromDevice, setContactDataFromDevice] = useState<TContact[]>([]);
   const isHaveDataInit = useRef(false);
 
   const getContacts = (text?: string) => {
     queryAllContact(text).then((res) => {
+      if (!Array.isArray(res)) return;
       isHaveDataInit.current = Boolean(res.length);
       setContactData(res);
     });

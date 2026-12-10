@@ -18,7 +18,6 @@ import { TTransactionsCategory } from '../../../../types/category.types';
 import { ITEM_WIDTH } from '../../../../constants/category-ui.constants';
 import type { TransactionCategoryParamProps } from 'app/navigation/types';
 import { categoriesLocalQuery } from '../../../../repositories/local/category.repository';
-import { CategoriesModel } from 'core/database/models';
 import { ArrowRight2 } from 'iconsax-react-native';
 import { mapTitle, MENU_DATA, VIEW_OPTION } from './const';
 import styles from './styles';
@@ -29,7 +28,7 @@ function MostAndRecent({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
   const navigation = useNavigation<TransactionCategoryParamProps['navigation']>();
 
   const { quickSelectBy = VIEW_OPTION.useCount } = useSettingsStore((state) => state.settings.categories);
-  const [data, setData] = useState<CategoriesModel[]>([]);
+  const [data, setData] = useState<TTransactionsCategory[]>([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -65,7 +64,7 @@ function MostAndRecent({ type }: { type: TRANSACTION_CATEGORY_TYPE }) {
       >
         <View style={[styles.itemChild, { width: ITEM_WIDTH }]}>
           <View style={styles.iconView}>
-            <ImageComponent name={item.icon} size={22} />
+            <ImageComponent name={item.icon ?? undefined} size={22} />
           </View>
           <RNText numberOfLines={1} fontSize={12} style={{ opacity: 0.8 }}>
             {item.categoryName}

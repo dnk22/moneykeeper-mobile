@@ -66,7 +66,7 @@ function AccountItem({ account }: ItemProps) {
             style={styles.itemSubTitle}
             color={(account.closingAmount ?? 0) < 0 ? 'red' : colors.text}
           >
-            {formatNumber(account.closingAmount, true)}
+            {formatNumber(account.closingAmount ?? undefined, true)}
           </RNText>
         </View>
       </View>

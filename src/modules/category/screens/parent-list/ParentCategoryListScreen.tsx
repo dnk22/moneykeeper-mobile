@@ -18,7 +18,7 @@ function ParentList() {
   const navigation =
     useNavigation<TransactionCategoryParamProps<typeof ROUTES.PARENT_LIST>['navigation']>();
   const { params } = useRoute<TransactionCategoryParamProps<typeof ROUTES.PARENT_LIST>['route']>();
-  const [data, setData] = useState<any>([]);
+  const [data, setData] = useState<TTransactionsCategory[]>([]);
 
   useEffect(() => {
     categoriesLocalQuery.getParentCategoryList(params.type).then((res) => {
@@ -36,7 +36,7 @@ function ParentList() {
     return (
       <TouchableHighlightComponent onPress={() => onPress(item)}>
         <View style={[styles.item, { backgroundColor: colors.surface }]}>
-          <ImageComponent source={{ uri: item.icon }} size={32} />
+          <ImageComponent source={{ uri: item.icon ?? undefined }} size={32} />
           <RNText>{item.categoryName}</RNText>
         </View>
       </TouchableHighlightComponent>

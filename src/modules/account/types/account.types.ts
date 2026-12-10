@@ -1,34 +1,35 @@
 // account
 export type TAccount = {
   id: string;
+  remoteId?: string | null;
   accountName: string;
-  initialAmount: any;
+  initialAmount?: number | string;
   accountTypeId: number;
-  bankId?: string;
-  currency?: string;
-  descriptions?: string;
-  isActive: boolean;
-  excludeReport?: boolean;
-  userId: string;
+  bankId?: string | null;
+  currency?: string | null;
+  descriptions?: string | null;
+  isActive: boolean | 0 | 1;
+  excludeReport?: boolean | 0 | 1 | null;
+  userId?: string;
   accountLogo: string;
-  sortOrder: number;
-  termType?: number;
-  termMonth?: number;
-  interestRate?: number;
-  interestPaymentType?: number;
-  dueType?: number;
-  startDate?: Date;
-  endDate?: Date;
-  interestPaymentToAccount?: string;
-  savingFromAccountId?: string;
-  numberDayOfYear?: number;
-  closingAmount?: number;
+  sortOrder: number | null;
+  termType?: number | null;
+  termMonth?: number | null;
+  interestRate?: number | null;
+  interestPaymentType?: number | null;
+  dueType?: number | null;
+  startDate?: Date | number | null;
+  endDate?: Date | number | null;
+  interestPaymentToAccount?: string | null;
+  savingFromAccountId?: string | null;
+  numberDayOfYear?: number | null;
+  closingAmount?: number | null;
 
   // credit card
-  isCCReminder: boolean;
+  isCCReminder?: boolean | 0 | 1;
   creditCardReminderList?: string;
-  creditCardStatementDay: number;
-  creditCardDayAfterStatement: number;
+  creditCardStatementDay?: number;
+  creditCardDayAfterStatement?: number;
 
   createdAt?: Date;
   updatedAt?: Date;

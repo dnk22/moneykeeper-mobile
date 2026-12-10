@@ -9,7 +9,7 @@ import size from 'lodash/size';
 import { useCustomTheme } from 'resources/theme';
 import { useFocusEffect } from '@react-navigation/native';
 import { formatNumber } from 'core/utils/math';
-import type { TTransactions } from '../../../../../types/transaction.types';
+import type { TTransactionListItem } from '../../../../../types/transaction.types';
 import { TRANSACTION_TYPE } from '../../../../../constants/transaction.constants';
 import { formatDateStringLocal, formatDayOfTheWeek } from 'core/utils/date';
 import {
@@ -31,7 +31,7 @@ type HeaderItemProps = {
 
 function HeaderItem({ date, accountId, onRefreshDate, reload }: HeaderItemProps) {
   const { colors } = useCustomTheme();
-  const [transaction, setTransaction] = useState<TTransactions[] | any[]>([]);
+  const [transaction, setTransaction] = useState<TTransactionListItem[]>([]);
   const { display } = useSettingsStore((state) => state.settings.transactions);
   const formatDate = useCallback((format: string) => formatDateStringLocal(date, format), [date]);
   const transactionLength = size(transaction);
@@ -68,9 +68,9 @@ function HeaderItem({ date, accountId, onRefreshDate, reload }: HeaderItemProps)
       return total;
     }
     transaction
-      .filter((item) => (type === TRANSACTION_TYPE.INCOME ? item.amount > 0 : item.amount < 0))
+      .filter((item) => (type === TRANSACTION_TYPE.INCOME ? (item.amount ?? 0) > 0 : (item.amount ?? 0) < 0))
       .forEach((item) => {
-        total += item.amount;
+        total += item.amount ?? 0;
       });
     return total;
   };

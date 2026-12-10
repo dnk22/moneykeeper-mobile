@@ -1,4 +1,4 @@
-import type { GroupedTransactionProps, StatementViewProps, TTransactions } from '../types';
+import type { GroupedTransactionProps, StatementViewProps } from '../types';
 
 export function addStatementDates(data: { month: Date | string }[], statementDay: number) {
   return data.map((item) => {
@@ -54,8 +54,10 @@ export function generateMonthlyStatements(
   });
 }
 
-export function groupTransactionsByDay(data: TTransactions[]): GroupedTransactionProps[] {
-  const groupedData: GroupedTransactionProps[] = [];
+export function groupTransactionsByDay<T extends { recordAt: Date | number }>(
+  data: T[],
+): GroupedTransactionProps<T>[] {
+  const groupedData: GroupedTransactionProps<T>[] = [];
 
   data.forEach((item) => {
     const date = new Date(item.recordAt);

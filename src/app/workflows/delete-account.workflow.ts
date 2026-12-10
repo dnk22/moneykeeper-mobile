@@ -1,5 +1,5 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { accountLocalQuery } from 'modules/account/repositories/local';
 import { accountsFb } from 'modules/account/repositories/remote';
@@ -31,7 +31,7 @@ export async function requestDeleteAccount(accountId: string) {
           accountBalanceRecalculation,
           transactionIds,
         }: {
-          accountBalanceRecalculation: { accountId: string; recordAt: number }[];
+          accountBalanceRecalculation: { accountId: string | null; recordAt: number }[];
           transactionIds: string[];
         }) => {
           transactionIdsToDelete = transactionIds;

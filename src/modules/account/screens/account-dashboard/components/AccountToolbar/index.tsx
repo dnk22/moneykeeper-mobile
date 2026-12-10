@@ -13,7 +13,7 @@ import Switch from 'ui/components/Switch';
 import { appSettingsFb } from 'modules/settings/repositories/remote/settings.repository';
 import { FB_PATH } from 'core/firebase/database/database.paths';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
-import { SyncQueueAction } from 'core/database/models/syncQueue.model';
+import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { Autobrightness, Link, Setting4, Sort } from 'iconsax-react-native';
 import { useCustomTheme } from 'resources/theme';
 import styles from './styles';

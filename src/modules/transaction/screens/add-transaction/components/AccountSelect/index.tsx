@@ -52,7 +52,7 @@ function AccountSelect({
     }
     try {
       const account = await accountLocalQuery.getAccountById(getValues(name), [
-        'accountLogo, accountName',
+        'accountLogo', 'accountName',
       ]);
 
       if (isEmpty(account)) {

@@ -20,7 +20,10 @@ function Summary({ accountId }: { accountId: string }) {
   useFocusEffect(
     useCallback(() => {
       queryGetSummaryAccountById({ accountId }).then((res) => {
-        setSummary(res);
+        setSummary({
+          totalIncome: res ? res.totalIncome ?? 0 : 0,
+          totalExpense: res ? res.totalExpense ?? 0 : 0,
+        });
       });
     }, [accountId, refreshTransactionHistory]),
   );

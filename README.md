@@ -1,8 +1,8 @@
 # MoneyKeeper
 
-MoneyKeeper is a personal finance app for managing accounts and recording expenses, income, transfers, and adjustments. It includes balances, bank and contact pickers, categories, credit-card statement views, debt and lending reports, and a configurable dashboard. WatermelonDB stores financial data locally. Firebase provides authentication and existing Realtime Database operations. The app also retains a local queue for some failed cloud writes.
+MoneyKeeper is a personal finance app for managing accounts and recording expenses, income, transfers, and adjustments. It includes balances, bank and contact pickers, categories, credit-card statement views, debt and lending reports, and a configurable dashboard. The Phase 4.2 candidate stores financial data in SQLite via OP-SQLite and Drizzle. Firebase provides authentication and existing Realtime Database operations. The app also retains a local queue for some failed cloud writes.
 
-The codebase uses business modules and a separate technical Core. Local-first behavior is a product direction. Selective Expo integration, a different SQLite data layer, and custom synchronization are future projects.
+The codebase uses business modules and a separate technical Core. Local-first behavior is a product direction. Selective Expo integration and custom synchronization are future projects.
 
 ## Stack
 
@@ -10,9 +10,9 @@ The codebase uses business modules and a separate technical Core. Local-first be
 | --- | --- |
 | Mobile and tooling | React Native CLI 0.88.1, TypeScript 5.9.3, Yarn 3.6.4 |
 | Navigation and state | React Navigation 7, Zustand 5.1.0, MMKV 4.3.2 |
-| Persistence and cloud | WatermelonDB 0.28.0 with SQLite/JSI, React Native Firebase Auth and Realtime Database 24.0.0 |
+| Persistence and cloud | OP-SQLite 19.0.7, Drizzle ORM/Kit 1.0.0-rc.6, React Native Firebase 27.2.0 |
 
-The iOS and Android projects are maintained under version control. See [the current architecture](docs/architecture/README.md) for ownership and dependency rules.
+The iOS and Android projects are maintained under version control. [Phase 4.2 native acceptance](docs/architecture/phase-4.2/codex-handoff.md) remains pending; Android is outside this phase. See [the current architecture](docs/architecture/README.md) for ownership and dependency rules.
 
 ## Development setup
 
