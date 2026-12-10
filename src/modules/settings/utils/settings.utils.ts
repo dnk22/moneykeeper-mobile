@@ -1,25 +1,22 @@
 import { isEqual } from 'lodash';
 import { COLOR_SCHEME } from 'resources/theme/constants';
-import { isPlainRecord } from 'core/storage/zustand.adapter';
+import { isPlainRecord } from 'core/utils/record';
 import defaults from '../constants/settings.defaults';
 import type { TSettings } from '../types/settings.types';
 
 const stringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');
 
+const isWidgetEntry = (row: unknown): row is { key: string; label: string; isActive: boolean } =>
+  isPlainRecord(row) &&
+  typeof row.key === 'string' &&
+  typeof row.label === 'string' &&
+  typeof row.isActive === 'boolean';
+
 const arrayReaders: Record<string, (value: unknown[]) => unknown[] | undefined> = {
   homeWidgetOrder: (rows) => {
     const keys = new Set(defaults.appearance.homeWidgetOrder.map((widget) => widget.key));
-    if (
-      !rows.every(
-        (row): row is Record<string, unknown> =>
-          isPlainRecord(row) &&
-          typeof row.key === 'string' &&
-          keys.has(row.key) &&
-          typeof row.label === 'string' &&
-          typeof row.isActive === 'boolean',
-      )
-    ) {
+    if (!rows.every(isWidgetEntry) || !rows.every((row) => keys.has(row.key))) {
       return undefined;
     }
     return rows.map((row) => ({ key: row.key, label: row.label, isActive: row.isActive }));
@@ -84,6 +81,26 @@ function mergeGroup(
 }
 
 const settingsShape = { ...defaults, categories: { ...defaults.categories, isGridView: false } };
+
+function isStoredGroup(shape: Record<string, unknown>, value: unknown): boolean {
+  if (!isPlainRecord(value)) return false;
+  return Object.entries(shape).every(([key, sample]) => {
+    if (!Object.hasOwn(value, key)) return true; // A valid v1 snapshot may omit newly added fields.
+    const field = value[key];
+    if (isPlainRecord(sample)) return isStoredGroup(sample, field);
+    if (Array.isArray(sample)) {
+      if (!Array.isArray(field)) return false;
+      if (key === 'homeWidgetOrder') return field.every(isWidgetEntry);
+      return arrayReaders[key]?.(field) !== undefined;
+    }
+    // Older choices can be ignored by merge. A malformed known field protects the original bytes.
+    return typeof field === typeof sample && (typeof field !== 'number' || Number.isFinite(field));
+  });
+}
+
+export function isStoredSettingsPatch(value: unknown): boolean {
+  return isStoredGroup(settingsShape, value);
+}
 
 export function mergeSettings(current: TSettings, patch: unknown): TSettings {
   // Only the known settings shape and validated replacements can reach the result.

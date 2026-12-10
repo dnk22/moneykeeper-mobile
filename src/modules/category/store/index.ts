@@ -1,1 +1,6 @@
-export { useCategoryStore } from './category.store';
+export {
+  isCategoryStorageReady,
+  resetCategoriesInMemory,
+  setLendBorrowDataForSession,
+  useCategoryStore,
+} from './category.store';

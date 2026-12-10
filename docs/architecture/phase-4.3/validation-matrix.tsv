@@ -1,0 +1,16 @@
+gate	status	baseline	candidate	evidence
+Locked install	PASS	Exit 0, no lock change	Exit 0; same dependency/config files	yarn install --immutable (checked-in Yarn 3.6.4)
+MMKV and Keychain APIs	PASS_SYNTHETIC	Source review only	9 MMKV and 20 Keychain unit tests	Targeted Jest suites; exact installed versions and source audit
+HTTP token contract	PASS_SYNTHETIC	Inherited interceptor characterize	Existing signature/service/options; pair policy preserved, failures observable	Jest auth-token-storage and interceptor characterization
+Persisted state and ownership	PASS_SYNTHETIC	Historical Phase 4.2 tests	Actual installed synchronous Zustand middleware; mock MMKV and Firebase/DB; failure cannot unlock Main or erase protected bytes	Jest state, preferences-storage, auth-session, AuthProvider and initialize-app-data
+Full automated regression	PASS	168/168 in 24 suites	226/226 in 29 suites	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false; exit 0
+Focused automated regression	PASS	Not a baseline gate	105/105 in 9 suites	Same Jest flags; Storage, auth-token-storage, interceptors, AuthSession, AuthProvider, App state, preferences and bootstrap
+TypeScript differential	INHERITED	108 errors, exit 2	107 inherited; 1 removed and 0 added, exit 2	yarn tsc --noEmit --pretty false; compare path/code/message; use --noErrorTruncation for verification
+ESLint	BLOCKED_INHERITED	Missing eslint-plugin-jsx-a11y, exit 2	Same, no config/dependency edits	yarn eslint src
+Architecture and SDK ownership	PASS	2792 edges	2832 edges; 1 same inherited missing package; no new cycle/boundary; scanner self-tests 3/3	node docs/architecture/phase-3.7/scan-imports.cjs "$OUT"; node --test docs/architecture/phase-3.7/verify-scanner.cjs; SDK import/legacy path scan
+Native effective MMKV key compatibility	DEFERRED_BY_OWNER	Prior native fixture not universal evidence	Not executed; ID/config intentionally unchanged	Later business-module native iOS validation
+Existing MMKV file persistence after cold restart	DEFERRED_BY_OWNER	Historical synthetic fixture only	Not executed	Later business-module native iOS validation
+Native Keychain read/write/reset/absence	DEFERRED_BY_OWNER	Pinned source semantics only	Not executed	Later business-module native iOS validation
+iOS Debug/Release build/launch	DEFERRED_BY_OWNER	Phase 4.2 evidence only	Not executed	Later business-module native iOS validation
+Auth bootstrap/ownership/DB smoke	DEFERRED_BY_OWNER	Phase 4.2 evidence only	Not executed	Later business-module native iOS validation
+Android, production data and release	OUT_OF_SCOPE	N/A	Not executed	No Android edits or merge/release

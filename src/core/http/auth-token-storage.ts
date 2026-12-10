@@ -1,5 +1,5 @@
-import Keychain from 'react-native-keychain';
-import { TOKEN_KEYS } from 'core/http/api.constants';
+import { getSecureItem, removeSecureItem, setSecureItem } from 'core/storage';
+import { TOKEN_KEYS } from './api.constants';
 
 export interface RefreshTokenResponse {
   access_token: string;
@@ -19,41 +19,22 @@ export class AuthService {
   }
 
   public async getAccessToken(): Promise<string | undefined> {
-    const credentials = await Keychain.getGenericPassword({
-      service: TOKEN_KEYS.ACCESS_TOKEN,
-    });
-    return credentials ? credentials.password : undefined;
+    return getSecureItem(TOKEN_KEYS.ACCESS_TOKEN);
   }
 
   public async getRefreshToken(): Promise<string | undefined> {
-    const credentials = await Keychain.getGenericPassword({
-      service: TOKEN_KEYS.REFRESH_TOKEN,
-    });
-    return credentials ? credentials.password : undefined;
+    return getSecureItem(TOKEN_KEYS.REFRESH_TOKEN);
   }
 
   public async setTokens(tokens: RefreshTokenResponse): Promise<void> {
-    await Keychain.setGenericPassword(
-      'username', // username is required but not used
-      tokens.access_token,
-      {
-        service: TOKEN_KEYS.ACCESS_TOKEN,
-      },
-    );
-
-    await Keychain.setGenericPassword('username', tokens.refresh_token, {
-      service: TOKEN_KEYS.REFRESH_TOKEN,
-    });
+    await setSecureItem(TOKEN_KEYS.ACCESS_TOKEN, tokens.access_token);
+    await setSecureItem(TOKEN_KEYS.REFRESH_TOKEN, tokens.refresh_token);
   }
 
   public async clearTokens(): Promise<void> {
     await Promise.all([
-      Keychain.resetGenericPassword({
-        service: TOKEN_KEYS.ACCESS_TOKEN,
-      }),
-      Keychain.resetGenericPassword({
-        service: TOKEN_KEYS.REFRESH_TOKEN,
-      }),
+      removeSecureItem(TOKEN_KEYS.ACCESS_TOKEN),
+      removeSecureItem(TOKEN_KEYS.REFRESH_TOKEN),
     ]);
   }
 

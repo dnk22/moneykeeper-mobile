@@ -1,1 +1,7 @@
-export { useSettingsStore } from './settings.store';
+export {
+  isSettingsStorageReady,
+  resetSettingsInMemory,
+  setSettingsOwnerForSession,
+  updateSettingsForSession,
+  useSettingsStore,
+} from './settings.store';

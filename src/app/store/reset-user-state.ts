@@ -1,34 +1,82 @@
-import { useSettingsStore } from 'modules/settings/store';
-import { useAccountStore } from 'modules/account/store';
-import { useAuthStore, type LocalData } from 'modules/auth/store';
-import { useCategoryStore } from 'modules/category/store';
+import {
+  isSettingsStorageReady,
+  resetSettingsInMemory,
+  useSettingsStore,
+} from 'modules/settings/store';
+import {
+  isAccountStorageReady,
+  resetAccountInMemory,
+  useAccountStore,
+} from 'modules/account/store';
+import { assertAuthStorageReady, useAuthStore, type LocalData } from 'modules/auth/store';
+import {
+  isCategoryStorageReady,
+  resetCategoriesInMemory,
+  useCategoryStore,
+} from 'modules/category/store';
 import { useTransactionStore } from 'modules/transaction/store';
 import { useFinancialStatementStore } from 'modules/report/store';
-import { storageService } from 'core/storage';
-import { MMKV_KEY } from 'core/storage/const';
+import { MMKV_KEY, removeItem, StorageError } from 'core/storage';
+
+function resetPreference(
+  isReady: () => boolean,
+  resetPersisted: () => void,
+  resetInMemory: () => void,
+) {
+  if (isReady()) {
+    try {
+      resetPersisted();
+      return;
+    } catch (error) {
+      if (!(error instanceof StorageError) || isReady()) throw error;
+    }
+  }
+  // A protected preference is optional for the session; discard only its
+  // in-memory copy and keep the unreadable bytes for a verified recovery.
+  resetInMemory();
+}
 
 export function resetUserState(retainedLocalData: LocalData | null = null) {
-  // Transition away from Main before updating stores that its screens consume.
-  if (retainedLocalData) {
-    useAuthStore.setState({
-      status: 'initializing',
-      userId: null,
-      onboarding: null,
-      localData: retainedLocalData,
-    });
-  } else {
-    useAuthStore.getState().resetAuth();
-    useAuthStore.persist.clearStorage();
-  }
+  assertAuthStorageReady();
+  const auth = useAuthStore.getState();
+  // Leave Main before resetting state its screens consume. Ownership changes
+  // must be persisted before resetting features or allowing database cleanup.
+  auth.transition('initializing');
+  auth.resetAuth(retainedLocalData);
+  if (!retainedLocalData) useAuthStore.persist.clearStorage();
 
-  useSettingsStore.getState().resetSettings();
-  useAccountStore.getState().resetAccount();
-  useCategoryStore.getState().resetCategories();
+  resetPreference(
+    isSettingsStorageReady,
+    () => {
+      useSettingsStore.getState().resetSettings();
+      useSettingsStore.persist.clearStorage();
+    },
+    resetSettingsInMemory,
+  );
+  resetPreference(
+    isAccountStorageReady,
+    () => {
+      useAccountStore.getState().resetAccount();
+      useAccountStore.persist.clearStorage();
+    },
+    resetAccountInMemory,
+  );
+  resetPreference(
+    isCategoryStorageReady,
+    () => {
+      useCategoryStore.getState().resetCategories();
+      useCategoryStore.persist.clearStorage();
+    },
+    resetCategoriesInMemory,
+  );
   useTransactionStore.getState().resetTransactions();
   useFinancialStatementStore.getState().resetStatement();
-
-  useSettingsStore.persist.clearStorage();
-  useAccountStore.persist.clearStorage();
-  useCategoryStore.persist.clearStorage();
-  storageService.removeItem(MMKV_KEY.LEGACY_LEND_BORROW_ID);
+  try {
+    removeItem(MMKV_KEY.LEGACY_LEND_BORROW_ID);
+  } catch (error) {
+    if (!(error instanceof StorageError)) throw error;
+    // This obsolete preference is not ownership evidence. An unconfirmed
+    // removal must not make the app abandon a verified session.
+    if (__DEV__) console.warn('MoneyKeeper could not remove a legacy preference.');
+  }
 }
