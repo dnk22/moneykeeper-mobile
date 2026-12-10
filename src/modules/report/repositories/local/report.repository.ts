@@ -341,7 +341,7 @@ export class ReportLocalQuery {
               `SELECT SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END) AS income,
               SUM(CASE WHEN amount < 0 THEN -amount ELSE 0 END) AS expense
               FROM ${TRANSACTIONS}
-              WHERE _status!='deleted' AND transactionType != ${TRANSACTION_TYPE.TRANSFER} AND recordAt BETWEEN ${startDate} AND ${endDate}`,
+              WHERE _status!='deleted' AND excludeReport = 0 AND transactionType != ${TRANSACTION_TYPE.TRANSFER} AND recordAt BETWEEN ${startDate} AND ${endDate}`,
             ),
           )
           .unsafeFetchRaw();
@@ -362,6 +362,7 @@ export class ReportLocalQuery {
               WHERE
                   t._status!='deleted' 
                   AND t.transactionType != ${TRANSACTION_TYPE.TRANSFER} AND t.transactionType != ${TRANSACTION_TYPE.INCOME}
+                  AND t.excludeReport = 0
                   AND t.recordAt BETWEEN ${startDate} AND ${endDate}
               GROUP BY
                 COALESCE(tc.parentId, t.categoryId) 
@@ -555,7 +556,8 @@ export class ReportLocalQuery {
               LEFT JOIN ${TRANSACTION_CATEGORY} transC ON transC.id = trans.categoryId
               LEFT JOIN ${ACCOUNTS} acc ON acc.id = trans.accountId
               LEFT JOIN ${BALANCE} bal ON bal.transactionId = trans.id
-              WHERE trans._status!='deleted' AND trans.relatedPerson = '${relatedPerson}' AND transC.categoryName IN (${categoryName})`,
+              WHERE trans._status!='deleted' AND trans.relatedPerson = ? AND transC.categoryName IN (${categoryName})`,
+              [relatedPerson],
             ),
           )
           .unsafeFetchRaw();
