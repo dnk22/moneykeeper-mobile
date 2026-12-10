@@ -1,0 +1,13 @@
+gate	status	evidence	remaining
+A01	PASS_STATIC	Current branch package/lock/Podfile/SPM and schema inspected	Re-run baseline tests on Mac
+A02	PARTIAL	npm web version evidence and tagged source manifests	Direct registry DNS failed; verify actual tarballs and dist-tags
+A03	FAIL_STATIC	Drizzle stable OP session does not await transaction callback; migrator uses async callback	Do not use direct stable OP transaction/migrator
+A04	FAIL_STATIC	Stable OP adapter expects legacy types and row shape; OP19 returns new shape	Verify in-process sqlite-proxy path with native tests
+A05	CANDIDATE_STATIC	Stable sqlite-proxy async callback and transaction source; OP native tx/batch source	Validate mapping, serialized connection, rollback and concurrency
+A06	BLOCKED	Dynamic frameworks conflict documented; tagged podspec inspected	Mac pod/SPM Debug/Release + JSI/linkage spike
+A07	BLOCKED	Kit manifest and mobile bundle guidance reviewed; direct migrator unsafe	Generate artifacts, verify bundle and Core migration runner
+A08	NOT_RUN	No package install or source modifications	Yarn immutable, TS/Jest/lint/scanner, Metro/Hermes
+A09	NOT_RUN	No native DB test	CRUD, raw/typed shapes, rollback, concurrent operations, persistence, migration failure/restart
+A10	NOT_RUN	Static readiness issue confirmed in current auth-session.ts	New DB identity, bootstrap, UID isolation and stale category mapping
+A11	NOT_RUN	Phase 4.1 report historical only	Firebase and MMKV regression after candidate integration
+A12	DEFERRED	Owner-approved iOS-only scope	Android native integration and validation later
