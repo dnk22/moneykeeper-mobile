@@ -76,3 +76,4 @@ yarn-error.log
 .env
 
 .agent
+.env.qa.local
