@@ -1,0 +1,13 @@
+gate	status	baseline	candidate	command_or_evidence
+Consumer inventory	PASS_STATIC	App bridge + Bank compile-only type; no runtime transport consumer	No active REST/Auth bridge; Bank local contract retained	Git tracked-source/AST inventory includes extensionless demo, aliases, mocks and config
+Dependency graph	PASS	Yarn 3.6.4 immutable install; Axios 1.13.2 direct	Yarn removed Axios and unreachable transitive packages; no new package/upgrade	yarn remove axios; yarn install --immutable; yarn why axios; source/lock checks
+Fetch, config and request/response	PASS_MOCKED	Archived Axios characterizations	125 HTTP tests across request/client/resilience; no real endpoints	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false src/core/http/__tests__
+Auth policy and App routes	PASS_MOCKED	Dormant HTTP global auth redirect	401/403 terminal, no credential operations, real App composition + AuthProvider regression preserved	Focused Jest: HTTP, app-routing, root-navigation, AuthProvider, bank.service; 133/133 in 7 suites
+Full automated regression	PASS	226/226 in 29 suites	343/343 in 31 suites; exit 0	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false
+TypeScript differential	INHERITED	107 errors	106 inherited, one removed, none added; exit 2	yarn tsc --noEmit --pretty false; compare by path/code/message; repeat untruncated
+Lint	BLOCKED_INHERITED	Missing eslint-plugin-jsx-a11y	Same, exit 2; no rules/deps altered	yarn eslint src
+Architecture scanner	PASS	2832 edges, one missing localization package	2856 edges, same missing package, no new prohibited boundary or runtime cycle	node docs/architecture/phase-3.7/scan-imports.cjs "$OUT"; scanner self-tests 3/3
+Native Fetch URL/abort/redirect/cookie behavior	DEFERRED_BY_OWNER	Installed source only	No runtime verification; native redirect can ignore requested policy and may attach cookies	Validate on approved devices before real endpoint/credentialed use
+Authenticated HTTPS and token ownership/migration	DEFERRED	No active verified REST client or issuer	No credentials, endpoint, protocol, keychain reads/mutations or replay	Future approved REST specification and native/device validation
+Phase 4.3 native regressions	DEFERRED_BY_OWNER	Open from Phase 4.3	Effective key, MMKV restart, native Keychain CRUD and active auth/DB smoke still unrun	Later business-module native testing
+Native build/smoke and production	NOT_RUN	Outside Phase 4.4 scope	No iOS/Android, Pods/SPM, bundle, simulator, device, production API or release	Review PR only; no merge
