@@ -22,23 +22,24 @@ MoneyKeeper is a personal finance mobile application for accounts, transactions,
 
 ## 3. Architecture and Dependency Boundaries
 
-Follow the existing feature-based structure and evolve it incrementally. The following boundaries describe the intended responsibilities, not a mandate to reorganize legacy files in unrelated tasks.
+Use the existing modular structure and keep implementation with its owner.
 
 | Area | Responsibility |
 | --- | --- |
-| `src/features/` | Feature screens, components, hooks, and feature-specific logic |
-| `src/components/` | Reusable UI primitives and shared components |
-| `src/navigation/` | Routes, navigators, typed route parameters, and navigation helpers |
-| `src/services/` | Business orchestration and integration boundaries |
-| `src/database/` | Persistence models, schema, queries, migrations, and data access |
-| `src/libs/` | Reusable technical infrastructure, including the custom keyboard |
+| `src/app/` | App composition, navigation, providers, bootstrap, workflows, consumer contracts, and app-level state |
+| `src/modules/` | Business screens, colocated components and hooks, services, repositories, stores, types, constants, and utilities |
+| `src/core/` | Technical infrastructure including the physical database, Firebase clients, storage, sync, HTTP, notifications, and permissions |
+| `src/ui/` | Reusable presentation components, keyboard and navigation visuals, and UI infrastructure |
 | `src/resources/` | Theme, localization, and shared animation resources |
-| `src/utils/` | General utilities, constants, and shared types where appropriate |
+| `src/assets/` | Static assets and asset registries |
 
+- App may coordinate business modules, Core, and shared UI. Modules may use Core, shared UI, and other modules' narrow public contracts.
+- Modules may use the App Auth context, route types and constants, narrow navigation helpers, and the existing App loading store. Keep concrete providers, bootstrap, App workflows, and runtime navigator composition out of module dependencies.
+- Keep Core independent of App, business modules, and shared UI. Keep shared UI independent of business modules and App implementations.
+- Colocate screen-specific components, hooks, styles, and types with their screen. Put reusable business rules in the owning module's testable functions or services, and persistence details behind established data-access boundaries.
 - Keep screens focused on presentation and orchestration. Do not embed SQL, remote database calls, or financial calculations directly in UI components.
-- Put reusable business rules in testable functions or services, and persistence details behind established data-access boundaries.
-- Keep shared components independent of feature internals. Reuse existing primitives before adding alternatives.
-- Avoid circular dependencies and unnecessary deep imports across features. Use explicit module interfaces when useful.
+- Reuse existing shared primitives. Keep local and remote repositories with their business owner and technical clients in Core.
+- Prefer relative imports within a module, explicit public exports, and type-only imports and exports where appropriate. Avoid circular dependencies, unnecessary deep imports, compatibility shims, and speculative abstractions.
 - Keep platform-specific code isolated where practical. Preserve existing native customizations.
 - Follow nearby file and directory conventions. Introduce consistent naming within new modules without performing repository-wide renames.
 

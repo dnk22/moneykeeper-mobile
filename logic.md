@@ -1,3 +1,5 @@
+> Historical implementation notes. Some paths and terminology predate the current modular architecture. See the [current architecture](docs/architecture/README.md) for ownership and paths.
+
 
 require : 
     Khi chọn type , reset category

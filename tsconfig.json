@@ -13,14 +13,7 @@
       "core/*": ["src/core/*"],
       "ui/*": ["src/ui/*"],
       "assets/*": ["src/assets/*"],
-      "features/*": ["src/features/*"],
-      "navigation/*": ["src/navigation/*"],
-      "resources/*": ["src/resources/*"],
-      "services/*": ["src/services/*"],
-      "share/*": ["src/share/*"],
-      "store/*": ["src/store/*"],
-      "utils/*": ["src/utils/*"],
-      "database/*": ["src/database/*"]
+      "resources/*": ["src/resources/*"]
     },
     "typeRoots": ["./src/core/types", "./node_modules/@types"],
   },

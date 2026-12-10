@@ -1,79 +1,61 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MoneyKeeper
 
-# Getting Started
+MoneyKeeper is a personal finance app for managing accounts and recording expenses, income, transfers, and adjustments. It includes balances, bank and contact pickers, categories, credit-card statement views, debt and lending reports, and a configurable dashboard. WatermelonDB stores financial data locally. Firebase provides authentication and existing Realtime Database operations. The app also retains a local queue for some failed cloud writes.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+The codebase uses business modules and a separate technical Core. Local-first behavior is a product direction. Selective Expo integration, a different SQLite data layer, and custom synchronization are future projects.
 
-## Step 1: Start the Metro Server
+## Stack
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+| Area | Versions |
+| --- | --- |
+| Mobile and tooling | React Native CLI 0.88.1, TypeScript 5.9.3, Yarn 3.6.4 |
+| Navigation and state | React Navigation 7, Zustand 5.1.0, MMKV 4.3.2 |
+| Persistence and cloud | WatermelonDB 0.28.0 with SQLite/JSI, React Native Firebase Auth and Realtime Database 24.0.0 |
 
-To start Metro, run the following command from the _root_ of your React Native project:
+The iOS and Android projects are maintained under version control. See [the current architecture](docs/architecture/README.md) for ownership and dependency rules.
 
-```bash
-# using npm
-npm start
+## Development setup
 
-# OR using Yarn
+Use Node as constrained by `package.json` (`^22.13.0 || ^24.3.0 || >=26.0.0`). Phase 3.7 used Node 22.22.2 and the repository's Yarn 3.6.4. Use the existing Ruby bundle and CocoaPods for iOS. The iOS deployment target is 16.4 and Phase 3.7 verified a simulator Release build using Xcode 27.2. See the [React Native upgrade notes](docs/react-native-0.88-upgrade.md) for native requirements.
+
+```sh
+yarn install --immutable
+bundle install
+yarn pod
 yarn start
 ```
 
-## Step 2: Start your Application
+Use project-approved Firebase development configuration and retain the native app identity. The JavaScript configuration references `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`, and `FIREBASE_MEASUREMENT_ID`. Storage configuration references `MMKV_ENCRYPTION_KEY`. The detached HTTP client references `NEXT_PUBLIC_API_URL`. Keep local values in the approved environment setup. Preserve the existing key material for any data container being tested across versions.
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+| Task | Command |
+| --- | --- |
+| Start Metro | `yarn start` |
+| Run iOS with Xcode and the configured iPhone 17 Pro simulator | `yarn ios` |
+| Run Android with the Android SDK and a connected device or emulator | `yarn android` (outside Phase 3 validation) |
+| TypeScript | `yarn tsc --noEmit --pretty false` |
+| Jest | `TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false` |
+| ESLint | `yarn eslint src` |
+| Dependency audit | `node docs/architecture/phase-3.7/scan-imports.cjs "$OUT"` after creating a temporary output directory |
 
-### For Android
+TypeScript currently reports 156 inherited diagnostics. ESLint is blocked by missing `eslint-plugin-jsx-a11y` under the existing configuration. See [Phase 3.7 results](docs/architecture/phase-3.7/report.md) for checks, native limitations and pending acceptance.
 
-```bash
-# using npm
-npm run android
+Build the production JavaScript bundle outside the repository.
 
-# OR using Yarn
-yarn android
+```sh
+QA=$(mktemp -d)
+mkdir -p "$QA/assets"
+yarn react-native bundle --platform ios --dev false --entry-file index.js \
+  --unstable-transform-profile hermes-stable --max-workers 2 \
+  --bundle-output "$QA/main.jsbundle" --assets-dest "$QA/assets"
 ```
 
-### For iOS
+## Architecture and workflow
 
-```bash
-# using npm
-npm run ios
+- `src/app` composes providers, navigation, bootstrap, workflows, contracts and app state.
+- `src/modules` owns business screens, services, repositories and module state.
+- `src/core` owns technical infrastructure. `src/ui` owns reusable presentation.
+- `src/resources` supplies themes, localization and animation. `src/assets` holds static resources.
 
-# OR using Yarn
-yarn ios
-```
+Use the six aliases `app/*`, `modules/*`, `core/*`, `ui/*`, `resources/*`, and `assets/*`. Modules can use Core, shared UI, and approved App consumer contracts. Core and shared UI stay independent of business modules and App orchestration.
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
-
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+`dev` is the development integration branch and `main` is the release branch. Follow [AGENTS.md](AGENTS.md) and the [migration history](docs/architecture/README.md). Use disposable simulator containers and authorized synthetic accounts. Protect database files, encryption material, pending sync records and real financial data during testing.

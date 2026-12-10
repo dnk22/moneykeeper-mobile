@@ -1,0 +1,9 @@
+source	destination	action	symbols	evidence
+src/utils/constants/index.ts	—	REMOVED_VERIFIED_UNUSED	CREATE_MODE | legacy empty BASE_URL	No tracked consumers. TypeScript checker finds each legacy binding only at its declaration. The Core HTTP BASE_URL is a separate symbol.
+tsconfig.json	tsconfig.json	REMOVE_ALIASES	features/* | navigation/* | services/* | share/* | store/* | database/* | utils/*	No active alias or relative path references in either snapshot. Other compiler options are byte-identical.
+babel.config.js	babel.config.js	REMOVE_ALIAS_CONFIGURATION	Unused literal slash-star alias and commented legacy examples	Installed resolver treats slash-star as a literal match. AST inventories have no such reference. The real entry bundles byte-identically before and after.
+README.md	README.md	DOCUMENT_CURRENT_PROJECT	Architecture | stack | commands | verification	Replace generic template with current project and verified limitations.
+AGENTS.md	AGENTS.md	UPDATE_ARCHITECTURE_RULES	Section 3 only	Phase-specific instruction authorizes the architecture rule update. Other sections remain byte-identical.
+logic.md	logic.md	MARK_HISTORICAL	Implementation terminology	Add one historical notice. Original body remains byte-identical.
+—	docs/architecture/README.md	DOCUMENT_ARCHITECTURE	Current ownership and boundaries	Current tree and phase evidence.
+—	docs/architecture/phase-3.7/	ADD_AUDIT_EVIDENCE	Import scanner and verification | mapping | inventories | diagnostic delta | debt | report	Phase 3.0–3.6 artifacts remain byte-identical.
