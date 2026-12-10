@@ -7,7 +7,7 @@ MoneyKeeper is a personal finance mobile application for accounts, transactions,
 - Treat offline-first, local-first operation as a product direction; do not assume unfinished legacy flows already satisfy it.
 - Read the relevant implementation and existing documentation before changing behavior. Use `package.json`, `yarn.lock`, and native configuration as the source of truth for installed versions and build settings.
 - React Native, TypeScript, React Navigation, StyleSheet, Yarn, and manually maintained iOS and Android projects are the established foundation. Preserve existing integrations unless the task authorizes changes.
-- Prioritize incremental infrastructure and business-module refactoring before framework migration. Expo integration (including any previously discussed SDK target) and replacing WatermelonDB with another SQLite-based data layer are deferred until separately authorized. Custom cloud synchronization remains a separate future initiative. Do not describe these directions as implemented features.
+- Prioritize incremental infrastructure and business-module refactoring before framework migration. Expo integration (including any previously discussed SDK target) remains deferred. Phase 4.2 explicitly authorizes the scoped WatermelonDB replacement with OP-SQLite and Drizzle; see [Phase 4.2 specification](docs/architecture/phase-4.2/spec.md). Custom cloud synchronization remains a separate future initiative. Do not describe these directions as implemented features.
 - Do not initiate a framework, database, authentication, or cloud migration merely because a target architecture is documented here.
 - Preserve platform compatibility. Treat iOS and Android differences explicitly; do not claim support for an untested platform.
 
@@ -80,7 +80,7 @@ Use the existing modular structure and keep implementation with its owner.
 
 ### State management (Zustand)
 
-- Keep transient component/form state local, domain state in its owning module, and application/session orchestration in the established App boundaries. Use WatermelonDB repositories for authoritative financial data, not a second persisted copy of financial records or computed totals in Zustand.
+- Keep transient component/form state local, domain state in its owning module, and application/session orchestration in the established App boundaries. Use local database repositories for authoritative financial data, not a second persisted copy of financial records or computed totals in Zustand.
 - Use narrowly scoped, typed stores and actions. For new stores prefer `<domain>.store.ts` and `use<Domain>Store`. Subscribe to the smallest needed state with selectors; derive values instead of duplicating them, and use stable or shallow-compared selectors when returning composite values. Avoid new global stores or broad subscriptions without a justified shared need.
 - Keep state updates immutable and store actions focused. Do not hide database writes, network calls, navigation or cross-domain orchestration in selectors or persistence/hydration callbacks. Route business operations through the owning service, repository or App workflow.
 - Use the existing MMKV storage adapter, explicit persisted allowlists, versioned contracts, validated hydration and safe defaults for persisted Zustand state. Do not persist transient loading flags, refresh counters, credentials, tokens or raw PINs. Never change existing storage keys, encryption, persisted payloads, versions or migrations without an approved data-preservation plan.
@@ -103,6 +103,8 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 ## 7. Database and Synchronization Safety
 
 - Preserve the current database and cloud contracts unless migration or synchronization changes are explicitly in scope.
+- Phase 4.2 replaces local persistence with SQLite, OP-SQLite and Drizzle ORM/Kit under the [approved specification](docs/architecture/phase-4.2/spec.md). Keep native driver APIs in Database Core; allow typed Drizzle queries/schema only in persistence owners and necessary App bootstrap boundaries. Return plain domain-compatible records to business/UI consumers. Keep module-owned local and remote repositories, existing sync and refresh behavior, and financial semantics. No generic ORM wrapper, reactive layer or custom sync in this phase.
+- For this development-only replacement, the owner waives legacy WatermelonDB data transfer, not future schema migrations or data safety. Create a distinct new DB, preserve old files, never reset cloud data or global persisted state, and verify UID ownership/readiness against the new file rather than trusting stale readiness markers. Review versioned Drizzle migrations, use one authoritative history and fail closed on migration failure. Do not extend this waiver to real user data or production upgrades.
 - Never reset, drop, or destructively recreate user databases as a shortcut to fix schema or build errors. Use isolated disposable fixtures for destructive test operations.
 - Schema changes require an explicit versioned migration, a data preservation strategy, and migration verification. Preserve record identifiers and relationships unless an approved migration maps them safely.
 - Use parameterized queries where supported. Avoid unsafe interpolation of untrusted values.
@@ -142,7 +144,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - Keep native patches reproducible and version-controlled using the repository's patch mechanism. Never rely on untracked edits to `node_modules`.
 - Do not disable JSI, Hermes, or other important runtime capabilities as a silent workaround. Disclose the trade-off and obtain approval when the change is material.
 - Do not routinely delete `Podfile.lock` or other lockfiles. Distinguish normal builds from deliberate dependency resolution.
-- Validate both supported native platforms when changing native code. If local tooling is unavailable, explicitly report which builds remain unverified.
+- Validate both supported native platforms when changing native code unless the owner explicitly narrows the current phase. Phase 4.2 native scope is iOS only; Android native integration and validation are deferred, and shared dependency changes may affect Android. Report all unverified platforms and remaining gates; do not claim cross-platform support.
 
 ## 11. Testing and Validation
 
