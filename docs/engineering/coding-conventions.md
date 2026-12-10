@@ -105,7 +105,8 @@ These are descriptions of existing contracts, not a new design for the session o
 - Do not infer financial correctness from parity alone. Capture existing behavior as characterization evidence; test separately against approved business invariants. Never combine currencies without an approved conversion rule.
 - Work one domain or approved cross-domain workflow at a time. Before modifying semantics, document current behavior, intended behavior, affected callers, persistence/sync consequences, edge cases and acceptance criteria. Get approval for ambiguous business rules.
 - Record pre-existing defects with severity, source/evidence, potential impact, affected scope and owner decision. Existing defects may be deferred to their owning module refactor; a new regression is not automatically deferrable. Deferral does not remove compatibility, financial safety or release blockers.
-- WatermelonDB remains the active data layer. The SQLite replacement is deferred. Expo integration and custom sync are separate tasks; no dependency, framework or cloud migration is implicit in these conventions.
+- WatermelonDB remains the active data layer. Both the SQLite replacement and Expo integration are deferred while infrastructure and business modules are refactored incrementally. Custom sync is a separate initiative; no dependency, framework or cloud migration is implicit in these conventions.
+- Prefer functional technical adapters with named exports when refactoring Core. Follow the technical-error/user-feedback separation in [AGENTS.md](../../AGENTS.md); keep provider-specific error contracts and migrate only the scoped infrastructure and required consumers.
 
 ## 7. Review, testing and agent handoff
 

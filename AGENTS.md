@@ -7,7 +7,7 @@ MoneyKeeper is a personal finance mobile application for accounts, transactions,
 - Treat offline-first, local-first operation as a product direction; do not assume unfinished legacy flows already satisfy it.
 - Read the relevant implementation and existing documentation before changing behavior. Use `package.json`, `yarn.lock`, and native configuration as the source of truth for installed versions and build settings.
 - React Native, TypeScript, React Navigation, StyleSheet, Yarn, and manually maintained iOS and Android projects are the established foundation. Preserve existing integrations unless the task authorizes changes.
-- Approved future directions include selective Expo SDK 58 integration and a custom cloud synchronization engine. Replacing WatermelonDB with a SQLite-based data layer is deferred until separately authorized. These are separate migrations, not descriptions of features already implemented.
+- Prioritize incremental infrastructure and business-module refactoring before framework migration. Expo integration (including any previously discussed SDK target) and replacing WatermelonDB with another SQLite-based data layer are deferred until separately authorized. Custom cloud synchronization remains a separate future initiative. Do not describe these directions as implemented features.
 - Do not initiate a framework, database, authentication, or cloud migration merely because a target architecture is documented here.
 - Preserve platform compatibility. Treat iOS and Android differences explicitly; do not claim support for an untested platform.
 
@@ -40,6 +40,7 @@ Use the existing modular structure and keep implementation with its owner.
 - Colocate screen-specific components, hooks, styles, and types with their screen. Put reusable business rules in the owning module's testable functions or services, and persistence details behind established data-access boundaries.
 - Keep screens focused on presentation and orchestration. Do not embed SQL, remote database calls, or financial calculations directly in UI components.
 - Reuse existing shared primitives. Keep local and remote repositories with their business owner and technical clients in Core.
+- For new and refactored infrastructure, prefer focused functions, named exports and lightweight adapters. Use classes or factories only when they solve an actual lifecycle, isolation or testability requirement; do not introduce singleton service classes merely to wrap a module-level SDK instance. Keep provider SDK operations inside their infrastructure boundary. Do not move business rules, recovery or UI effects into technical adapters.
 - Prefer relative imports within a module, explicit public exports, and type-only imports and exports where appropriate. Avoid circular dependencies, unnecessary deep imports, compatibility shims, and speculative abstractions.
 - Keep platform-specific code isolated where practical. Preserve existing native customizations.
 - Follow nearby file and directory conventions. Introduce consistent naming within new modules without performing repository-wide renames.
@@ -55,6 +56,15 @@ Use the existing modular structure and keep implementation with its owner.
 - Keep functions focused, name intermediate values clearly, and avoid unnecessary classes, generic abstractions, or wrapper layers.
 - Remove obsolete imports and temporary debugging code introduced by the task. Avoid unrelated formatting churn.
 - Follow [Coding Conventions](docs/engineering/coding-conventions.md) for new or materially changed code. Preserve existing public names, serialized values, file identities and contracts unless their change is explicitly in scope. Use the checked-in Prettier and TypeScript configuration; documented conventions do not imply that all legacy code already complies or that lint is operational.
+
+### Error handling and user-facing feedback
+
+- Separate technical errors from user-facing outcomes. For new/refactored infrastructure clients, return data (or void) on success and reject with a scoped technical error on failure; use null for genuinely absent data, not failed reads. Preserve existing consumer contracts at their boundaries during incremental migration.
+- Prefer `unknown` with narrowing when normalizing exceptions. Preserve actionable error codes, operation context and original cause where supported; avoid redundant wrapping. Technical errors belong to their infrastructure owner (Firebase, local database, HTTP, storage or sync). Do not introduce a common base error, global result type or cross-service error system before its need and scope are approved.
+- Never expose raw SDK messages, exception details, internal paths, stack traces or diagnostic causes through user-facing feedback in development or production. Map failures to concise, localized, context-appropriate messages at the business/application boundary; give actionable validation feedback without revealing internals. Maintain safe fallbacks for unknown errors.
+- Keep technical diagnostics available in controlled development logs/debuggers with sensitive data removed. Do not log raw errors, credentials, identity identifiers, database paths containing private identifiers or financial payloads. Do not add production logging/monitoring or enable verbose diagnostics without an approved privacy-safe design.
+- Infrastructure must not show toasts/alerts, navigate, sign out as error recovery, or decide business recovery or retry policies. Let the owning business service or workflow classify outcomes. Distinguish local commit, remote acknowledgment and pending synchronization; never report an unverified operation as successful or instruct blind retry of a potentially committed financial write.
+- Apply these principles incrementally to the module being refactored and necessary consumers. Do not rewrite unrelated error contracts or conceal errors to make feedback simpler.
 
 ## 5. Components, Hooks, and Native UI
 
@@ -126,7 +136,8 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - Verify the installed and target versions, peer dependencies, upstream compatibility guidance, and breaking changes before upgrades. Prefer supported stable releases and reproducible version resolution.
 - Do not perform blanket dependency upgrades. Add libraries only when justified and existing functionality cannot reasonably meet the need.
 - Preserve the React Native CLI and local native build workflow using Xcode, CocoaPods, and Gradle. Keep `ios/` and `android/` under manual version control.
-- Expo Modules may be integrated only in an explicitly scoped task. Do not run Expo Prebuild or regenerate native projects. Do not introduce Expo Router, Expo Go, or cloud-build requirements without approval.
+- Expo integration is deferred while the project is refactored phase by phase. Retain React Native CLI and manually managed native projects. Do not run Expo Prebuild or regenerate native projects, introduce Expo Router/Expo Go/cloud-build requirements, or change React Native solely to accommodate an unrelated upgrade without approval.
+- Firebase modernization must use supported modular SDK functions, not namespaced or compat API calls. Do not suppress deprecation warnings to claim migration success. Verify the same supported stable version for all installed RNFirebase packages, their actual published exports and native requirements, and reproducible lockfiles. Preserve the approved Firebase project, app identity, UID-scoped access, server authorization and existing wire contracts. Use native-first default-app initialization only after configuration has been verified for each platform; keep authentication and database instances tied to the same app. Do not silently create secondary apps or switch projects. Keep Firebase persistence policy unchanged unless separately approved.
 - Follow the official native template and integration documentation for the exact target version. Preserve app identifiers, native lifecycle integrations, permissions, entitlements, and existing user data paths.
 - Keep native patches reproducible and version-controlled using the repository's patch mechanism. Never rely on untracked edits to `node_modules`.
 - Do not disable JSI, Hermes, or other important runtime capabilities as a silent workaround. Disclose the trade-off and obtain approval when the change is material.
@@ -143,7 +154,7 @@ Financial correctness takes precedence over convenience, cosmetic improvements, 
 - For database changes, verify migration, persistence after restart, and atomicity. For synchronization changes, cover offline failures, retries, duplicate prevention, and reconciliation.
 - For native changes, run applicable iOS and Android debug/release builds and runtime smoke tests. Compilation alone does not prove database or native module runtime compatibility.
 - Do not claim a check passed unless it was executed successfully. Report blocked, skipped, failed, and unverified checks with reasons and concrete reproduction commands where possible.
-- Do not declare a migration ready to merge when a required compatibility or data-integrity gate remains unresolved.
+- Do not declare a migration ready to merge when a required compatibility or data-integrity gate remains unresolved. An explicit owner decision to close or defer a previous phase is not a test pass or production approval: retain historical evidence, outstanding gates and severity, and establish a new scoped baseline for the next task.
 
 ## 12. Agent Workflow and Skills
 
