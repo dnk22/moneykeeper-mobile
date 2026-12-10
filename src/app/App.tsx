@@ -5,12 +5,8 @@ import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-c
 import { AuthProvider } from './providers/AuthProvider';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { CustomKeyboardProvider } from 'ui/keyboard/CustomKeyboardProvider';
-import { setAuthFailureHandler } from 'core/http/auth-failure';
-import { ROUTES } from './navigation/constants/routes';
-import navigation from './navigation/helpers/navigate';
 
 LogBox.ignoreAllLogs();
-setAuthFailureHandler(() => navigation.navigate(ROUTES.AUTH));
 
 const App = () => {
   return (

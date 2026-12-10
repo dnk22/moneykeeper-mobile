@@ -25,7 +25,7 @@ yarn pod
 yarn start
 ```
 
-Use project-approved Firebase development configuration and retain the native app identity. The JavaScript configuration references `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`, and `FIREBASE_MEASUREMENT_ID`. Storage configuration references `MMKV_ENCRYPTION_KEY`. The detached HTTP client references `NEXT_PUBLIC_API_URL`. Keep local values in the approved environment setup. Preserve the existing key material for any data container being tested across versions.
+Use project-approved Firebase development configuration and retain the native app identity. The JavaScript configuration references `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`, and `FIREBASE_MEASUREMENT_ID`. Storage configuration references `MMKV_ENCRYPTION_KEY`. The Fetch client requires an explicit HTTPS base URL; no REST backend is configured. Keep local values in the approved environment setup. Preserve the existing key material for any data container being tested across versions.
 
 | Task | Command |
 | --- | --- |
