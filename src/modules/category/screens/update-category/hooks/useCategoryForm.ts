@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { TransactionCategoryParamProps } from 'navigation/types';
+import type { TransactionCategoryParamProps } from 'app/navigation/types';
 import { useForm, useWatch } from 'react-hook-form';
 import { TTransactionsCategory } from '../../../types/category.types';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { CategoriesModel } from 'core/database/models';
 import { deleteCategoryById, updateTransactionCategory } from '../../../services/category.service';
 import { categoriesLocalQuery } from '../../../repositories/local/category.repository';

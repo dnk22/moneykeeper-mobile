@@ -1,11 +1,11 @@
 import { FB_PATH } from 'core/firebase/config';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 import { getInitialBanks } from './bank.repository';
 
 jest.mock('core/firebase/config', () => ({
   FB_PATH: { DEFAULT_DATA_BANKS: 'default-banks', BANKS: 'banks' },
 }));
-jest.mock('services/firebase/services/database', () => ({
+jest.mock('core/firebase/database-client', () => ({
   databaseService: { getDefaultPath: jest.fn(), get: jest.fn() },
 }));
 

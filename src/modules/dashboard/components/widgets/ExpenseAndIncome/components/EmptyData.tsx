@@ -3,7 +3,7 @@ import RNText from 'ui/components/Text';
 import { AddSquare } from 'iconsax-react-native';
 import PressableHaptic from 'ui/components/PressableHaptic';
 import { useNavigation } from '@react-navigation/native';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { styles } from '../styles';
 
 export default function EmptyData({ colors }: { colors: any }) {

@@ -1,5 +1,5 @@
 import type { SvgIconName } from 'ui/components/SvgIcon';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 interface ISettingsRouteItem {
   link: string;

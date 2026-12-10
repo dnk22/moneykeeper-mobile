@@ -1,5 +1,5 @@
-import { useAuthStore } from 'features/Auth/store/auth.store';
-import { fireBaseAuthService } from 'services/firebase/services/auth';
+import { useAuthStore } from 'modules/auth/store';
+import { firebaseAuthClient } from 'core/firebase/auth-client';
 import { FB_PATH } from 'core/firebase/config';
 import { appSettingsFb } from '../repositories/remote/settings.repository';
 import { useSettingsStore } from '../store/settings.store';
@@ -9,7 +9,7 @@ export async function updateCategoriesConfig(categories: Partial<TSettings['cate
   const session = useAuthStore.getState();
   if (
     session.status !== 'authenticated' ||
-    session.userId !== fireBaseAuthService.getCurrentUser()?.uid
+    session.userId !== firebaseAuthClient.getCurrentUser()?.uid
   ) {
     throw new Error('An active session is required to update category settings.');
   }
@@ -20,7 +20,7 @@ export async function updateCategoriesConfig(categories: Partial<TSettings['cate
   if (result instanceof Error) throw result;
   if (
     session === useAuthStore.getState() &&
-    session.userId === fireBaseAuthService.getCurrentUser()?.uid
+    session.userId === firebaseAuthClient.getCurrentUser()?.uid
   ) {
     useSettingsStore.getState().updateSettings({ categories });
   }

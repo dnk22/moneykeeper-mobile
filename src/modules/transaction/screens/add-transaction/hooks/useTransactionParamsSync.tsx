@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { TransactionParamList } from 'navigation/types';
+import type { TransactionParamList } from 'app/navigation/types';
 
 interface Props {
   params: Partial<TransactionParamList['ADD_TRANSACTION']>;

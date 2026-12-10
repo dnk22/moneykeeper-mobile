@@ -1,4 +1,4 @@
-import { useAuthStore } from 'features/Auth/store/auth.store';
+import { useAuthStore } from 'modules/auth/store';
 import { useFinancialStatementStore } from '../../store/financial-statement.store';
 import { useCallback } from 'react';
 import type { AccountScreenActions } from 'modules/account/types';

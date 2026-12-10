@@ -2,13 +2,13 @@ import { useContext } from 'react';
 import { View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import PressableHaptic from 'ui/components/PressableHaptic';
 import RNText from 'ui/components/Text';
 import { useCustomTheme } from 'resources/theme';
 import { formatNumber } from 'core/utils/math';
-import { AccountParamListProps } from 'navigation/types';
+import type { AccountParamListProps } from 'app/navigation/types';
 import { ACCOUNT_CATEGORY_ID } from '../../../../constants/account.constants';
 import { AccountContext } from '../../context';
 import type { TAccount } from '../../../../types/account.types';

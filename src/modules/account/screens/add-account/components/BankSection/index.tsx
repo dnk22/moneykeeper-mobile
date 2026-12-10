@@ -3,7 +3,7 @@ import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/
 import InputSelection from 'ui/components/InputSelection';
 import { ACCOUNT_CATEGORY_ID, getAccountTypeById } from '../../../../constants/account.constants';
 import { BANK_TYPE } from 'modules/bank/constants';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { fetchBankList } from 'modules/bank/services';
 import { TBank } from 'modules/bank/types';

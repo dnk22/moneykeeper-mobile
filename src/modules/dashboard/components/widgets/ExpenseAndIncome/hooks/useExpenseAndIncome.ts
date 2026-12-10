@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 import { useNavigation } from '@react-navigation/native';
 import { getExpenseIncomeInRangeDate } from 'modules/report/repositories/local';

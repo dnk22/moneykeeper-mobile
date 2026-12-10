@@ -1,8 +1,8 @@
 import { useCategoryStore } from 'modules/category/store';
 import { useEffect } from 'react';
-import { TransactionParamListProps } from 'navigation/types';
+import type { TransactionParamListProps } from 'app/navigation/types';
 import type { TTransactionType } from '../../../types/transaction.types';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { TRANSACTION_TYPE } from '../../../constants/transaction.constants';
 import { getKeyByValue } from 'core/utils/algorithm';

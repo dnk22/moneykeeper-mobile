@@ -2,7 +2,7 @@
 import type { TAccount } from '../../types/account.types';
 import { FB_PATH } from 'core/firebase/config';
 import { FirebaseResponse } from 'core/firebase/types';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 import { convertDataToFb } from 'core/firebase/payload';
 
 export class Accounts {

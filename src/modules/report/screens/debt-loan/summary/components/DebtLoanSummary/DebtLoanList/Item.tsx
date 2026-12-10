@@ -3,12 +3,12 @@ import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import RNText from 'ui/components/Text';
 
-import { ReportParamListProps } from 'navigation/types';
+import type { ReportParamListProps } from 'app/navigation/types';
 import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import { TRANSACTION_CATEGORY_TYPE, TRANSACTION_LEND_BORROW_NAME } from 'modules/category/constants';
 import { formatNumber } from 'core/utils/math';
 import type { DebtLoanTypes } from '../../../../../../types/debt-loan.types';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
 import { MenuAction, MenuView, NativeActionEvent } from '@react-native-menu/menu';

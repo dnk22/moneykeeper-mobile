@@ -3,7 +3,7 @@ import { VIEW_EXPENSE_INCOME_REPORT_BY } from '../../constants/report.constants'
 import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import Summary from './components/Summary';
 import SummaryNow from './components/SummaryNow';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 const ExpenseIncomeReportStack = createMaterialTopTabNavigator<any>();
 

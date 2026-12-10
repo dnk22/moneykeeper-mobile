@@ -10,7 +10,7 @@ import { getCurrentBalanceAllAccount, queryGetAllBalance } from 'modules/report/
 import { formatNumber } from 'core/utils/math';
 import { ArrowRight2, NotificationBing, Repeat } from 'iconsax-react-native';
 import { styles } from './styles';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { notifeeService } from 'core/notifications/notifee.service';
 
 function FinancialStatement() {

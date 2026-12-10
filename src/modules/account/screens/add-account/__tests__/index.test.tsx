@@ -5,7 +5,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { ACCOUNT_CATEGORY_ID } from '../../../constants/account.constants';
 import AddAccount from '../AddAccountScreen';
 
-import { useAppStore } from 'store/app.store';
+import { useAppStore } from 'app/store/app.store';
 const mockDeleteAccount = jest.fn(async () => {});
 const mockNavigation = {
   goBack: jest.fn(),

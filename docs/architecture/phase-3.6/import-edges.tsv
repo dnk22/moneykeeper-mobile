@@ -1,0 +1,240 @@
+source	line	syntax	mode	specifier	tracked_ios_target	typescript_target	resolution	bindings	scope	note
+index.js	7	import	runtime	./src/app/App	src/app/App.tsx	src/app/App.tsx	local	default	production	—
+src/app/App.tsx	3	import	runtime	./navigation	src/app/navigation/index.tsx	src/app/navigation/index.tsx	local	default	production	—
+src/app/App.tsx	5	import	runtime	./providers/AuthProvider	src/app/providers/AuthProvider.tsx	src/app/providers/AuthProvider.tsx	local	AuthProvider	production	—
+src/app/App.tsx	7	import	runtime	ui/keyboard/CustomKeyboardProvider	src/ui/keyboard/CustomKeyboardProvider.tsx	src/ui/keyboard/CustomKeyboardProvider.tsx	local	CustomKeyboardProvider	production	—
+src/app/App.tsx	8	import	runtime	core/http/auth-failure	src/core/http/auth-failure.ts	src/core/http/auth-failure.ts	local	setAuthFailureHandler	production	—
+src/app/App.tsx	9	import	runtime	./navigation/constants/routes	src/app/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts	local	ROUTES	production	—
+src/app/App.tsx	10	import	runtime	./navigation/helpers/navigate	src/app/navigation/helpers/navigate.ts	src/app/navigation/helpers/navigate.ts	local	default	production	—
+src/app/bootstrap/firebase-data-source.ts	1	import	runtime	modules/bank/repositories/remote	src/modules/bank/repositories/remote/index.ts	src/modules/bank/repositories/remote/index.ts	local	getInitialBanks	production	—
+src/app/bootstrap/firebase-data-source.ts	2	import	runtime	core/firebase/read-session-data	src/core/firebase/read-session-data.ts	src/core/firebase/read-session-data.ts	local	readSessionData	production	—
+src/app/bootstrap/firebase-data-source.ts	3	import	type-explicit	modules/account/types	src/modules/account/types/index.ts	src/modules/account/types/index.ts	local	TAccount	production	—
+src/app/bootstrap/firebase-data-source.ts	4	import	type-explicit	modules/transaction/types	src/modules/transaction/types/index.ts	src/modules/transaction/types/index.ts	local	TTransactions	production	—
+src/app/bootstrap/firebase-data-source.ts	5	import	type-explicit	modules/bank/types	src/modules/bank/types/index.ts	src/modules/bank/types/index.ts	local	TBank	production	—
+src/app/bootstrap/firebase-data-source.ts	6	import	type-explicit	modules/category/types	src/modules/category/types/index.ts	src/modules/category/types/index.ts	local	TTransactionsCategory	production	—
+src/app/bootstrap/firebase-data-source.ts	7	import	type-explicit	./initialization.types	src/app/bootstrap/initialization.types.ts	src/app/bootstrap/initialization.types.ts	local	InitializerDataSource	production	—
+src/app/bootstrap/firebase-data-source.ts	8	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/app/bootstrap/firebase-data-source.ts	9	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/app/bootstrap/firebase-data-source.ts	10	import	type-explicit	modules/settings/types	src/modules/settings/types/index.ts	src/modules/settings/types/index.ts	local	TSettings	production	—
+src/app/bootstrap/firebase-data-source.ts	11	import	runtime	modules/settings/constants/settings.defaults	src/modules/settings/constants/settings.defaults.ts	src/modules/settings/constants/settings.defaults.ts	local	default	production	—
+src/app/bootstrap/index.ts	1	import	runtime	./initializer	src/app/bootstrap/initializer.ts	src/app/bootstrap/initializer.ts	local	Initializer	production	—
+src/app/bootstrap/index.ts	2	import	type-explicit	./initialization.types	src/app/bootstrap/initialization.types.ts	src/app/bootstrap/initialization.types.ts	local	InitializerDataSource	production	—
+src/app/bootstrap/initialization.types.ts	1	import	type-explicit	modules/account/types	src/modules/account/types/index.ts	src/modules/account/types/index.ts	local	TAccount	production	—
+src/app/bootstrap/initialization.types.ts	2	import	type-explicit	modules/transaction/types	src/modules/transaction/types/index.ts	src/modules/transaction/types/index.ts	local	TTransactions	production	—
+src/app/bootstrap/initialization.types.ts	3	import	type-explicit	modules/bank/types	src/modules/bank/types/index.ts	src/modules/bank/types/index.ts	local	TBank	production	—
+src/app/bootstrap/initialization.types.ts	4	import	type-explicit	modules/category/types	src/modules/category/types/index.ts	src/modules/category/types/index.ts	local	TTransactionsCategory	production	—
+src/app/bootstrap/initialization.types.ts	5	import	type-explicit	modules/settings/types	src/modules/settings/types/index.ts	src/modules/settings/types/index.ts	local	TSettings	production	—
+src/app/bootstrap/initialize-app-data.ts	2	import	runtime	core/database/index	src/core/database/index.ts	src/core/database/index.ts	local	database	production	—
+src/app/bootstrap/initialize-app-data.ts	3	import	runtime	core/database/constants	src/core/database/constants.ts	src/core/database/constants.ts	local	ACCOUNTS | BALANCE | BANKS | CONTACT | SYNC_QUEUE | TRANSACTION_CATEGORY | TRANSACTIONS	production	—
+src/app/bootstrap/initialize-app-data.ts	4	import	runtime	modules/category/repositories/local	src/modules/category/repositories/local/index.ts	src/modules/category/repositories/local/index.ts	local	categoriesLocalQuery	production	—
+src/app/bootstrap/initialize-app-data.ts	5	import	runtime	modules/settings/store	src/modules/settings/store/index.ts	src/modules/settings/store/index.ts	local	useSettingsStore	production	—
+src/app/bootstrap/initialize-app-data.ts	6	import	runtime	modules/settings/utils	src/modules/settings/utils/index.ts	src/modules/settings/utils/index.ts	local	mergeSettings | withoutPin	production	—
+src/app/bootstrap/initialize-app-data.ts	7	import	runtime	modules/category/store	src/modules/category/store/index.ts	src/modules/category/store/index.ts	local	useCategoryStore	production	—
+src/app/bootstrap/initialize-app-data.ts	8	import	runtime	modules/category/constants	src/modules/category/constants/index.ts	src/modules/category/constants/index.ts	local	TRANSACTION_LEND_BORROW_NAME	production	—
+src/app/bootstrap/initialize-app-data.ts	9	import	runtime	./firebase-data-source	src/app/bootstrap/firebase-data-source.ts	src/app/bootstrap/firebase-data-source.ts	local	FirebaseDataSource	production	—
+src/app/bootstrap/initialize-app-data.ts	10	import	runtime	./index	src/app/bootstrap/index.ts	src/app/bootstrap/index.ts	local	default	production	—
+src/app/bootstrap/initialize-app-data.ts	11	import	runtime	./initialization-stage	src/app/bootstrap/initialization-stage.ts	src/app/bootstrap/initialization-stage.ts	local	withInitializationStage	production	—
+src/app/bootstrap/initializer.ts	1	import	type-explicit	./initialization.types	src/app/bootstrap/initialization.types.ts	src/app/bootstrap/initialization.types.ts	local	TInitializer | InitializerOptions | InitializerDataSource	production	—
+src/app/bootstrap/initializer.ts	2	import	runtime	core/database/constants	src/core/database/constants.ts	src/core/database/constants.ts	local	ACCOUNTS | BANKS | TRANSACTION_CATEGORY | TRANSACTIONS	production	—
+src/app/bootstrap/initializer.ts	3	import	runtime	core/database/index	src/core/database/index.ts	src/core/database/index.ts	local	database	production	—
+src/app/bootstrap/initializer.ts	4	import	type-or-unused-elided	core/database/models	src/core/database/models/index.ts	src/core/database/models/index.ts	local	AccountModel | BankModel | TransactionModel | CategoriesModel	production	—
+src/app/bootstrap/initializer.ts	5	import	runtime	modules/balance/repositories/local	src/modules/balance/repositories/local/index.ts	src/modules/balance/repositories/local/index.ts	local	balanceLocalQuery	production	—
+src/app/bootstrap/initializer.ts	6	import	type-explicit	modules/account/types	src/modules/account/types/index.ts	src/modules/account/types/index.ts	local	TAccount	production	—
+src/app/bootstrap/initializer.ts	7	import	type-explicit	modules/transaction/types	src/modules/transaction/types/index.ts	src/modules/transaction/types/index.ts	local	TTransactions	production	—
+src/app/bootstrap/initializer.ts	10	import	runtime	./initialization-stage	src/app/bootstrap/initialization-stage.ts	src/app/bootstrap/initialization-stage.ts	local	withInitializationStage	production	—
+src/app/components/AppLoading/index.tsx	1	import	runtime	app/store/app.store	src/app/store/app.store.ts	src/app/store/app.store.ts	local	useAppStore	production	—
+src/app/components/AppLoading/index.tsx	2	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/app/contracts/auth-context.ts	3	import	type-explicit	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseResponse	production	—
+src/app/contracts/auth-context.ts	4	import	type-explicit	modules/auth/types/auth.types	src/modules/auth/types/auth.types.ts	src/modules/auth/types/auth.types.ts	local	TLogin | TRegister	production	—
+src/app/navigation/index.tsx	2	import	runtime	modules/settings/store	src/modules/settings/store/index.ts	src/modules/settings/store/index.ts	local	useSettingsStore	production	—
+src/app/navigation/index.tsx	5	import	runtime	../components/BlurScreen	src/app/components/BlurScreen/index.tsx	src/app/components/BlurScreen/index.tsx	local	default	production	—
+src/app/navigation/index.tsx	6	import	runtime	../components/AppLoading	src/app/components/AppLoading/index.tsx	src/app/components/AppLoading/index.tsx	local	default	production	—
+src/app/navigation/index.tsx	7	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useAppTheme	production	—
+src/app/navigation/index.tsx	8	import	type-explicit	app/navigation/types	src/app/navigation/types/index.ts	src/app/navigation/types/index.ts	local	RootStackParamList	production	—
+src/app/navigation/index.tsx	9	import	runtime	app/navigation/constants/routes	src/app/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts	local	ROUTES	production	—
+src/app/navigation/index.tsx	10	import	runtime	app/navigation/helpers/navigate	src/app/navigation/helpers/navigate.ts	src/app/navigation/helpers/navigate.ts	local	default	production	—
+src/app/navigation/index.tsx	11	import	runtime	./tabs/MainBottomTabs	src/app/navigation/tabs/MainBottomTabs.tsx	src/app/navigation/tabs/MainBottomTabs.tsx	local	default	production	—
+src/app/navigation/index.tsx	12	import	runtime	./stacks/AuthStack	src/app/navigation/stacks/AuthStack.tsx	src/app/navigation/stacks/AuthStack.tsx	local	default	production	—
+src/app/navigation/index.tsx	13	import	runtime	../contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	useAuth	production	—
+src/app/navigation/index.tsx	14	import	runtime	./stacks/Onboarding	src/app/navigation/stacks/Onboarding.tsx	src/app/navigation/stacks/Onboarding.tsx	local	default	production	—
+src/app/navigation/index.tsx	18	import	runtime	ui/keyboard/CustomKeyboardPortal	src/ui/keyboard/CustomKeyboardPortal.tsx	src/ui/keyboard/CustomKeyboardPortal.tsx	local	CustomKeyboardPortal	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	1	import	type-explicit	app/navigation/types	src/app/navigation/types/index.ts	src/app/navigation/types/index.ts	local	SharedStackParamsList | SharedStackParamsListProps	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	2	import	runtime	app/navigation/constants/routes	src/app/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts	local	ROUTES	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	3	import	runtime	./registry	src/app/navigation/registry/registry.ts	src/app/navigation/registry/registry.ts	local	ScreenRegistry	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	4	import	runtime	app/navigation/account-screen-actions	src/app/navigation/account-screen-actions.ts	src/app/navigation/account-screen-actions.ts	local	accountScreenActions	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	7	import	runtime	modules/account/screens/add-account	src/modules/account/screens/add-account/index.ts	src/modules/account/screens/add-account/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	8	import	runtime	modules/transaction/screens/transaction-history/normal-account	src/modules/transaction/screens/transaction-history/normal-account/index.ts	src/modules/transaction/screens/transaction-history/normal-account/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	9	import	runtime	modules/transaction/screens/transaction-history/credit-card-account	src/modules/transaction/screens/transaction-history/credit-card-account/index.ts	src/modules/transaction/screens/transaction-history/credit-card-account/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	10	import	runtime	modules/transaction/screens/add-transaction	src/modules/transaction/screens/add-transaction/index.ts	src/modules/transaction/screens/add-transaction/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	11	import	runtime	modules/report/screens/expense-income	src/modules/report/screens/expense-income/index.ts	src/modules/report/screens/expense-income/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	12	import	runtime	modules/report/screens/financial-statement	src/modules/report/screens/financial-statement/index.ts	src/modules/report/screens/financial-statement/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	13	import	runtime	modules/report/screens/debt-loan/summary	src/modules/report/screens/debt-loan/summary/index.ts	src/modules/report/screens/debt-loan/summary/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	14	import	runtime	modules/report/screens/debt-loan/detail	src/modules/report/screens/debt-loan/detail/index.ts	src/modules/report/screens/debt-loan/detail/index.ts	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	15	import	runtime	../stacks/BankStack	src/app/navigation/stacks/BankStack.tsx	src/app/navigation/stacks/BankStack.tsx	local	default	production	—
+src/app/navigation/registry/ShareStacksRegistry.tsx	16	import	runtime	../stacks/TransactionCategoryStack	src/app/navigation/stacks/TransactionCategoryStack.tsx	src/app/navigation/stacks/TransactionCategoryStack.tsx	local	default	production	—
+src/app/navigation/stacks/AuthStack.tsx	2	import	runtime	modules/auth/screens	src/modules/auth/screens/index.ts	src/modules/auth/screens/index.ts	local	ForgotPasswordScreen | SignInScreen | SignUpScreen	production	—
+src/app/navigation/stacks/Onboarding.tsx	4	import	runtime	modules/onboarding/screens	src/modules/onboarding/screens/index.ts	src/modules/onboarding/screens/index.ts	local	OnboardingScreen	production	—
+src/app/navigation/stacks/SharedStacks/index.tsx	2	import	runtime	../../registry/ShareStacksRegistry	src/app/navigation/registry/ShareStacksRegistry.tsx	src/app/navigation/registry/ShareStacksRegistry.tsx	local	sharedScreenRegistry	production	—
+src/app/providers/AuthProvider.tsx	2	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/app/providers/AuthProvider.tsx	3	import	runtime	../contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	AuthContext	production	—
+src/app/providers/AuthProvider.tsx	4	import	runtime	../workflows/auth-session	src/app/workflows/auth-session.ts	src/app/workflows/auth-session.ts	local	AuthSession	production	—
+src/app/store/reset-user-state.ts	1	import	runtime	modules/settings/store	src/modules/settings/store/index.ts	src/modules/settings/store/index.ts	local	useSettingsStore	production	—
+src/app/store/reset-user-state.ts	2	import	runtime	modules/account/store	src/modules/account/store/index.ts	src/modules/account/store/index.ts	local	useAccountStore	production	—
+src/app/store/reset-user-state.ts	3	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore | LocalData	production	—
+src/app/store/reset-user-state.ts	4	import	runtime	modules/category/store	src/modules/category/store/index.ts	src/modules/category/store/index.ts	local	useCategoryStore	production	—
+src/app/store/reset-user-state.ts	5	import	runtime	modules/transaction/store	src/modules/transaction/store/index.ts	src/modules/transaction/store/index.ts	local	useTransactionStore	production	—
+src/app/store/reset-user-state.ts	6	import	runtime	modules/report/store	src/modules/report/store/index.ts	src/modules/report/store/index.ts	local	useFinancialStatementStore	production	—
+src/app/store/reset-user-state.ts	7	import	runtime	core/storage	src/core/storage/index.ts	src/core/storage/index.ts	local	storageService	production	—
+src/app/store/reset-user-state.ts	8	import	runtime	core/storage/const	src/core/storage/const.ts	src/core/storage/const.ts	local	MMKV_KEY	production	—
+src/app/workflows/auth-session.ts	1	import	runtime	core/firebase/auth-client	src/core/firebase/auth-client.ts	src/core/firebase/auth-client.ts	local	firebaseAuthClient	production	—
+src/app/workflows/auth-session.ts	2	import	runtime	core/firebase/read-session-data	src/core/firebase/read-session-data.ts	src/core/firebase/read-session-data.ts	local	PROFILE_READ_TIMEOUT_MS | readSessionData	production	—
+src/app/workflows/auth-session.ts	3	import	runtime	modules/auth/utils/profile-onboarding	src/modules/auth/utils/profile-onboarding.ts	src/modules/auth/utils/profile-onboarding.ts	local	getProfileRecoveryReason | resolveProfileOnboarding	production	—
+src/app/workflows/auth-session.ts	5	import	runtime	core/database/index	src/core/database/index.ts	src/core/database/index.ts	local	clearAllData	production	—
+src/app/workflows/auth-session.ts	6	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/app/workflows/auth-session.ts	7	import	runtime	modules/settings/store	src/modules/settings/store/index.ts	src/modules/settings/store/index.ts	local	useSettingsStore	production	—
+src/app/workflows/auth-session.ts	8	import	runtime	modules/settings/services/onboarding-settings.service	src/modules/settings/services/onboarding-settings.service.ts	src/modules/settings/services/onboarding-settings.service.ts	local	updateOnboardingSettings	production	—
+src/app/workflows/auth-session.ts	9	import	runtime	modules/auth/services/user-profile.service	src/modules/auth/services/user-profile.service.ts	src/modules/auth/services/user-profile.service.ts	local	markUserAsOnboarded	production	—
+src/app/workflows/auth-session.ts	10	import	runtime	modules/auth/services/auth.service	src/modules/auth/services/auth.service.ts	src/modules/auth/services/auth.service.ts	local	fireBaseAuthService	production	—
+src/app/workflows/auth-session.ts	11	import	runtime	modules/auth/repositories/remote/user-profile.repository	src/modules/auth/repositories/remote/user-profile.repository.ts	src/modules/auth/repositories/remote/user-profile.repository.ts	local	userService	production	—
+src/app/workflows/auth-session.ts	12	import	runtime	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError	production	—
+src/app/workflows/auth-session.ts	13	import	runtime	app/bootstrap/initialize-app-data	src/app/bootstrap/initialize-app-data.ts	src/app/bootstrap/initialize-app-data.ts	local	default | hasLocalData | restoreCategoryMapping	production	—
+src/app/workflows/auth-session.ts	17	import	runtime	app/store/app.store	src/app/store/app.store.ts	src/app/store/app.store.ts	local	useAppStore	production	—
+src/app/workflows/auth-session.ts	18	import	runtime	app/bootstrap/initialization-stage	src/app/bootstrap/initialization-stage.ts	src/app/bootstrap/initialization-stage.ts	local	InitializationStageError | withInitializationStage	production	—
+src/app/workflows/auth-session.ts	19	import	runtime	app/store/reset-user-state	src/app/store/reset-user-state.ts	src/app/store/reset-user-state.ts	local	resetUserState	production	—
+src/app/workflows/auth-session.ts	20	import	runtime	ui/utils/toast	src/ui/utils/toast/index.ts	src/ui/utils/toast/index.ts	local	showToast	production	—
+src/app/workflows/auth-session.ts	21	import	type-explicit	modules/auth/types/auth.types	src/modules/auth/types/auth.types.ts	src/modules/auth/types/auth.types.ts	local	TLogin | TRegister	production	—
+src/core/firebase/auth-client.ts	2	import	runtime	./config	src/core/firebase/config.ts	src/core/firebase/config.ts	local		production	—
+src/core/firebase/database-client.ts	1	import	runtime	./config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/core/firebase/database-client.ts	2	import	runtime	./types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError | FirebaseResponse	production	—
+src/core/firebase/database-client.ts	3	import	runtime	./auth-client	src/core/firebase/auth-client.ts	src/core/firebase/auth-client.ts	local	firebaseAuthClient	production	—
+src/core/firebase/index.ts	1	export-from	runtime	./auth-client	src/core/firebase/auth-client.ts	src/core/firebase/auth-client.ts	local	firebaseAuthClient	production	—
+src/core/firebase/index.ts	2	export-from	runtime	./database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/core/firebase/index.ts	3	export-from	runtime	./types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError	production	—
+src/core/firebase/index.ts	4	export-from	runtime	./types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseResponse	production	—
+src/core/firebase/read-session-data.ts	1	import	runtime	./types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError	production	—
+src/core/http/auth-token-storage.ts	2	import	runtime	core/http/api.constants	src/core/http/api.constants.ts	src/core/http/api.constants.ts	local	TOKEN_KEYS	production	—
+src/core/http/config.ts	3	import	type-explicit	./types	src/core/http/types.ts	src/core/http/types.ts	local	ApiError | ApiResponse | RetryConfig	production	—
+src/core/http/config.ts	4	import	runtime	./interceptors	src/core/http/interceptors.ts	src/core/http/interceptors.ts	local	InterceptorService	production	—
+src/core/http/index.ts	1	import	runtime	./config	src/core/http/config.ts	src/core/http/config.ts	local	axiosService	production	—
+src/core/http/index.ts	2	export-from	runtime	./types	src/core/http/types.ts	src/core/http/types.ts	local	ApiResponse | ApiError | ApiSuccess | ErrorResponse | RetryConfig	production	—
+src/core/http/interceptors.ts	2	import	type-explicit	./types	src/core/http/types.ts	src/core/http/types.ts	local	ApiError | ApiResponse | ErrorResponse	production	—
+src/core/http/interceptors.ts	3	import	runtime	./auth-token-storage	src/core/http/auth-token-storage.ts	src/core/http/auth-token-storage.ts	local	authService	production	—
+src/core/http/interceptors.ts	4	import	type-explicit	./auth-token-storage	src/core/http/auth-token-storage.ts	src/core/http/auth-token-storage.ts	local	RefreshTokenResponse	production	—
+src/core/http/interceptors.ts	5	import	runtime	./auth-failure	src/core/http/auth-failure.ts	src/core/http/auth-failure.ts	local	notifyAuthFailure	production	—
+src/modules/account/repositories/remote/account.repository.ts	3	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/account/repositories/remote/account.repository.ts	4	import	type-or-unused-elided	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseResponse	production	—
+src/modules/account/repositories/remote/account.repository.ts	5	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/account/repositories/remote/account.repository.ts	6	import	runtime	core/firebase/payload	src/core/firebase/payload.ts	src/core/firebase/payload.ts	local	convertDataToFb	production	—
+src/modules/account/screens/account-dashboard/components/AccountToolbar/index.tsx	2	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/modules/account/screens/account-dashboard/components/AccountToolbar/index.tsx	14	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/account/screens/add-account/hooks/useAccountForm.tsx	1	import	runtime	app/store/app.store	src/app/store/app.store.ts	src/app/store/app.store.ts	local	useAppStore	production	—
+src/modules/auth/repositories/remote/user-profile.repository.ts	1	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/auth/repositories/remote/user-profile.repository.ts	2	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/auth/repositories/remote/user-profile.repository.ts	3	import	type-explicit	../../types/user.types	src/modules/auth/types/user.types.ts	src/modules/auth/types/user.types.ts	local	UserProfile	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	3	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	5	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	6	import	runtime	./styles	src/modules/auth/screens/forgot-password/styles.ts	src/modules/auth/screens/forgot-password/styles.ts	local	default	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	7	import	runtime	ui/components/InputField	src/ui/components/InputField/index.tsx	src/ui/components/InputField/index.tsx	local	default	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	8	import	runtime	ui/components/TouchableHighlight	src/ui/components/TouchableHighlight/index.tsx	src/ui/components/TouchableHighlight/index.tsx	local	default	production	—
+src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	9	import	runtime	ui/components/PressableHaptic	src/ui/components/PressableHaptic/index.tsx	src/ui/components/PressableHaptic/index.tsx	local	default	production	—
+src/modules/auth/screens/index.ts	1	export-from	runtime	./forgot-password/ForgotPasswordScreen	src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx	local	default	production	—
+src/modules/auth/screens/index.ts	2	export-from	runtime	./sign-in/SignInScreen	src/modules/auth/screens/sign-in/SignInScreen.tsx	src/modules/auth/screens/sign-in/SignInScreen.tsx	local	default	production	—
+src/modules/auth/screens/index.ts	3	export-from	runtime	./sign-up/SignUpScreen	src/modules/auth/screens/sign-up/SignUpScreen.tsx	src/modules/auth/screens/sign-up/SignUpScreen.tsx	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	5	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	6	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	7	import	runtime	ui/components/InputField	src/ui/components/InputField/index.tsx	src/ui/components/InputField/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	8	import	runtime	ui/components/PressableHaptic	src/ui/components/PressableHaptic/index.tsx	src/ui/components/PressableHaptic/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	9	import	runtime	ui/components/TouchableHighlight	src/ui/components/TouchableHighlight/index.tsx	src/ui/components/TouchableHighlight/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	11	import	runtime	app/navigation/constants/routes	src/app/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts	local	ROUTES	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	12	import	runtime	app/navigation/helpers/navigate	src/app/navigation/helpers/navigate.ts	src/app/navigation/helpers/navigate.ts	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	13	import	type-explicit	../../types/auth.types	src/modules/auth/types/auth.types.ts	src/modules/auth/types/auth.types.ts	local	TLogin	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	14	import	runtime	./validation	src/modules/auth/screens/sign-in/validation.ts	src/modules/auth/screens/sign-in/validation.ts	local	default	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	15	import	runtime	app/contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	useAuth	production	—
+src/modules/auth/screens/sign-in/SignInScreen.tsx	16	import	runtime	./styles	src/modules/auth/screens/sign-in/styles.ts	src/modules/auth/screens/sign-in/styles.ts	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	4	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	5	import	runtime	ui/components/Checkbox	src/ui/components/Checkbox/index.tsx	src/ui/components/Checkbox/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	6	import	runtime	ui/components/InputField	src/ui/components/InputField/index.tsx	src/ui/components/InputField/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	7	import	runtime	ui/components/PressableHaptic	src/ui/components/PressableHaptic/index.tsx	src/ui/components/PressableHaptic/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	8	import	runtime	ui/components/TouchableHighlight	src/ui/components/TouchableHighlight/index.tsx	src/ui/components/TouchableHighlight/index.tsx	local	default	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	9	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	12	import	type-explicit	app/navigation/types/auth	src/app/navigation/types/auth.ts	src/app/navigation/types/auth.ts	local	AuthStackNavigationProps	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	13	import	type-explicit	../../types/auth.types	src/modules/auth/types/auth.types.ts	src/modules/auth/types/auth.types.ts	local	TRegister	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	14	import	runtime	app/contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	useAuth	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	15	import	runtime	app/navigation/constants/routes	src/app/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts	local	ROUTES	production	—
+src/modules/auth/screens/sign-up/SignUpScreen.tsx	16	import	runtime	./styles	src/modules/auth/screens/sign-up/styles.ts	src/modules/auth/screens/sign-up/styles.ts	local	default	production	—
+src/modules/auth/services/auth.service.ts	41	import	runtime	core/firebase/auth-client	src/core/firebase/auth-client.ts	src/core/firebase/auth-client.ts	local	firebaseAuthClient	production	—
+src/modules/auth/services/auth.service.ts	42	import	runtime	core/firebase/read-session-data	src/core/firebase/read-session-data.ts	src/core/firebase/read-session-data.ts	local	PROFILE_READ_TIMEOUT_MS | readSessionData	production	—
+src/modules/auth/services/auth.service.ts	43	import	runtime	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError | FirebaseResponse	production	—
+src/modules/auth/services/auth.service.ts	44	import	runtime	modules/settings/constants/settings.defaults	src/modules/settings/constants/settings.defaults.ts	src/modules/settings/constants/settings.defaults.ts	local	default	production	—
+src/modules/auth/services/auth.service.ts	45	import	runtime	modules/settings/repositories/remote/settings.repository	src/modules/settings/repositories/remote/settings.repository.ts	src/modules/settings/repositories/remote/settings.repository.ts	local	appSettingsFb	production	—
+src/modules/auth/services/auth.service.ts	46	import	runtime	../repositories/remote/user-profile.repository	src/modules/auth/repositories/remote/user-profile.repository.ts	src/modules/auth/repositories/remote/user-profile.repository.ts	local	userService	production	—
+src/modules/auth/services/auth.service.ts	47	import	type-explicit	../types/auth.types	src/modules/auth/types/auth.types.ts	src/modules/auth/types/auth.types.ts	local	TLogin | TRegister	production	—
+src/modules/auth/services/auth.service.ts	48	import	runtime	../utils/profile-onboarding	src/modules/auth/utils/profile-onboarding.ts	src/modules/auth/utils/profile-onboarding.ts	local	resolveProfileOnboarding	production	—
+src/modules/auth/services/index.ts	1	export-from	runtime	./auth.service	src/modules/auth/services/auth.service.ts	src/modules/auth/services/auth.service.ts	local	fireBaseAuthService	production	—
+src/modules/auth/services/index.ts	2	export-from	runtime	./user-profile.service	src/modules/auth/services/user-profile.service.ts	src/modules/auth/services/user-profile.service.ts	local	markUserAsOnboarded	production	—
+src/modules/auth/services/user-profile.service.ts	1	import	runtime	../repositories/remote/user-profile.repository	src/modules/auth/repositories/remote/user-profile.repository.ts	src/modules/auth/repositories/remote/user-profile.repository.ts	local	userService	production	—
+src/modules/auth/services/user-profile.service.ts	2	import	type-explicit	core/types/response.types	src/core/types/response.types.ts	src/core/types/response.types.ts	local	TResponse	production	—
+src/modules/auth/store/auth.store.ts	3	import	runtime	core/storage/const	src/core/storage/const.ts	src/core/storage/const.ts	local	MMKV_KEY	production	—
+src/modules/auth/store/auth.store.ts	4	import	runtime	core/storage/zustand.adapter	src/core/storage/zustand.adapter.ts	src/core/storage/zustand.adapter.ts	local	isPlainRecord | reportHydrationError | zustandStorage	production	—
+src/modules/auth/store/index.ts	1	export-from	runtime	./auth.store	src/modules/auth/store/auth.store.ts	src/modules/auth/store/auth.store.ts	local	useAuthStore	production	—
+src/modules/auth/store/index.ts	2	export-from	runtime	./auth.store	src/modules/auth/store/auth.store.ts	src/modules/auth/store/auth.store.ts	local	AuthStatus | LocalData	production	—
+src/modules/auth/utils/profile-onboarding.ts	1	import	runtime	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseError	production	—
+src/modules/bank/repositories/remote/bank.repository.ts	1	import	runtime	core/firebase/read-session-data	src/core/firebase/read-session-data.ts	src/core/firebase/read-session-data.ts	local	readSessionData	production	—
+src/modules/bank/repositories/remote/bank.repository.ts	2	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/bank/repositories/remote/bank.repository.ts	3	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/bank/services/bank.service.ts	3	import	type-explicit	core/http/types	src/core/http/types.ts	src/core/http/types.ts	local	ApiResponse	production	—
+src/modules/category/repositories/remote/category.repository.ts	2	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/category/repositories/remote/category.repository.ts	3	import	type-or-unused-elided	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseResponse	production	—
+src/modules/category/repositories/remote/category.repository.ts	4	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/category/repositories/remote/category.repository.ts	5	import	runtime	core/firebase/payload	src/core/firebase/payload.ts	src/core/firebase/payload.ts	local	convertDataToFb	production	—
+src/modules/onboarding/screens/index.ts	1	export-from	runtime	./onboarding/OnboardingScreen	src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	2	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	3	import	runtime	ui/components/StatusBar	src/ui/components/StatusBar/index.tsx	src/ui/components/StatusBar/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	6	import	runtime	ui/utils/dimensions	src/ui/utils/dimensions/index.ts	src/ui/utils/dimensions/index.ts	local	SCREEN_WIDTH	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	7	import	runtime	./StepIndicator	src/modules/onboarding/screens/onboarding/StepIndicator/index.tsx	src/modules/onboarding/screens/onboarding/StepIndicator/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	8	import	runtime	./SubmitButton	src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	9	import	runtime	./Steps/Welcome	src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx	src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	10	import	runtime	./Steps/ThemeSelect	src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	11	import	runtime	./Steps/Notify	src/modules/onboarding/screens/onboarding/Steps/Notify.tsx	src/modules/onboarding/screens/onboarding/Steps/Notify.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	12	import	runtime	./hook	src/modules/onboarding/screens/onboarding/hook.ts	src/modules/onboarding/screens/onboarding/hook.ts	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	13	import	runtime	./Steps/EndOnboarding	src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx	14	import	runtime	./styles	src/modules/onboarding/screens/onboarding/styles.ts	src/modules/onboarding/screens/onboarding/styles.ts	local	styles	production	—
+src/modules/onboarding/screens/onboarding/StepIndicator/index.tsx	3	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/onboarding/screens/onboarding/StepIndicator/index.tsx	10	import	runtime	./styles	src/modules/onboarding/screens/onboarding/StepIndicator/styles.ts	src/modules/onboarding/screens/onboarding/StepIndicator/styles.ts	local	styles	production	—
+src/modules/onboarding/screens/onboarding/Steps/DateConfig.tsx	2	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/DateConfig.tsx	4	import	runtime	assets/images/Illustration	src/assets/images/Illustration/index.ts	src/assets/images/Illustration/index.ts	local	welcome	production	—
+src/modules/onboarding/screens/onboarding/Steps/DateConfig.tsx	5	import	runtime	./styles	src/modules/onboarding/screens/onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts	local	welComeStyles | commonStyle	production	—
+src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	1	import	runtime	app/contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	useAuth	production	—
+src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	4	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	7	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx	8	import	runtime	./styles	src/modules/onboarding/screens/onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts	local	commonStyle | endBoardingStyle	production	—
+src/modules/onboarding/screens/onboarding/Steps/Notify.tsx	2	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/Notify.tsx	4	import	runtime	assets/images/Illustration	src/assets/images/Illustration/index.ts	src/assets/images/Illustration/index.ts	local	welcome	production	—
+src/modules/onboarding/screens/onboarding/Steps/Notify.tsx	5	import	runtime	./styles	src/modules/onboarding/screens/onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts	local	welComeStyles	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	1	import	runtime	modules/settings/store	src/modules/settings/store/index.ts	src/modules/settings/store/index.ts	local	useSettingsStore	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	3	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	4	import	runtime	ui/components/Checkbox	src/ui/components/Checkbox/index.tsx	src/ui/components/Checkbox/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	5	import	runtime	ui/components/Switch	src/ui/components/Switch/index.tsx	src/ui/components/Switch/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	8	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	9	import	type-or-unused-elided	modules/settings/types	src/modules/settings/types/index.ts	src/modules/settings/types/index.ts	local	TonBoardingConfig	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	10	import	runtime	assets/images/common	src/assets/images/common/index.ts	src/assets/images/common/index.ts	local	light | dark	production	—
+src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx	11	import	runtime	./styles	src/modules/onboarding/screens/onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts	local	commonStyle | themeStyles	production	—
+src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx	2	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx	4	import	runtime	assets/images/Illustration	src/assets/images/Illustration/index.ts	src/assets/images/Illustration/index.ts	local	welcome	production	—
+src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx	5	import	runtime	./styles	src/modules/onboarding/screens/onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts	local	commonStyle | welComeStyles	production	—
+src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	2	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	9	import	runtime	./styles	src/modules/onboarding/screens/onboarding/SubmitButton/styles.ts	src/modules/onboarding/screens/onboarding/SubmitButton/styles.ts	local	styles	production	—
+src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	10	import	runtime	ui/components/PressableHaptic	src/ui/components/PressableHaptic/index.tsx	src/ui/components/PressableHaptic/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx	12	import	runtime	ui/components/Text	src/ui/components/Text/index.tsx	src/ui/components/Text/index.tsx	local	default	production	—
+src/modules/onboarding/screens/onboarding/hook.ts	2	import	runtime	resources/theme	src/resources/theme/index.ts	src/resources/theme/index.ts	local	useCustomTheme	production	—
+src/modules/report/screens/financial-statement/FinancialStatementScreen.tsx	1	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/modules/settings/repositories/remote/settings.repository.ts	2	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/settings/repositories/remote/settings.repository.ts	4	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/settings/screens/settings/SettingsScreen.tsx	9	import	runtime	app/contracts/auth-context	src/app/contracts/auth-context.ts	src/app/contracts/auth-context.ts	local	useAuth	production	—
+src/modules/settings/services/settings.service.ts	1	import	runtime	modules/auth/store	src/modules/auth/store/index.ts	src/modules/auth/store/index.ts	local	useAuthStore	production	—
+src/modules/settings/services/settings.service.ts	2	import	runtime	core/firebase/auth-client	src/core/firebase/auth-client.ts	src/core/firebase/auth-client.ts	local	firebaseAuthClient	production	—
+src/modules/settings/services/settings.service.ts	3	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/transaction/repositories/remote/transaction.repository.ts	3	import	runtime	core/firebase/config	src/core/firebase/config.ts	src/core/firebase/config.ts	local	FB_PATH	production	—
+src/modules/transaction/repositories/remote/transaction.repository.ts	4	import	runtime	core/firebase/database-client	src/core/firebase/database-client.ts	src/core/firebase/database-client.ts	local	databaseService	production	—
+src/modules/transaction/repositories/remote/transaction.repository.ts	5	import	runtime	core/firebase/payload	src/core/firebase/payload.ts	src/core/firebase/payload.ts	local	convertDataToFb	production	—
+src/modules/transaction/repositories/remote/transaction.repository.ts	6	import	type-or-unused-elided	core/firebase/types	src/core/firebase/types.ts	src/core/firebase/types.ts	local	FirebaseResponse	production	—

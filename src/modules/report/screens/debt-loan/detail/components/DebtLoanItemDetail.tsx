@@ -7,7 +7,7 @@ import { MATERIAL_COLOR } from 'ui/utils/palette.constants';
 import { formatNumber } from 'core/utils/math';
 import { useNavigation } from '@react-navigation/native';
 import ImageComponent from 'ui/components/ImageComponent';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import styles from '../styles';
 
 function DebtLoanItemDetail({

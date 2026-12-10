@@ -1,8 +1,8 @@
-import { useAppStore } from 'store/app.store';
+import { useAppStore } from 'app/store/app.store';
 import type { AccountScreenActions } from '../../../types';
 import { useNavigation } from '@react-navigation/native';
 import type { TAccount } from '../../../types/account.types';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { ACCOUNT_CATEGORY_ID, ADD_ACCOUNT_DEFAULT_VALUES } from '../../../constants/account.constants';

@@ -1,7 +1,7 @@
 // src/services/user/Transactions.ts
 import type { TTransactions } from '../../types/transaction.types';
 import { FB_PATH } from 'core/firebase/config';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 import { convertDataToFb } from 'core/firebase/payload';
 import { FirebaseResponse } from 'core/firebase/types';
 

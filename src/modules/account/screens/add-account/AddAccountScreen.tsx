@@ -13,8 +13,8 @@ import { Autobrightness, Stickynote } from 'iconsax-react-native';
 
 import { ACCOUNT_CATEGORY_ID } from '../../constants/account.constants';
 import { FormProvider } from 'react-hook-form';
-import { AccountParamListProps } from 'navigation/types';
-import { ROUTES } from 'navigation/constants/routes';
+import type { AccountParamListProps } from 'app/navigation/types';
+import { ROUTES } from 'app/navigation/constants/routes';
 import AccountTypeSection from './components/AccountTypeSection';
 import BankSection from './components/BankSection';
 import CreditCardSection from './components/CreditCardSection';

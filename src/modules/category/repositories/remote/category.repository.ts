@@ -1,7 +1,7 @@
 // src/services/user/Categories.ts
 import { FB_PATH } from 'core/firebase/config';
 import { FirebaseResponse } from 'core/firebase/types';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 import { convertDataToFb } from 'core/firebase/payload';
 import { TTransactionsCategory } from '../../types/category.types';
 import { CategoriesDataDefault } from '../../data/transaction-category.default';

@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import PressableHaptic from 'ui/components/PressableHaptic';
 import ImageComponent from 'ui/components/ImageComponent';
 import RNText from 'ui/components/Text';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { formatNumber } from 'core/utils/math';
 import { useCustomTheme } from 'resources/theme';
 import { LegacyFlatList } from 'react-native-gesture-handler';

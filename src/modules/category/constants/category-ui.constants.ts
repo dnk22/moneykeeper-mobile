@@ -1,4 +1,4 @@
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { SCREEN_WIDTH } from 'ui/utils/dimensions';
 import { TRANSACTION_CATEGORY_TYPE } from './category.constants';
 

@@ -16,7 +16,7 @@ import { useCustomTheme } from 'resources/theme';
 import { TRANSACTION_CATEGORY_TYPE } from '../../../../constants/category.constants';
 import { TTransactionsCategory } from '../../../../types/category.types';
 import { ITEM_WIDTH } from '../../../../constants/category-ui.constants';
-import { TransactionCategoryParamProps } from 'navigation/types';
+import type { TransactionCategoryParamProps } from 'app/navigation/types';
 import { categoriesLocalQuery } from '../../../../repositories/local/category.repository';
 import { CategoriesModel } from 'core/database/models';
 import { ArrowRight2 } from 'iconsax-react-native';

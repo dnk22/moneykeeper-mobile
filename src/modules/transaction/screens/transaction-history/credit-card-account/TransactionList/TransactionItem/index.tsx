@@ -2,8 +2,8 @@ import { memo, useContext, useRef } from 'react';
 import { Alert, View } from 'react-native';
 import isEqual from 'react-fast-compare';
 import { useNavigation } from '@react-navigation/native';
-import { AccountParamListProps } from 'navigation/types';
-import { ROUTES } from 'navigation/constants/routes';
+import type { AccountParamListProps } from 'app/navigation/types';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
 import type { TTransactions } from '../../../../../types/transaction.types';

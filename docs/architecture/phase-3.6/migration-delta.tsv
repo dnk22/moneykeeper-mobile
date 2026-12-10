@@ -1,0 +1,161 @@
+git_status	before_file	after_file
+M	index.js	index.js
+R066	src/App.tsx	src/app/App.tsx
+R075	src/services/firebase/appInit.ts	src/app/bootstrap/firebase-data-source.ts
+R078	src/services/initialization/index.ts	src/app/bootstrap/index.ts
+R100	src/services/initialization/stage.ts	src/app/bootstrap/initialization-stage.ts
+R075	src/services/initialization/types.ts	src/app/bootstrap/initialization.types.ts
+R027	src/services/initialization/helper.test.ts	src/app/bootstrap/initialize-app-data.test.ts
+R094	src/services/initialization/helper.ts	src/app/bootstrap/initialize-app-data.ts
+R098	src/services/initialization/initializer.ts	src/app/bootstrap/initializer.ts
+R067	src/features/common/AppLoading/index.tsx	src/app/components/AppLoading/index.tsx
+R100	src/features/common/BlurScreen/index.tsx	src/app/components/BlurScreen/index.tsx
+A		src/app/contracts/auth-context.ts
+A		src/app/navigation/__tests__/http-auth-redirect.test.ts
+A		src/app/navigation/__tests__/root-navigation.test.tsx
+A		src/app/navigation/__tests__/shared-registry.test.ts
+R100	src/navigation/components/MainBottomBar/HomeBottomBarFlat/TabBar.tsx	src/app/navigation/components/MainBottomBar/HomeBottomBarFlat/TabBar.tsx
+R100	src/navigation/components/MainBottomBar/HomeBottomBarFlat/index.tsx	src/app/navigation/components/MainBottomBar/HomeBottomBarFlat/index.tsx
+R100	src/navigation/components/MainBottomBar/HomeBottomBarFlat/styles.ts	src/app/navigation/components/MainBottomBar/HomeBottomBarFlat/styles.ts
+R100	src/navigation/components/MainBottomBar/HomeBottomBarSticky/TabBar.tsx	src/app/navigation/components/MainBottomBar/HomeBottomBarSticky/TabBar.tsx
+R100	src/navigation/components/MainBottomBar/HomeBottomBarSticky/index.tsx	src/app/navigation/components/MainBottomBar/HomeBottomBarSticky/index.tsx
+R100	src/navigation/components/MainBottomBar/HomeBottomBarSticky/styles.ts	src/app/navigation/components/MainBottomBar/HomeBottomBarSticky/styles.ts
+R100	src/navigation/components/MainBottomBar/index.tsx	src/app/navigation/components/MainBottomBar/index.tsx
+R100	src/navigation/constants/routes.ts	src/app/navigation/constants/routes.ts
+R075	src/navigation/helpers/linking.ts	src/app/navigation/helpers/linking.ts
+R089	src/navigation/helpers/navigate.ts	src/app/navigation/helpers/navigate.ts
+R087	src/navigation/index.tsx	src/app/navigation/index.tsx
+R092	src/navigation/stacks/SharedStacks/ShareStacksRegistry.tsx	src/app/navigation/registry/ShareStacksRegistry.tsx
+R082	src/navigation/stacks/SharedStacks/registry.ts	src/app/navigation/registry/registry.ts
+R088	src/navigation/stacks/AccountStack.tsx	src/app/navigation/stacks/AccountStack.tsx
+R078	src/navigation/stacks/AuthStack.tsx	src/app/navigation/stacks/AuthStack.tsx
+R085	src/navigation/stacks/BankStack.tsx	src/app/navigation/stacks/BankStack.tsx
+R091	src/navigation/stacks/DashboardStack.tsx	src/app/navigation/stacks/DashboardStack.tsx
+R073	src/navigation/stacks/Onboarding.tsx	src/app/navigation/stacks/Onboarding.tsx
+R091	src/navigation/stacks/ReportStack.tsx	src/app/navigation/stacks/ReportStack.tsx
+R088	src/navigation/stacks/SettingsStack.tsx	src/app/navigation/stacks/SettingsStack.tsx
+R086	src/navigation/stacks/SharedStacks/index.tsx	src/app/navigation/stacks/SharedStacks/index.tsx
+R089	src/navigation/stacks/TransactionCategoryStack.tsx	src/app/navigation/stacks/TransactionCategoryStack.tsx
+R088	src/navigation/stacks/TransactionStack.tsx	src/app/navigation/stacks/TransactionStack.tsx
+R092	src/navigation/tabs/MainBottomTabs.tsx	src/app/navigation/tabs/MainBottomTabs.tsx
+R093	src/navigation/tabs/TransactionCategoryTabs/index.tsx	src/app/navigation/tabs/TransactionCategoryTabs/index.tsx
+R061	src/navigation/types/account.ts	src/app/navigation/types/account.ts
+R075	src/navigation/types/auth.ts	src/app/navigation/types/auth.ts
+R065	src/navigation/types/bank.ts	src/app/navigation/types/bank.ts
+R057	src/navigation/types/dashboard.ts	src/app/navigation/types/dashboard.ts
+A		src/app/navigation/types/index.ts
+R055	src/navigation/types/mainTab.ts	src/app/navigation/types/mainTab.ts
+R069	src/navigation/types/onboarding.ts	src/app/navigation/types/onboarding.ts
+R056	src/navigation/types/report.ts	src/app/navigation/types/report.ts
+R055	src/navigation/types/root.ts	src/app/navigation/types/root.ts
+R056	src/navigation/types/settings.ts	src/app/navigation/types/settings.ts
+R072	src/navigation/types/shared.ts	src/app/navigation/types/shared.ts
+R065	src/navigation/types/transaction.ts	src/app/navigation/types/transaction.ts
+R082	src/navigation/types/transactionCategory.ts	src/app/navigation/types/transactionCategory.ts
+R053	src/services/auth/AuthProvider.tsx	src/app/providers/AuthProvider.tsx
+R100	src/store/app.store.ts	src/app/store/app.store.ts
+R094	src/store/reset-user-state.ts	src/app/store/reset-user-state.ts
+R083	src/store/state.test.ts	src/app/store/state.test.ts
+R061	src/services/auth/session.test.ts	src/app/workflows/auth-session.test.ts
+R094	src/services/auth/session.ts	src/app/workflows/auth-session.ts
+A		src/core/firebase/auth-client.ts
+R095	src/services/firebase/services/database.ts	src/core/firebase/database-client.ts
+A		src/core/firebase/index.ts
+A		src/core/http/auth-failure.ts
+R091	src/services/axios/config.ts	src/core/http/config.ts
+M	src/core/http/demo	src/core/http/demo
+R075	src/services/axios/index.ts	src/core/http/index.ts
+A		src/core/http/interceptors.test.ts
+R087	src/services/axios/interceptors.ts	src/core/http/interceptors.ts
+M	src/modules/account/components/ItemSettingsModal/index.tsx	src/modules/account/components/ItemSettingsModal/index.tsx
+M	src/modules/account/repositories/remote/account.repository.ts	src/modules/account/repositories/remote/account.repository.ts
+M	src/modules/account/screens/account-dashboard/components/AccountList/Item.tsx	src/modules/account/screens/account-dashboard/components/AccountList/Item.tsx
+M	src/modules/account/screens/account-dashboard/components/AccountToolbar/index.tsx	src/modules/account/screens/account-dashboard/components/AccountToolbar/index.tsx
+M	src/modules/account/screens/account-dashboard/components/OverviewCard/index.tsx	src/modules/account/screens/account-dashboard/components/OverviewCard/index.tsx
+M	src/modules/account/screens/account-dashboard/hooks/useAccountHeaderOptions.tsx	src/modules/account/screens/account-dashboard/hooks/useAccountHeaderOptions.tsx
+M	src/modules/account/screens/add-account/AddAccountScreen.tsx	src/modules/account/screens/add-account/AddAccountScreen.tsx
+M	src/modules/account/screens/add-account/__tests__/index.test.tsx	src/modules/account/screens/add-account/__tests__/index.test.tsx
+M	src/modules/account/screens/add-account/components/BankSection/index.tsx	src/modules/account/screens/add-account/components/BankSection/index.tsx
+M	src/modules/account/screens/add-account/hooks/useAccountForm.tsx	src/modules/account/screens/add-account/hooks/useAccountForm.tsx
+M	src/modules/account/types/account-screen-actions.types.ts	src/modules/account/types/account-screen-actions.types.ts
+R088	src/services/firebase/services/user.ts	src/modules/auth/repositories/remote/user-profile.repository.ts
+R098	src/features/Auth/ForgotPassword/index.tsx	src/modules/auth/screens/forgot-password/ForgotPasswordScreen.tsx
+R100	src/features/Auth/ForgotPassword/styles.ts	src/modules/auth/screens/forgot-password/styles.ts
+A		src/modules/auth/screens/index.ts
+R096	src/features/Auth/SignIn/index.tsx	src/modules/auth/screens/sign-in/SignInScreen.tsx
+R100	src/features/Auth/SignIn/styles.ts	src/modules/auth/screens/sign-in/styles.ts
+R100	src/features/Auth/SignIn/validation.ts	src/modules/auth/screens/sign-in/validation.ts
+R095	src/features/Auth/SignUp/index.tsx	src/modules/auth/screens/sign-up/SignUpScreen.tsx
+R100	src/features/Auth/SignUp/styles.ts	src/modules/auth/screens/sign-up/styles.ts
+A		src/modules/auth/services/auth.service.test.ts
+R076	src/services/firebase/services/auth.ts	src/modules/auth/services/auth.service.ts
+A		src/modules/auth/services/index.ts
+R062	src/services/api/user.ts	src/modules/auth/services/user-profile.service.ts
+R100	src/features/Auth/store/auth.store.ts	src/modules/auth/store/auth.store.ts
+A		src/modules/auth/store/index.ts
+R100	src/utils/types/auth.ts	src/modules/auth/types/auth.types.ts
+R044	src/database/types.ts	src/modules/auth/types/user.types.ts
+R094	src/services/firebase/profile-onboarding.test.ts	src/modules/auth/utils/profile-onboarding.test.ts
+R096	src/services/firebase/profile-onboarding.ts	src/modules/auth/utils/profile-onboarding.ts
+M	src/modules/bank/repositories/remote/bank.repository.test.ts	src/modules/bank/repositories/remote/bank.repository.test.ts
+M	src/modules/bank/repositories/remote/bank.repository.ts	src/modules/bank/repositories/remote/bank.repository.ts
+M	src/modules/bank/screens/bank-list/BankListScreen.tsx	src/modules/bank/screens/bank-list/BankListScreen.tsx
+M	src/modules/category/components/ParentItem/index.tsx	src/modules/category/components/ParentItem/index.tsx
+M	src/modules/category/constants/category-ui.constants.ts	src/modules/category/constants/category-ui.constants.ts
+M	src/modules/category/repositories/remote/category.repository.ts	src/modules/category/repositories/remote/category.repository.ts
+M	src/modules/category/screens/expense-income/ExpenseIncomeCategoryScreen.tsx	src/modules/category/screens/expense-income/ExpenseIncomeCategoryScreen.tsx
+M	src/modules/category/screens/expense-income/components/MostAndRecent/index.tsx	src/modules/category/screens/expense-income/components/MostAndRecent/index.tsx
+M	src/modules/category/screens/icon-select/CategoryIconSelectScreen.tsx	src/modules/category/screens/icon-select/CategoryIconSelectScreen.tsx
+M	src/modules/category/screens/lend-borrow/LendBorrowCategoryScreen.tsx	src/modules/category/screens/lend-borrow/LendBorrowCategoryScreen.tsx
+M	src/modules/category/screens/parent-list/ParentCategoryListScreen.tsx	src/modules/category/screens/parent-list/ParentCategoryListScreen.tsx
+M	src/modules/category/screens/update-category/UpdateCategoryScreen.tsx	src/modules/category/screens/update-category/UpdateCategoryScreen.tsx
+M	src/modules/category/screens/update-category/hooks/useCategoryForm.ts	src/modules/category/screens/update-category/hooks/useCategoryForm.ts
+M	src/modules/dashboard/components/widgets/ExpenseAndIncome/components/EmptyData.tsx	src/modules/dashboard/components/widgets/ExpenseAndIncome/components/EmptyData.tsx
+M	src/modules/dashboard/components/widgets/ExpenseAndIncome/hooks/useExpenseAndIncome.ts	src/modules/dashboard/components/widgets/ExpenseAndIncome/hooks/useExpenseAndIncome.ts
+M	src/modules/dashboard/components/widgets/FinancialStatement/index.tsx	src/modules/dashboard/components/widgets/FinancialStatement/index.tsx
+M	src/modules/dashboard/components/widgets/Wallets/DemoAccount.tsx	src/modules/dashboard/components/widgets/Wallets/DemoAccount.tsx
+M	src/modules/dashboard/components/widgets/Wallets/index.tsx	src/modules/dashboard/components/widgets/Wallets/index.tsx
+A		src/modules/onboarding/screens/index.ts
+R096	src/features/Onboarding/index.tsx	src/modules/onboarding/screens/onboarding/OnboardingScreen.tsx
+R100	src/features/Onboarding/StepIndicator/index.tsx	src/modules/onboarding/screens/onboarding/StepIndicator/index.tsx
+R100	src/features/Onboarding/StepIndicator/styles.ts	src/modules/onboarding/screens/onboarding/StepIndicator/styles.ts
+R100	src/features/Onboarding/Steps/DateConfig.tsx	src/modules/onboarding/screens/onboarding/Steps/DateConfig.tsx
+R098	src/features/Onboarding/Steps/EndOnboarding.tsx	src/modules/onboarding/screens/onboarding/Steps/EndOnboarding.tsx
+R100	src/features/Onboarding/Steps/Notify.tsx	src/modules/onboarding/screens/onboarding/Steps/Notify.tsx
+R100	src/features/Onboarding/Steps/ThemeSelect.tsx	src/modules/onboarding/screens/onboarding/Steps/ThemeSelect.tsx
+R100	src/features/Onboarding/Steps/Welcome.tsx	src/modules/onboarding/screens/onboarding/Steps/Welcome.tsx
+R100	src/features/Onboarding/Steps/styles.ts	src/modules/onboarding/screens/onboarding/Steps/styles.ts
+R100	src/features/Onboarding/SubmitButton/index.tsx	src/modules/onboarding/screens/onboarding/SubmitButton/index.tsx
+R100	src/features/Onboarding/SubmitButton/styles.ts	src/modules/onboarding/screens/onboarding/SubmitButton/styles.ts
+R100	src/features/Onboarding/hook.ts	src/modules/onboarding/screens/onboarding/hook.ts
+A		src/modules/onboarding/screens/onboarding/onboarding-steps.test.ts
+R100	src/features/Onboarding/styles.ts	src/modules/onboarding/screens/onboarding/styles.ts
+R100	src/features/Onboarding/validation.ts	src/modules/onboarding/screens/onboarding/validation.ts
+M	src/modules/report/screens/debt-loan/detail/DebtLoanDetailScreen.tsx	src/modules/report/screens/debt-loan/detail/DebtLoanDetailScreen.tsx
+M	src/modules/report/screens/debt-loan/detail/components/DebtLoanItemDetail.tsx	src/modules/report/screens/debt-loan/detail/components/DebtLoanItemDetail.tsx
+M	src/modules/report/screens/debt-loan/summary/DebtLoanSummaryScreen.tsx	src/modules/report/screens/debt-loan/summary/DebtLoanSummaryScreen.tsx
+M	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanList/Item.tsx	src/modules/report/screens/debt-loan/summary/components/DebtLoanSummary/DebtLoanList/Item.tsx
+M	src/modules/report/screens/expense-income/ExpenseIncomeReportScreen.tsx	src/modules/report/screens/expense-income/ExpenseIncomeReportScreen.tsx
+M	src/modules/report/screens/financial-statement/FinancialStatementScreen.tsx	src/modules/report/screens/financial-statement/FinancialStatementScreen.tsx
+M	src/modules/report/screens/financial-statement/components/CategoryDetail/Detail/Item.tsx	src/modules/report/screens/financial-statement/components/CategoryDetail/Detail/Item.tsx
+M	src/modules/report/screens/report-dashboard/ReportDashboardScreen.tsx	src/modules/report/screens/report-dashboard/ReportDashboardScreen.tsx
+M	src/modules/settings/constants/settings.constants.ts	src/modules/settings/constants/settings.constants.ts
+M	src/modules/settings/constants/settings.defaults.ts	src/modules/settings/constants/settings.defaults.ts
+M	src/modules/settings/repositories/remote/settings.repository.ts	src/modules/settings/repositories/remote/settings.repository.ts
+M	src/modules/settings/screens/settings/SettingsScreen.tsx	src/modules/settings/screens/settings/SettingsScreen.tsx
+M	src/modules/settings/services/settings.service.ts	src/modules/settings/services/settings.service.ts
+M	src/modules/transaction/repositories/remote/transaction.repository.ts	src/modules/transaction/repositories/remote/transaction.repository.ts
+M	src/modules/transaction/screens/add-transaction/AddTransactionScreen.tsx	src/modules/transaction/screens/add-transaction/AddTransactionScreen.tsx
+M	src/modules/transaction/screens/add-transaction/components/AccountSelect/AccountList/Item.tsx	src/modules/transaction/screens/add-transaction/components/AccountSelect/AccountList/Item.tsx
+M	src/modules/transaction/screens/add-transaction/components/Transfer/index.tsx	src/modules/transaction/screens/add-transaction/components/Transfer/index.tsx
+M	src/modules/transaction/screens/add-transaction/hooks/useExpenseIncomeLogic.tsx	src/modules/transaction/screens/add-transaction/hooks/useExpenseIncomeLogic.tsx
+M	src/modules/transaction/screens/add-transaction/hooks/useFormLogic.tsx	src/modules/transaction/screens/add-transaction/hooks/useFormLogic.tsx
+M	src/modules/transaction/screens/add-transaction/hooks/useHeaderOption.tsx	src/modules/transaction/screens/add-transaction/hooks/useHeaderOption.tsx
+M	src/modules/transaction/screens/add-transaction/hooks/useTransactionParamsSync.tsx	src/modules/transaction/screens/add-transaction/hooks/useTransactionParamsSync.tsx
+M	src/modules/transaction/screens/add-transaction/hooks/useTransferLogic.tsx	src/modules/transaction/screens/add-transaction/hooks/useTransferLogic.tsx
+M	src/modules/transaction/screens/transaction-history/credit-card-account/CreditCardAccountHistoryScreen.tsx	src/modules/transaction/screens/transaction-history/credit-card-account/CreditCardAccountHistoryScreen.tsx
+M	src/modules/transaction/screens/transaction-history/credit-card-account/TransactionList/TransactionItem/index.tsx	src/modules/transaction/screens/transaction-history/credit-card-account/TransactionList/TransactionItem/index.tsx
+M	src/modules/transaction/screens/transaction-history/normal-account/NormalAccountHistoryScreen.tsx	src/modules/transaction/screens/transaction-history/normal-account/NormalAccountHistoryScreen.tsx
+M	src/modules/transaction/screens/transaction-history/normal-account/TransactionList/TransactionItem/index.tsx	src/modules/transaction/screens/transaction-history/normal-account/TransactionList/TransactionItem/index.tsx
+D	src/navigation/types/index.ts	—
+D	src/services/firebase/index.ts	—

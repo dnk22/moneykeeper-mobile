@@ -3,7 +3,7 @@ import { useLayoutEffect } from 'react';
 import AccountToolbar from '../components/AccountToolbar';
 import HeaderIconButton from 'ui/navigation/HeaderIconButton';
 import { Add } from 'iconsax-react-native';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 export default function useAccountHeaderOptions({
   colors,

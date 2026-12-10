@@ -1,4 +1,4 @@
-// import { axiosService } from '@/services/axios';
+// import axiosService from 'core/http';
 // import type { YourDataType } from '@/types';
 
 // const YourComponent = () => {

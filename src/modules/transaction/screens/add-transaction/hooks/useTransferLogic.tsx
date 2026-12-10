@@ -7,8 +7,8 @@ import HeaderIcon from 'ui/navigation/HeaderIcon';
 import { deleteTransactionById, updateTransaction } from '../../../services/transaction.service';
 import { showToast } from 'ui/utils/toast';
 import { TRANSACTION_CATEGORY_TYPE } from 'modules/category/constants';
-import { TransactionParamListProps } from 'navigation/types';
-import { ROUTES } from 'navigation/constants/routes';
+import type { TransactionParamListProps } from 'app/navigation/types';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { balanceLocalQuery } from 'modules/balance/repositories/local';
 import { AddTransactionType } from '../add-transaction.types';
 

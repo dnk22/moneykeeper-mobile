@@ -1,4 +1,4 @@
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { COLOR_SCHEME } from 'resources/theme/constants';
 import type { TSettings } from '../types/settings.types';
 

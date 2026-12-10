@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { View } from 'react-native';
 import { useCustomTheme } from 'resources/theme';
-import { TransactionParamListProps } from 'navigation/types';
+import type { TransactionParamListProps } from 'app/navigation/types';
 import { FormProvider, useWatch } from 'react-hook-form';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import { TRANSACTION_TYPE } from '../../constants/transaction.constants';
 import ExpenseAndIncome from './components/ExpenseAndIncome';
 import Transfer from './components/Transfer';

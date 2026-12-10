@@ -5,7 +5,7 @@ import ParentItem from '../../components/ParentItem';
 import FlatListComponent from 'ui/components/FlatList';
 import { categoriesLocalQuery } from '../../repositories/local/category.repository';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
-import { TransactionCategoryParamProps } from 'navigation/types';
+import type { TransactionCategoryParamProps } from 'app/navigation/types';
 import { mapTitle } from '../../constants/category-ui.constants';
 
 function LendAndBorrowTab() {

@@ -3,14 +3,14 @@ import { useNavigation } from '@react-navigation/native';
 import ModalComponent from 'ui/components/Modal';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import RNText from 'ui/components/Text';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import type { AccountScreenActions } from '../../types';
 import { changeAccountStatusById } from '../../services/account.service';
 import { showToast } from 'ui/utils/toast';
 import type { TAccount } from '../../types/account.types';
 import { CardEdit, Lock1, Unlock, Math, MoneySend, BagCross } from 'iconsax-react-native';
 import { useCustomTheme } from 'resources/theme';
-import { AccountParamListProps } from 'navigation/types';
+import type { AccountParamListProps } from 'app/navigation/types';
 import styles from './styles';
 
 const TRANSFER = 'transfer';

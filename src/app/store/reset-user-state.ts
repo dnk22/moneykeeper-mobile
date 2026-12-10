@@ -1,0 +1,34 @@
+import { useSettingsStore } from 'modules/settings/store';
+import { useAccountStore } from 'modules/account/store';
+import { useAuthStore, type LocalData } from 'modules/auth/store';
+import { useCategoryStore } from 'modules/category/store';
+import { useTransactionStore } from 'modules/transaction/store';
+import { useFinancialStatementStore } from 'modules/report/store';
+import { storageService } from 'core/storage';
+import { MMKV_KEY } from 'core/storage/const';
+
+export function resetUserState(retainedLocalData: LocalData | null = null) {
+  // Transition away from Main before updating stores that its screens consume.
+  if (retainedLocalData) {
+    useAuthStore.setState({
+      status: 'initializing',
+      userId: null,
+      onboarding: null,
+      localData: retainedLocalData,
+    });
+  } else {
+    useAuthStore.getState().resetAuth();
+    useAuthStore.persist.clearStorage();
+  }
+
+  useSettingsStore.getState().resetSettings();
+  useAccountStore.getState().resetAccount();
+  useCategoryStore.getState().resetCategories();
+  useTransactionStore.getState().resetTransactions();
+  useFinancialStatementStore.getState().resetStatement();
+
+  useSettingsStore.persist.clearStorage();
+  useAccountStore.persist.clearStorage();
+  useCategoryStore.persist.clearStorage();
+  storageService.removeItem(MMKV_KEY.LEGACY_LEND_BORROW_ID);
+}

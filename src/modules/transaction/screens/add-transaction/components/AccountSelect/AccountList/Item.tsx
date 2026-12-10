@@ -2,13 +2,13 @@ import React, { View } from 'react-native';
 import type { TAccount } from 'modules/account/types';
 import { useNavigation } from '@react-navigation/native';
 import { useCustomTheme } from 'resources/theme';
-import { AccountParamListProps } from 'navigation/types';
+import type { AccountParamListProps } from 'app/navigation/types';
 import { formatNumber } from 'core/utils/math';
 import styles from './styles';
 import CheckboxComponent from 'ui/components/Checkbox';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import RNText from 'ui/components/Text';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import FastImage from '@d11/react-native-fast-image';
 
 const unknownIcon = require('assets/images/default/unknown.png');

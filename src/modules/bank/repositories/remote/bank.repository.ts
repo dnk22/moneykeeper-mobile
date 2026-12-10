@@ -1,6 +1,6 @@
 import { readSessionData } from 'core/firebase/read-session-data';
 import { FB_PATH } from 'core/firebase/config';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 import type { TBank } from '../../types/bank.types';
 
 export async function getInitialBanks(assertActive: () => void): Promise<TBank[]> {

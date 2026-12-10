@@ -7,7 +7,7 @@ import { Eye, EyeSlash } from 'iconsax-react-native';
 import { overviewCardStyles as styles } from './styles';
 import { formatNumber } from 'core/utils/math';
 import { useNavigation } from '@react-navigation/native';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 type OverviewCardProps = {
   totalAsset: number;

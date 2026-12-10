@@ -7,8 +7,8 @@ import SwipeableComponent from 'ui/components/SwipeableComponent';
 import TouchableHighlightComponent from 'ui/components/TouchableHighlight';
 import ImageComponent from 'ui/components/ImageComponent';
 import { useNavigation } from '@react-navigation/native';
-import { AccountParamListProps } from 'navigation/types';
-import { ROUTES } from 'navigation/constants/routes';
+import type { AccountParamListProps } from 'app/navigation/types';
+import { ROUTES } from 'app/navigation/constants/routes';
 
 import { useCustomTheme } from 'resources/theme';
 import type { TTransactions } from '../../../../../types/transaction.types';

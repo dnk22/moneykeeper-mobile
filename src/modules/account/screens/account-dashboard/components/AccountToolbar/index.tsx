@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow';
-import { useAuthStore } from 'features/Auth/store/auth.store';
+import { useAuthStore } from 'modules/auth/store';
 import { useSettingsStore } from 'modules/settings/store';
 import React, { useState } from 'react';
 import { View } from 'react-native';

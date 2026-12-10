@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Loading from 'ui/components/Loading';
 import { useCustomTheme } from 'resources/theme';
-import { ROUTES } from 'navigation/constants/routes';
+import { ROUTES } from 'app/navigation/constants/routes';
 import DebtLoanSummary from './components/DebtLoanSummary';
 import styles from './styles';
 

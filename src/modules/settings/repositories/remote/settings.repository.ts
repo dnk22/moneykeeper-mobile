@@ -1,7 +1,7 @@
 // src/services/user/AppSettings.ts
 import { FB_PATH } from 'core/firebase/config';
 import { TSettings } from '../../types/settings.types';
-import { databaseService } from 'services/firebase/services/database';
+import { databaseService } from 'core/firebase/database-client';
 
 export class AppSettings {
   private static instance: AppSettings;
