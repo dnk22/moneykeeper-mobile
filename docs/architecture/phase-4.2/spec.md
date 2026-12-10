@@ -5,7 +5,7 @@
 - Phase 4.2.0: owner-approved architecture and engineering rules; documentation only.
 - Base: dev at `996ce95319aa54824b61ef278052b0a4ab734faa`; branch `refactor/local-database-core`. At branch creation, dev and refactor/firebase-core had the same HEAD. Continue phases 4.2.1–4.2.6 on this branch, with reviewable English Conventional Commits. No automatic merge or release.
 - React Native 0.88.1, React 19.3.0, Yarn 3.6.4, RNFirebase app/auth/database 27.2.0 and existing manually managed native projects are the baseline. Confirm lockfiles and actual environment before implementation.
-- Owner authorizes replacing WatermelonDB with SQLite via OP-SQLite and Drizzle ORM, using Drizzle Kit migration tooling. This supersedes the earlier deferral only for this scoped replacement.
+- Owner authorizes replacing WatermelonDB with SQLite via OP-SQLite and Drizzle ORM, using Drizzle Kit migration tooling. The owner subsequently approves exact Drizzle v1 RC candidates and official OP-SQLite adapter per [4.2.1 RC addendum](compatibility-rc-addendum.md), superseding stable-only selection for Drizzle. This supersedes the earlier deferral only for this scoped replacement.
 - iOS is the current native integration and acceptance target. Android native integration/validation and Expo remain deferred; shared dependency and JS changes may affect Android. Do not claim Android compatibility or change Android native configuration in this phase without separate approval.
 - Previous phase closure is not production approval. Preserve historical validation evidence, inherited P0 risks and unresolved native gates.
 
@@ -94,20 +94,20 @@ Keep local/remote repository directory layout, exported domain operation names a
 | Phase | Deliverable |
 | --- | --- |
 | 4.2.0 | Specification and engineering rules (this document) |
-| 4.2.1 | Compatibility audit/spike: exact published stable OP-SQLite, Drizzle ORM and Drizzle Kit versions/peers, RN 0.88.1, iOS dynamic framework/SPM coexistence, adapter transaction and migration support, reproducible native build |
+| 4.2.1 | Compatibility audit/spike: exact published stable OP-SQLite and owner-approved Drizzle ORM/Kit RC versions/peers, RN 0.88.1, iOS dynamic framework/SPM coexistence, adapter transaction and migration support, reproducible native build |
 | 4.2.2 | Core driver, client, lifecycle, DatabaseError and transaction primitives |
 | 4.2.3 | Seven-table Drizzle schema, versioned migration tooling and runtime execution |
 | 4.2.4 | Required repository, bootstrap, session and consumer replacement preserving behavior |
 | 4.2.5 | Remove WatermelonDB models, dependencies, patch, obsolete sample sync and unused native/Babel configuration only after consumer scan; retain unrelated integrations |
 | 4.2.6 | Regression tests, native iOS build/runtime, persistence, migration and financial parity evidence |
 
-Do not install or pin speculative dependency versions in 4.2.0. Verify published stable releases and exact integration at 4.2.1. No broad RN, Hermes, Expo, Firebase, MMKV or Nitro upgrades as a workaround. Do not remove lockfiles; update deliberately with Yarn and native tooling. Do not modify android/ in the current scope.
+Do not install or pin speculative dependency versions in 4.2.0. Verify published exact releases (stable OP-SQLite and owner-approved Drizzle RC) and exact integration at 4.2.1. No broad RN, Hermes, Expo, Firebase, MMKV or Nitro upgrades as a workaround. Do not remove lockfiles; update deliberately with Yarn and native tooling. Do not modify android/ in the current scope.
 
 ## 8. Definition of done and validation
 
 Before implementation freeze a tested baseline and record diagnostic identities (not only counts), fixture and native configuration. Maintain a sanitized execution checkpoint, implementation report and validation matrix with exact SHA, commands, outcomes, evidence and blockers. Required gates:
 
-- Reproducible dependency install and generated migration artifacts; verify actual stable package exports, adapter compatibility, lockfiles, native linkage and Metro bundling. Preserve Phase 4.1 Firebase/SPM configuration.
+- Reproducible dependency install and generated migration artifacts; verify actual selected package exports, adapter compatibility, lockfiles, native linkage and Metro bundling. Preserve Phase 4.1 Firebase/SPM configuration.
 - Jest existing and new tests; TypeScript differential diagnostics, lint where operational, architecture scanner and SDK/import/legacy model scan. No new errors or suppressed checks. Zero active WatermelonDB imports/dependencies/resolutions/patches and no live legacy implementation at completion; historical docs/evidence may retain references.
 - Real DB on iOS: fresh initialization, restart persistence, migration history and rollback/failure tests, actual transaction commit/rollback and failure injection, parameter binding, cleanup failure and ownership/readiness scenarios. Mock tests alone are insufficient.
 - Synthetic financial parity across account CRUD, balance/recalculation, transaction create/edit/delete/transfer, fees, debt, report aggregation, equal timestamps, backdated entries, nullable exclusions, ordering and empty results; preserve Phase 3.8-C1 dashboard fix. Preserve existing remote payload/action/ID and queue semantics with contract tests; separately report inherited correctness gaps. Parity is not proof of correctness.

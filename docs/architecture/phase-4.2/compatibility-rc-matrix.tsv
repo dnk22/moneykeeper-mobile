@@ -1,0 +1,8 @@
+gate	status	evidence	remaining
+RC01	PASS_STATIC	Tagged ORM and Kit rc.6 manifests; OP peer >=17	Verify npm tarballs, pins and immutable install
+RC02	PASS_STATIC	RC session awaits transaction callback and SQL boundary	Native rollback/concurrency/commit failure
+RC03	PASS_STATIC	RC DB/rows/rawRows source matches OP19 types	Real typed/raw CRUD and mapping
+RC04	PARTIAL_STATIC	Official imperative record migrator; name-based history; empty hash	Bundle, history validation, immutable artifacts, rollback/restart
+RC05	BLOCKED	Existing dynamic framework/SPM risk unchanged	Mac native pod/SPM Debug/Release and JSI spike
+RC06	NOT_RUN	No installation or runtime in this step	Jest, TS, lint, scanner, Metro/Hermes, native SQLite/Firebase/MMKV
+RC07	DEFERRED	iOS-only scope	Android integration
