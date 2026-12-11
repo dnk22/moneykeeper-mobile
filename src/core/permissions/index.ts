@@ -1,28 +1,29 @@
 import {
-  PERMISSIONS,
   Permission,
-  request,
   check,
   RESULTS,
   checkNotifications,
 } from 'react-native-permissions';
 
-type Result = 'unavailable' | 'denied' | 'blocked' | 'granted' | 'limited';
+import { requestPermission } from './permission.client';
+import type { PermissionStatus } from './shared/permission.types';
 
-const calendars = PERMISSIONS.IOS.CALENDARS;
-const reminders = PERMISSIONS.IOS.REMINDERS;
-const faceId = PERMISSIONS.IOS.FACE_ID;
-const photoLib = PERMISSIONS.IOS.PHOTO_LIBRARY;
-const photoLibAddOnly = PERMISSIONS.IOS.PHOTO_LIBRARY;
+export { getPermissionStatus, requestPermission, openPermissionSettings } from './permission.client';
+export { PermissionError } from './shared/permission.error';
+export type { PermissionErrorCode, PermissionOperation } from './shared/permission.error';
+export type { PermissionCapability, PermissionStatus } from './shared/permission.types';
+
+// Deprecated compatibility surface; migrate callers to the typed API in their owning module.
 
 export function checkPermission(
   permission: Permission,
-  onUnAvailable?: Function,
-  onDenied?: Function,
-  onGranted?: Function,
-  onBlocked?: Function
+  onUnAvailable?: () => void,
+  onDenied?: () => void,
+  onGranted?: () => void,
+  onBlocked?: () => void,
+  onLimited?: () => void,
 ) {
-  check(permission).then((result: Result) => {
+  return check(permission).then((result: PermissionStatus) => {
     switch (result) {
       case RESULTS.UNAVAILABLE:
         /*
@@ -42,6 +43,9 @@ export function checkPermission(
          */
         onGranted && onGranted();
         break;
+      case RESULTS.LIMITED:
+        onLimited?.();
+        break;
       case RESULTS.BLOCKED:
         /*
         The permission is denied and not requestable anymore
@@ -53,23 +57,23 @@ export function checkPermission(
 }
 
 export async function useCalendarsPermission() {
-  return await request(calendars);
+  return await requestPermission('calendars');
 }
 
 export async function useRemindersPermission() {
-  return await request(reminders);
+  return await requestPermission('reminders');
 }
 
 export async function useFaceIdPermission() {
-  return await request(faceId);
+  return await requestPermission('faceId');
 }
 
 export async function usePhotoLibPermission() {
-  return await request(photoLib);
+  return await requestPermission('photoLibrary');
 }
 
 export async function usePhotoLibAddOnlyPermission() {
-  return await request(photoLibAddOnly);
+  return await requestPermission('photoLibraryAddOnly');
 }
 
 export async function checkNotification() {
