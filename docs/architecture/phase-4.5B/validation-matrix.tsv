@@ -1,0 +1,16 @@
+ID	Scope	Command or comparison	Baseline	Candidate	Result
+NB-01	Exact published package	SHA-512 npm tarball; compare Expo bundledNativeModules	Notifee 9.1.8	expo-notifications 58.1.11; Expo 58.1.1, RN 0.88.1 and React 19.3.0	PASS
+NB-02	Yarn reproducibility	yarn install --immutable; compare Yarn lock descriptors	Immutable baseline succeeded	Immutable candidate succeeded; 5 added descriptors, 1 removed, 0 unrelated changes	PASS
+NB-03	Notification focused tests	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false src/core/notifications	2 retired Notifee wrapper tests	41 tests, including trigger, permission, lifecycle, exact IDs, partial failure and safe errors	PASS
+NB-04	Jest regression	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false	478/36 suites	522/36 suites	PASS
+NB-05	TypeScript diagnostic comparison	yarn tsc --noEmit --pretty false; exact path, position, code and message diff	105 diagnostics; exit 2	104 diagnostics; only retired Notifee TS2554 removed	INHERITED
+NB-06	ESLint	yarn eslint .	Missing eslint-plugin-jsx-a11y	Same missing plugin	BLOCKED (inherited)
+NB-07	Architecture scanner and self-tests	node docs/architecture/phase-3.7/scan-imports.cjs <out>; node --test docs/architecture/phase-3.7/verify-scanner.cjs	2918 edges; 91 findings; zero cycles	2965 edges; same 91 findings; zero cycles; 3/3 scanner tests	PASS
+NB-08	Native autolinking	RN Expo CLI react-native-config and resolve on apple and android	iOS RN 29 / Expo 10; Android RN 28 / Expo 8	iOS RN 28 / Expo 12; Android RN 27 / Expo 10; Notifee out; Application and Notifications added	PASS (static)
+NB-09	iOS production JS	RN CLI bundle --platform ios --dev false --entry-file index.js	115 copied assets	115 matching assets; zero notification provider/Winter modules	PASS (JS)
+NB-10	Android production JS	RN CLI bundle --platform android --dev false --entry-file index.js	120 copied assets	120 matching assets; zero notification provider/Winter modules	PASS (JS)
+NB-11	Diagnostic bundles	RN CLI bundle with temporary Notification Core entry for iOS and Android	Not applicable	Both built with real SDK and Winter; Expo Fetch replacement branch removed in production	PASS (JS)
+NB-12	Expo Winter runtime	Actual package JS plus synthetic native host; local HTTP and global differential	Host HTTP globals	Fetch/Abort and base encoding identities preserved; URL/URLSearchParams/DOMException changed; GET 200 and AbortError	PASS (JS simulation)
+NB-13	Manifests and diff	Inspect AARs/POMs and app manifests; git diff --check	Existing Expo/Firebase configuration	Android auto registration disabled; no exact-alarm permissions or new iOS push capabilities	PASS (static)
+NB-14	iOS focused native acceptance	Real CocoaPods/SPM; Debug/Release; native notification and legacy fixture	Existing Pods contain Notifee	Candidate native build, OS delivery, in-place upgrade and real Hermes/HTTP pending	BLOCKED (4.5B.4 gate pending)
+NB-15	Android native and distribution	Gradle/merged manifest/runtime, archive/signing	Outside phase	Not run	DEFERRED
