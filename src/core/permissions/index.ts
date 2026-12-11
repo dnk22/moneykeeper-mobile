@@ -4,7 +4,6 @@ import {
   request,
   check,
   RESULTS,
-  checkNotifications,
 } from 'react-native-permissions';
 
 type Result = 'unavailable' | 'denied' | 'blocked' | 'granted' | 'limited';
@@ -72,7 +71,3 @@ export async function usePhotoLibAddOnlyPermission() {
   return await request(photoLibAddOnly);
 }
 
-export async function checkNotification() {
-  const { status } = await checkNotifications();
-  return status;
-}
