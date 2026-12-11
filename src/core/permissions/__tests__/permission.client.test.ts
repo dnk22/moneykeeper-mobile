@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 import { check, openSettings, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { checkPermission, usePhotoLibAddOnlyPermission, checkNotification } from '..';
+import { checkNotifications } from 'react-native-permissions';
 import type { PermissionCapability } from '../shared/permission.types';
 import { PermissionError } from '../shared/permission.error';
 import { getPermissionStatus, openPermissionSettings, requestPermission } from '../permission.client';
@@ -7,6 +9,7 @@ import { getPermissionStatus, openPermissionSettings, requestPermission } from '
 jest.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
 jest.mock('react-native-permissions', () => ({
   check: jest.fn(),
+  checkNotifications: jest.fn(),
   request: jest.fn(),
   openSettings: jest.fn(),
   PERMISSIONS: {
@@ -97,6 +100,12 @@ describe('Permission Core', () => {
     expect(requestMock).not.toHaveBeenCalled();
   });
 
+  it('rejects non-string capability values without coercing them into native permissions', async () => {
+    const invalid = { toString: () => 'contacts' } as unknown as PermissionCapability;
+    await expect(getPermissionStatus(invalid)).rejects.toMatchObject({ code: 'INVALID_PERMISSION' });
+    expect(checkMock).not.toHaveBeenCalled();
+  });
+
   it('rejects unknown provider statuses rather than assuming denial or grant', async () => {
     checkMock.mockResolvedValue('unexpected' as never);
     requestMock.mockResolvedValue(undefined as never);
@@ -143,5 +152,34 @@ describe('Permission Core', () => {
       code: 'SETTINGS_OPEN_FAILED', operation: 'openSettings', cause,
     });
     await expect(pending).rejects.not.toThrow(cause.message);
+  });
+});
+
+describe('Deprecated compatibility surface', () => {
+  it('forwards limited access only to the limited callback', async () => {
+    const callbacks = [jest.fn(), jest.fn(), jest.fn(), jest.fn(), jest.fn()] as const;
+    checkMock.mockResolvedValue(RESULTS.LIMITED);
+    await checkPermission(PERMISSIONS.IOS.PHOTO_LIBRARY, ...callbacks);
+    expect(callbacks[4]).toHaveBeenCalledTimes(1);
+    for (const callback of callbacks.slice(0, 4)) expect(callback).not.toHaveBeenCalled();
+  });
+
+  it('propagates native check failure instead of reporting an authorization outcome', async () => {
+    checkMock.mockRejectedValue(new Error('native failure'));
+    await expect(checkPermission(PERMISSIONS.IOS.CONTACTS)).rejects.toMatchObject({
+      code: 'CHECK_FAILED', operation: 'check',
+    });
+  });
+
+  it('uses the add-only permission for the old photo-library helper', async () => {
+    requestMock.mockResolvedValue(RESULTS.GRANTED);
+    await expect(usePhotoLibAddOnlyPermission()).resolves.toBe('granted');
+    expect(requestMock).toHaveBeenCalledWith(PERMISSIONS.IOS.PHOTO_LIBRARY_ADD_ONLY);
+  });
+
+  it('keeps the notification compatibility query unchanged for the parallel notification phase', async () => {
+    jest.mocked(checkNotifications).mockResolvedValue({ status: RESULTS.DENIED, settings: {} });
+    await expect(checkNotification()).resolves.toBe('denied');
+    expect(requestMock).not.toHaveBeenCalled();
   });
 });

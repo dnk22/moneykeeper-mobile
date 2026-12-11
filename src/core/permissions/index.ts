@@ -1,79 +1,64 @@
-import {
-  Permission,
-  check,
-  RESULTS,
-  checkNotifications,
-} from 'react-native-permissions';
-
-import { requestPermission } from './permission.client';
-import type { PermissionStatus } from './shared/permission.types';
+import { checkNotifications } from 'react-native-permissions';
+import type { Permission } from 'react-native-permissions';
+import { checkNativePermission, requestPermission } from './permission.client';
 
 export { getPermissionStatus, requestPermission, openPermissionSettings } from './permission.client';
 export { PermissionError } from './shared/permission.error';
 export type { PermissionErrorCode, PermissionOperation } from './shared/permission.error';
 export type { PermissionCapability, PermissionStatus } from './shared/permission.types';
 
-// Deprecated compatibility surface; migrate callers to the typed API in their owning module.
-
-export function checkPermission(
+/** @deprecated Use getPermissionStatus with an app-owned capability. */
+export async function checkPermission(
   permission: Permission,
   onUnAvailable?: () => void,
   onDenied?: () => void,
   onGranted?: () => void,
   onBlocked?: () => void,
   onLimited?: () => void,
-) {
-  return check(permission).then((result: PermissionStatus) => {
-    switch (result) {
-      case RESULTS.UNAVAILABLE:
-        /*
-         This feature is not available (on this device / in this context)
-         */
-        onUnAvailable && onUnAvailable();
-        break;
-      case RESULTS.DENIED:
-        /*
-         The permission has not been requested / is denied but requestable
-         */
-        onDenied && onDenied();
-        break;
-      case RESULTS.GRANTED:
-        /*
-        The permission is granted
-         */
-        onGranted && onGranted();
-        break;
-      case RESULTS.LIMITED:
-        onLimited?.();
-        break;
-      case RESULTS.BLOCKED:
-        /*
-        The permission is denied and not requestable anymore
-         */
-        onBlocked && onBlocked();
-        break;
-    }
-  });
+): Promise<void> {
+  const status = await checkNativePermission(permission);
+  switch (status) {
+    case 'unavailable':
+      onUnAvailable?.();
+      break;
+    case 'denied':
+      onDenied?.();
+      break;
+    case 'granted':
+      onGranted?.();
+      break;
+    case 'blocked':
+      onBlocked?.();
+      break;
+    case 'limited':
+      onLimited?.();
+      break;
+  }
 }
 
-export async function useCalendarsPermission() {
-  return await requestPermission('calendars');
+/** @deprecated Use requestPermission('calendars'). */
+export function useCalendarsPermission() {
+  return requestPermission('calendars');
 }
 
-export async function useRemindersPermission() {
-  return await requestPermission('reminders');
+/** @deprecated Use requestPermission('reminders'). */
+export function useRemindersPermission() {
+  return requestPermission('reminders');
 }
 
-export async function useFaceIdPermission() {
-  return await requestPermission('faceId');
+/** @deprecated Use requestPermission('faceId'). */
+export function useFaceIdPermission() {
+  return requestPermission('faceId');
 }
 
-export async function usePhotoLibPermission() {
-  return await requestPermission('photoLibrary');
+/** @deprecated Use requestPermission('photoLibrary'). */
+export function usePhotoLibPermission() {
+  return requestPermission('photoLibrary');
 }
 
-export async function usePhotoLibAddOnlyPermission() {
-  return await requestPermission('photoLibraryAddOnly');
+/** @deprecated Use requestPermission('photoLibraryAddOnly'). */
+export function usePhotoLibAddOnlyPermission() {
+  return requestPermission('photoLibraryAddOnly');
 }
 
 export async function checkNotification() {

@@ -18,7 +18,7 @@ const IOS_PERMISSIONS = {
 } satisfies Record<PermissionCapability, Permission | undefined>;
 
 function resolvePermission(capability: PermissionCapability, operation: PermissionOperation) {
-  if (!Object.prototype.hasOwnProperty.call(IOS_PERMISSIONS, capability)) {
+  if (typeof capability !== 'string' || !Object.prototype.hasOwnProperty.call(IOS_PERMISSIONS, capability)) {
     throw new PermissionError('INVALID_PERMISSION', operation);
   }
   return Platform.OS === 'ios' ? IOS_PERMISSIONS[capability] : undefined;
@@ -41,20 +41,34 @@ function normalizeStatus(status: unknown, operation: PermissionOperation): Permi
   }
 }
 
+async function invokePermission(
+  permission: Permission,
+  operation: 'check' | 'request',
+): Promise<PermissionStatus> {
+  let status: unknown;
+  try {
+    status = await (operation === 'check' ? check(permission) : request(permission));
+  } catch (cause) {
+    throw new PermissionError(
+      operation === 'check' ? 'CHECK_FAILED' : 'REQUEST_FAILED',
+      operation,
+      cause,
+    );
+  }
+  return normalizeStatus(status, operation);
+}
+
 async function runPermission(
   capability: PermissionCapability,
   operation: 'check' | 'request',
 ): Promise<PermissionStatus> {
   const permission = resolvePermission(capability, operation);
-  if (permission === undefined) return 'unavailable';
+  return permission === undefined ? 'unavailable' : invokePermission(permission, operation);
+}
 
-  let status: unknown;
-  try {
-    status = await (operation === 'check' ? check(permission) : request(permission));
-  } catch (cause) {
-    throw new PermissionError(operation === 'check' ? 'CHECK_FAILED' : 'REQUEST_FAILED', operation, cause);
-  }
-  return normalizeStatus(status, operation);
+/** Internal compatibility adapter; not exported by the public entry. */
+export function checkNativePermission(permission: Permission): Promise<PermissionStatus> {
+  return invokePermission(permission, 'check');
 }
 
 /** Read the current native status without prompting. */
