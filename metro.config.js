@@ -10,7 +10,8 @@ const defaultConfig = getDefaultConfig(__dirname);
 
 const config = {
   transformer: {
-    babelTransformerPath: require.resolve('react-native-svg-transformer'),
+    // Keep the Community CLI Babel transformer even when Expo is installed.
+    babelTransformerPath: require.resolve('react-native-svg-transformer/react-native'),
   },
   resolver: {
     assetExts: defaultConfig.resolver.assetExts.filter(ext => ext !== 'svg'),
