@@ -1,4 +1,5 @@
 import { ACCOUNTS, TRANSACTIONS } from 'core/database/constants';
+import { logger } from 'core/logger';
 import { SyncQueueAction } from 'core/sync/sync-queue.types';
 import { syncQueueLocalQuery } from 'core/sync/repositories/local/sync-queue.repository';
 import { accountLocalQuery } from 'modules/account/repositories/local';
@@ -71,7 +72,7 @@ export async function requestDeleteAccount(accountId: string) {
       });
     }
   } catch (error) {
-    console.log(error, 'delete account err');
+    logger.error('account.delete.failed', error);
     throw error;
   }
 }

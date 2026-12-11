@@ -414,6 +414,46 @@ it('reports permission errors on the explicit login path', async () => {
   expect(init).not.toHaveBeenCalled();
 });
 
+it('keeps session recovery and feedback when a sanitized diagnostic sink fails', async () => {
+  const canary = 'SYNTHETIC_PRIVATE_PROFILE';
+  const failure = new FirebaseError('database/permission-denied', canary, 'database', 'readUser');
+  profile.mockRejectedValueOnce(failure);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => {
+    throw new Error('synthetic console failure');
+  });
+  try {
+    changeIdentity('A');
+    await afterQueue();
+
+    expect(info.mock.calls).toEqual([
+      [
+        'warn',
+        'auth.session.failed',
+        {
+          stage: 'profile',
+          source: 'firebase',
+          category: 'permission',
+          code: 'database/permission-denied',
+          service: 'database',
+          operation: 'readUser',
+        },
+      ],
+    ]);
+    expect(profile).toHaveBeenCalledTimes(1);
+    expect(firebase.signOut).toHaveBeenCalledTimes(1);
+    expect(initializeDatabase).not.toHaveBeenCalled();
+    expect(clearDatabase).not.toHaveBeenCalled();
+    expect(useAuthStore.getState().status).toBe('unauthenticated');
+    expect(useAppStore.getState().appLoading).toBe(false);
+    expect(toast).toHaveBeenLastCalledWith(
+      expect.objectContaining({ text2: expect.stringContaining('Firebase từ chối quyền đọc hồ sơ') }),
+    );
+    expect(JSON.stringify(toast.mock.calls)).not.toContain(canary);
+  } finally {
+    info.mockRestore();
+  }
+});
+
 it('returns to login even if failed initialization cannot sign out, and retries sign-out before credentials', async () => {
   init.mockRejectedValueOnce(new Error('offline'));
   firebase.signOut.mockResolvedValueOnce({
@@ -911,7 +951,7 @@ it('restores a verified owner without rewriting unreadable noncritical settings'
   useSettingsStore.setState({ ownerId: 'previous' });
   const unreadable = '{synthetic-preferences';
   storage.values.set(MMKV_KEY.SETTINGS, unreadable);
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => undefined);
   try {
     await useSettingsStore.persist.rehydrate();
     expect(useSettingsStore.persist.hasHydrated()).toBe(false);
@@ -932,6 +972,6 @@ it('restores a verified owner without rewriting unreadable noncritical settings'
       JSON.stringify({ version: 1, state: { ownerId: 'A', settings: {} } }),
     );
     await useSettingsStore.persist.rehydrate();
-    warn.mockRestore();
+    info.mockRestore();
   }
 });

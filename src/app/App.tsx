@@ -1,12 +1,9 @@
 import React from 'react';
-import { LogBox } from 'react-native';
 import AppNavigators from './navigation';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { AuthProvider } from './providers/AuthProvider';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { CustomKeyboardProvider } from 'ui/keyboard/CustomKeyboardProvider';
-
-LogBox.ignoreAllLogs();
 
 const App = () => {
   return (

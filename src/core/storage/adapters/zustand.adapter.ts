@@ -1,4 +1,5 @@
 import type { PersistStorage } from 'zustand/middleware';
+import { logger } from 'core/logger';
 import { isPlainRecord } from 'core/utils/record';
 import { getItem, removeItem, setItem } from '../mmkv/mmkv.client';
 import { normalizeStorageError, StorageError } from '../shared/storage.error';
@@ -82,7 +83,7 @@ export function createZustandStorage<T>(validateState?: (value: unknown) => bool
       return (state?: unknown, error?: unknown) => {
         if (state === undefined || error !== undefined) {
           block();
-          if (__DEV__) console.warn('MoneyKeeper could not verify local stored state.');
+          logger.warn('storage.hydration.failed', error);
           return;
         }
         requiresVerifiedRecord = false;

@@ -41,25 +41,10 @@ function ForgotPasswordScreen() {
     },
   };
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     setLoading(true);
-    if (!otpSent && otpMethod === 'email') {
-      // Call API to send OTP
-      try {
-        // await sendOTP(data.email);
-        setOtpSent(true);
-      } catch (error) {
-        console.error(error);
-      }
-    } else {
-      // Verify OTP and navigate to reset password
-      try {
-        // await verifyOTP(data.email, data.otp);
-        // navigation.navigate('ResetPassword');
-      } catch (error) {
-        console.error(error);
-      }
-    }
+    // Placeholder UI transition only. No OTP is sent or verified yet.
+    if (!otpSent && otpMethod === 'email') setOtpSent(true);
     setLoading(false);
   };
 

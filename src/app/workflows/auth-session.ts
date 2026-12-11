@@ -20,6 +20,7 @@ import { markUserAsOnboarded } from 'modules/auth/services/user-profile.service'
 import { fireBaseAuthService as firebase } from 'modules/auth/services/auth.service';
 import { userService } from 'modules/auth/repositories/remote/user-profile.repository';
 import { FirebaseError } from 'core/firebase';
+import { logger, type AuthSessionLogStage } from 'core/logger';
 import initializeAppData, {
   hasLocalData,
   restoreCategoryMapping,
@@ -39,6 +40,29 @@ const ownershipMessage = 'Không thể xác minh dữ liệu trên thiết bị 
 const currentUid = () => getCurrentUser()?.uid ?? null;
 const authState = useAuthStore.getState;
 const setLoading = (loading: boolean) => useAppStore.getState().setAppLoading(loading);
+
+function getSessionLogStage(stage: string | undefined): AuthSessionLogStage {
+  switch (stage) {
+    case 'Hồ sơ tài khoản':
+      return 'profile';
+    case 'Kiểm tra dữ liệu trên thiết bị':
+      return 'database';
+    case 'Danh mục vay và cho vay':
+      return 'categoryMapping';
+    case 'Khởi tạo dữ liệu':
+      return 'initializeData';
+    case 'Thiết lập ứng dụng':
+      return 'appSettings';
+    case 'Ngân hàng':
+      return 'banks';
+    case 'Danh mục giao dịch':
+      return 'transactionCategories';
+    case 'Tài khoản, giao dịch và số dư':
+      return 'financialData';
+    default:
+      return 'session';
+  }
+}
 
 let lifecycleTail: Promise<unknown> = Promise.resolve();
 
@@ -241,15 +265,10 @@ export class AuthSession {
             error.stage === 'Hồ sơ tài khoản' ? getProfileRecoveryReason(error.original) + ' ' : ''
           }Vui lòng thử lại.`
         : recoveryMessage;
-    if (__DEV__) {
-      const original = error instanceof InitializationStageError ? error.original : error;
-      console.warn('[AuthSession] Failed', {
-        stage: error instanceof InitializationStageError ? error.stage : 'Session',
-        errorType: original instanceof Error ? original.name : typeof original,
-        errorCode:
-          original instanceof FirebaseError && /^[a-z0-9/_-]{1,80}$/i.test(original.code)
-            ? original.code
-            : undefined,
+    if (typeof __DEV__ !== 'undefined' && __DEV__) {
+      const stageError = error instanceof InitializationStageError ? error : undefined;
+      logger.warn('auth.session.failed', stageError ? stageError.original : error, {
+        stage: getSessionLogStage(stageError?.stage),
       });
     }
     return message;
