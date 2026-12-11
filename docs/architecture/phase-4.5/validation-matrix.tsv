@@ -1,0 +1,13 @@
+ID	Gate	Command or controlled scenario	Baseline	Candidate	Disposition
+EL-01	Full JS regression	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false	343/343; 31 suites	478/478; 36 suites	PASS
+EL-02	Focused JS regression	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false src/core/errors src/core/logger auth-session financial-characterization /app/store/ /app/navigation/ AuthProvider ForgotPasswordScreen useFormLogic notifee-functions	Not applicable	218/218; 13 suites	PASS
+EL-03	Scoped classification and isolation	Jest: src/core/errors; scoped codes, metadata, proxy/getter, uncertainty, original cause, throw-on-import SDK mocks	No classifier	84/84	PASS
+EL-04	Privacy and production gate	Jest: src/core/logger; every level, invalid event/context, canaries, no DEV/no sink access or input inspection, throwing sink	No logger	44/44	PASS
+EL-05	Technical compile	yarn tsc --noEmit --pretty false; multiset comparison by exact path, code and full message	106 diagnostics; exit 2	105 diagnostics; exit 2; 0 added	INHERITED
+EL-06	Lint	yarn eslint .	Missing eslint-plugin-jsx-a11y	Missing eslint-plugin-jsx-a11y	BLOCKED (inherited)
+EL-07	Architecture	mkdir -p <out>; node docs/architecture/phase-3.7/scan-imports.cjs <out>	2856 edges; 0 cycles/violations	2918 edges; 0 cycles/violations; same localization gap	PASS
+EL-08	Scanner fixtures	node --test docs/architecture/phase-3.7/verify-scanner.cjs	3/3	3/3	PASS
+EL-09	Log and UI sink audit	Tracked TS AST + git grep + manual call/data path review	11 direct console sites; LogBox ignoreAllLogs; raw transaction delete text	Two audited sink statements only, no LogBox blanket suppression, safe changed UI text; legacy residuals documented	PASS (scoped)
+EL-10	Protected scope	git diff --check; exact git diff of package.json, yarn.lock, Yarn files, ios/, android/, data/ and scoped error owner files	Frozen	No protected file changes	PASS
+EL-11	Forgot Password form	Comparison render with real shared InputField; isolated placeholder test uses form-bound fake field	Shared input throws without FormProvider	Same inherited wiring fault; placeholder UI-state test passes	INHERITED (Auth follow-up)
+EL-12	Native, live and release	iOS/Android build/smoke, simulator/device, real APIs, production acceptance	Outside this phase	Not run	DEFERRED
