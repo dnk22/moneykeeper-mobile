@@ -1,0 +1,27 @@
+ID	Scope	Command or comparison	Baseline	Candidate	Result
+EA-01	Stable published package	curl registry manifest and tarball; verify SHA-512 and embedded SDK/native template	Expo not installed	expo@58.1.1; bundled RN0.88.1 / React19.3.0	PASS
+EA-02	Dependency graph	yarn install --immutable; compare expanded yarn.lock descriptors and installed manifests	1509 descriptors	1717 descriptors; 0 previous non-root descriptors changed	PASS
+EA-03	Expo version advice	CI=1 EXPO_NO_TELEMETRY=1 expo install --check --yarn	Existing RN package deviations	2 pinned-manifest deviations; 9 online advisory differences including newer Expo/RN; no --fix	EXPECTED DEVIATIONS
+EA-04	RN native inventory	node node_modules/react-native/cli.js config vs Expo autolinking react-native-config --json per platform	28 iOS / 27 Android	29 iOS / 28 Android; no existing loss or version drift	PASS (static)
+EA-05	Expo native inventory	Expo autolinking resolve --json --platform apple and android --exclude expo-file-system; verify	Not applicable	Apple 10 packages/11 podspecs, Android 8 resolved, 1 excluded, no duplicate result	PASS (static)
+EA-06	Full JS regression	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false	478/478 in 36 suites	478/478 in 36 suites	PASS
+EA-07	Technical compile	yarn tsc --noEmit --pretty false; compare path/code/full message	105 diagnostics, exit 2	105, 0 added or removed	INHERITED
+EA-08	Lint	yarn eslint .	Missing eslint-plugin-jsx-a11y	Same missing plugin	BLOCKED (inherited)
+EA-09	Architecture	node docs/architecture/phase-3.7/scan-imports.cjs <out>; node --test docs/architecture/phase-3.7/verify-scanner.cjs	2918 edges; 3/3 fixtures	2918 edges; 3/3 fixtures, no new boundary/cycle	PASS
+EA-10	iOS production JS	RN CLI bundle --platform ios --dev false --entry-file index.js with outputs outside repo	11694438 bytes	Identical without sourcemap URL; 115 actual copied asset files match byte-for-byte	PASS (JS only)
+EA-11	Android production JS	RN CLI bundle --platform android --dev false --entry-file index.js with outputs outside repo	11714367 bytes	Identical without sourcemap URL; 120 actual copied asset files match byte-for-byte	PASS (JS only)
+EA-12	Global and toolchain parity	Exact Winter package differential with synthetic providers; actual RN worker resolution, 6 transformation fingerprints, production maps	RN global behavior, CLI Metro 0.87.3	CLI Metro/worker 0.87.3; 6/6 transform parity; no Expo runtime in JS maps	PASS (JS only)
+EA-13	Protected files and static native source	git diff --check; compare identities/build phases/manifests/patches/state schema; read exact Podfile/Swift/Kotlin/Gradle contracts	Protected snapshot	Unchanged protected files, no fabricated native output; Swift/Pods compiler and Android Gradle execution not run	PASS (static)
+EB-01	iOS CocoaPods reproducibility	bundle exec pod install --deployment; compare generated lock, manifests, and project	123 pods	135 pods; 12 additions, zero removals, zero former podspec checksum changes	PASS
+EB-02	Firebase SPM and native embeds	SPM resolution in xcodebuild; otool, nm, lipo, codesign --verify --deep --strict	Firebase 13.1.1; 51 dynamic frameworks	Firebase 13.1.1; Debug and Release 51 dynamic frameworks; unique FIRApp owner; ExpoModulesJSI resolved	PASS
+EB-03	iOS Release simulator	xcodebuild Release; install and launch unmodified app	Clean build and launch	Clean build after Swift fix; embedded Hermes bundle, launch, background/resume and cold restart	PASS
+EB-04	iOS Debug simulator	xcodebuild Debug with fresh DerivedData; install and launch with Metro	Not required	Build, Metro startup, background/resume and React Native dev menu verified	PASS
+EB-05	Expo native runtime	Call ExpoKeepAwake.isActivated() in React Native app probe	Not applicable	Native boolean returned before and after candidate process restart	PASS
+EB-06	Loopback HTTP runtime	Synthetic GET, relative URL and AbortController cancellation	HTTP 200 and AbortError	Same body and AbortError	PASS
+EB-07	URL and user-activity delivery	Inspect app URL configuration and entitlements	No registered app URL scheme or associated domain	End-to-end URL delivery not exercised	DEFERRED
+EC-01	In-place database preservation	Install genuine Release over baseline on same simulator and ID; compare stopped readonly SQLite snapshots	Merged dev fb5ef954; synthetic account amount 125.25	Same schema fingerprint, database generation and row; integrity_check ok after restart	PASS
+EC-02	Native storage and database	Production Storage Core, OP-SQLite/Drizzle and Zustand probe	Synthetic owner/readiness, MMKV marker and Keychain fixture written	All persisted across install and restart; scoped disposable Drizzle CRUD verified	PASS
+EC-03	Firebase QA	Sign in using approved synthetic account, read UID-scoped profile, cold restart	Separate fixture has no Firebase identity	Release authenticated flow and session restoration verified	PASS
+EC-04	Ownership guard regression	TZ=Asia/Ho_Chi_Minh yarn test --runInBand --watchman=false	Simulator fixture uses matching ownership	478/478 tests in 36 suites including fail-closed regression; corrupt storage not injected on simulator	PASS (automated)
+ED	Android native acceptance	Gradle build, launched app and merged manifest inspection	Outside Phase 4.5A.4	Static-only evidence from Phase 4.5A.3	DEFERRED
+EE	Distribution archive/signing and credentialed REST	Real device/distribution and remote transport verification	Outside simulator scope	Unverified	DEFERRED

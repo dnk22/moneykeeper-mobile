@@ -1,0 +1,77 @@
+resolver	platform	package	version	status	native-entry
+RN config	ios	@d11/react-native-fast-image	8.13.0	retained	RNFastImage.podspec
+RN config	ios	@lodev09/react-native-true-sheet	4.2.1	retained	RNTrueSheet.podspec
+RN config	ios	@notifee/react-native	9.1.8	retained	RNNotifee.podspec
+RN config	ios	@op-engineering/op-sqlite	19.0.7	retained	op-sqlite.podspec
+RN config	ios	@react-native-community/blur	4.4.1	retained	react-native-blur.podspec
+RN config	ios	@react-native-community/datetimepicker	9.2.1	retained	RNDateTimePicker.podspec
+RN config	ios	@react-native-firebase/app	27.2.0	retained	RNFBApp.podspec
+RN config	ios	@react-native-firebase/auth	27.2.0	retained	RNFBAuth.podspec
+RN config	ios	@react-native-firebase/database	27.2.0	retained	RNFBDatabase.podspec
+RN config	ios	@react-native-menu/menu	2.2.0	retained	react-native-menu.podspec
+RN config	ios	@react-native-picker/picker	2.11.4	retained	RNCPicker.podspec
+RN config	ios	@react-native-segmented-control/segmented-control	2.8.0	retained	react-native-segmented-control.podspec
+RN config	ios	expo	58.1.1	added	Expo.podspec
+RN config	ios	react-native-contacts	8.0.10	retained	react-native-contacts.podspec
+RN config	ios	react-native-gesture-handler	3.4.0	retained	RNGestureHandler.podspec
+RN config	ios	react-native-haptic-feedback	3.0.0	retained	RNReactNativeHapticFeedback.podspec
+RN config	ios	react-native-keyboard-controller	1.22.7	retained	react-native-keyboard-controller.podspec
+RN config	ios	react-native-keychain	10.0.0	retained	RNKeychain.podspec
+RN config	ios	react-native-linear-gradient	2.8.3	retained	BVLinearGradient.podspec
+RN config	ios	react-native-mmkv	4.3.2	retained	NitroMmkv.podspec
+RN config	ios	react-native-nitro-modules	0.35.9	retained	NitroModules.podspec
+RN config	ios	react-native-pager-view	9.0.7	retained	react-native-pager-view.podspec
+RN config	ios	react-native-permissions	5.5.1	retained	RNPermissions.podspec
+RN config	ios	react-native-reanimated	4.7.1	retained	RNReanimated.podspec
+RN config	ios	react-native-safe-area-context	5.11.1	retained	react-native-safe-area-context.podspec
+RN config	ios	react-native-screens	4.30.1	retained	RNScreens.podspec
+RN config	ios	react-native-svg	15.16.0	retained	RNSVG.podspec
+RN config	ios	react-native-theme-switch-animation	0.8.0	retained	react-native-theme-switch-animation.podspec
+RN config	ios	react-native-worklets	0.13.0	retained	RNWorklets.podspec
+RN config	android	@d11/react-native-fast-image	8.13.0	retained	new FastImageViewPackage()
+RN config	android	@lodev09/react-native-true-sheet	4.2.1	retained	new TrueSheetPackage()
+RN config	android	@notifee/react-native	9.1.8	retained	new NotifeePackage()
+RN config	android	@op-engineering/op-sqlite	19.0.7	retained	new OPSQLitePackage()
+RN config	android	@react-native-community/blur	4.4.1	retained	new BlurViewPackage()
+RN config	android	@react-native-community/datetimepicker	9.2.1	retained	new RNDateTimePickerPackage()
+RN config	android	@react-native-firebase/app	27.2.0	retained	new ReactNativeFirebaseAppPackage()
+RN config	android	@react-native-firebase/auth	27.2.0	retained	new ReactNativeFirebaseAuthPackage()
+RN config	android	@react-native-firebase/database	27.2.0	retained	new ReactNativeFirebaseDatabasePackage()
+RN config	android	@react-native-menu/menu	2.2.0	retained	new MenuPackage()
+RN config	android	@react-native-picker/picker	2.11.4	retained	new RNCPickerPackage()
+RN config	android	expo	58.1.1	added	new ExpoModulesPackage()
+RN config	android	react-native-contacts	8.0.10	retained	new ReactNativeContacts()
+RN config	android	react-native-gesture-handler	3.4.0	retained	new RNGestureHandlerPackage()
+RN config	android	react-native-haptic-feedback	3.0.0	retained	new RNReactNativeHapticFeedbackPackage()
+RN config	android	react-native-keyboard-controller	1.22.7	retained	new KeyboardControllerPackage()
+RN config	android	react-native-keychain	10.0.0	retained	new KeychainPackage()
+RN config	android	react-native-linear-gradient	2.8.3	retained	new LinearGradientPackage()
+RN config	android	react-native-mmkv	4.3.2	retained	new NitroMmkvPackage()
+RN config	android	react-native-nitro-modules	0.35.9	retained	new NitroModulesPackage()
+RN config	android	react-native-pager-view	9.0.7	retained	new PagerViewPackage()
+RN config	android	react-native-permissions	5.5.1	retained	new RNPermissionsPackage()
+RN config	android	react-native-reanimated	4.7.1	retained	new ReanimatedPackage()
+RN config	android	react-native-safe-area-context	5.11.1	retained	new SafeAreaContextPackage()
+RN config	android	react-native-screens	4.30.1	retained	new RNScreensPackage()
+RN config	android	react-native-svg	15.16.0	retained	new SvgPackage()
+RN config	android	react-native-theme-switch-animation	0.8.0	retained	new ThemeSwitchAnimationPackage()
+RN config	android	react-native-worklets	0.13.0	retained	new WorkletsPackage()
+Expo modules	apple	@expo/dom-webview	58.0.2	added	ExpoDomWebView
+Expo modules	apple	@expo/log-box	58.0.16	added	ExpoLogBox
+Expo modules	apple	expo	58.1.1	added	Expo
+Expo modules	apple	expo-asset	58.0.21	added	ExpoAsset
+Expo modules	apple	expo-constants	58.0.16	added	EXConstants
+Expo modules	apple	expo-file-system	58.0.17	added	ExpoFileSystem
+Expo modules	apple	expo-font	58.0.12	added	ExpoFont
+Expo modules	apple	expo-keep-awake	58.0.4	added	ExpoKeepAwake
+Expo modules	apple	expo-modules-core	58.2.1	added	ExpoModulesCore, ExpoModulesWorklets
+Expo modules	apple	expo-modules-jsi	58.0.24	added	ExpoModulesJSI
+Expo modules	android	@expo/dom-webview	58.0.2	added	expo-dom-webview
+Expo modules	android	@expo/log-box	58.0.16	added	expo-log-box
+Expo modules	android	expo	58.1.1	added	expo
+Expo modules	android	expo-asset	58.0.21	added	expo-asset
+Expo modules	android	expo-constants	58.0.16	added	expo-constants
+Expo modules	android	expo-file-system	58.0.17	excluded	expo-file-system
+Expo modules	android	expo-font	58.0.12	added	expo-font
+Expo modules	android	expo-keep-awake	58.0.4	added	expo-keep-awake
+Expo modules	android	expo-modules-core	58.2.1	added	expo-modules-core

@@ -1,8 +1,37 @@
-pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
-plugins { id("com.facebook.react.settings") }
-extensions.configure(com.facebook.react.ReactSettingsExtension) { settings ->
-    settings.autolinkLibrariesFromCommand(["node", "node_modules/react-native/cli.js", "config"])
+pluginManagement {
+    def reactNativeGradlePlugin = new File(
+        providers.exec {
+            workingDir(rootDir)
+            commandLine("node", "--print", "require.resolve('@react-native/gradle-plugin/package.json', { paths: [require.resolve('react-native/package.json')] })")
+        }.standardOutput.asText.get().trim()
+    ).parentFile
+    includeBuild(reactNativeGradlePlugin)
+
+    def expoAutolinkingPackage = new File(
+        providers.exec {
+            workingDir(rootDir)
+            commandLine("node", "--print", "require.resolve('expo-modules-autolinking/package.json', { paths: [require.resolve('expo/package.json')] })")
+        }.standardOutput.asText.get().trim()
+    )
+    includeBuild(new File(expoAutolinkingPackage.parentFile, "android/expo-gradle-plugin"))
 }
+plugins {
+    id("com.facebook.react.settings")
+    id("expo-autolinking-settings")
+}
+extensions.configure(com.facebook.react.ReactSettingsExtension) { settings ->
+    if (System.getenv("EXPO_USE_COMMUNITY_AUTOLINKING") == "1") {
+        settings.autolinkLibrariesFromCommand(["node", "node_modules/react-native/cli.js", "config"])
+    } else {
+        settings.autolinkLibrariesFromCommand(expoAutolinking.rnConfigCommand)
+    }
+}
+
+// The unused file-system module would otherwise merge legacy storage permissions.
+expoAutolinking.exclude = ["expo-file-system"]
+expoAutolinking.useExpoModules()
+expoAutolinking.useExpoVersionCatalog()
+
 rootProject.name = 'moneykeeper'
 include ':app'
-includeBuild('../node_modules/@react-native/gradle-plugin')
+includeBuild(expoAutolinking.reactNativeGradlePlugin)

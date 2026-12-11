@@ -16,6 +16,7 @@
 		C768770F29A6563D0041AB2B /* wmelon.swift in Sources */ = {isa = PBXBuildFile; fileRef = C768770E29A6563D0041AB2B /* wmelon.swift */; };
 		C77703622D89D163002E0601 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C77703612D89D163002E0601 /* GoogleService-Info.plist */; };
 		E6A31865DE97C0228E4B29FB /* Pods_moneykeeper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B310F59BD4BFB622C80F88B /* Pods_moneykeeper.framework */; };
+		F79DD06E74C7EB6EF332CA6D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59082A12A3FE24E4E8354AF /* ExpoModulesProvider.swift */; };
 		F89058160CD09F279627CDC7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 76ED6322A86849C43C05E5C8 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -41,6 +42,7 @@
 		76ED6322A86849C43C05E5C8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = moneykeeper/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = moneykeeper/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		9F6CB2185D47ACF9D6FDE4F6 /* Pods-moneykeeper.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-moneykeeper.release.xcconfig"; path = "Target Support Files/Pods-moneykeeper/Pods-moneykeeper.release.xcconfig"; sourceTree = "<group>"; };
+		A59082A12A3FE24E4E8354AF /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-moneykeeper/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		C713EDB72F100DDD004C35DE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		C713EDB92F100DDD004C35DE /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		C768770D29A6563D0041AB2B /* moneykeeper-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "moneykeeper-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -110,6 +112,22 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		58D998D090AF6CAFE7F2FFF7 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				66D0A8A10493D3062F7B6678 /* moneykeeper */,
+			);
+			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
+		66D0A8A10493D3062F7B6678 /* moneykeeper */ = {
+			isa = PBXGroup;
+			children = (
+				A59082A12A3FE24E4E8354AF /* ExpoModulesProvider.swift */,
+			);
+			name = moneykeeper;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -129,6 +147,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
 				C768770D29A6563D0041AB2B /* moneykeeper-Bridging-Header.h */,
+				58D998D090AF6CAFE7F2FFF7 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -179,6 +198,7 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "moneykeeper" */;
 			buildPhases = (
 				583E37FB083BA595A42DF490 /* [CP] Check Pods Manifest.lock */,
+				D6748CD61F6D3F25D94ECEE0 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
@@ -387,6 +407,30 @@
 			shellPath = /bin/sh;
 			shellScript = "rm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAppMeasurement.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAppMeasurement.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAppMeasurementIdentitySupport.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAppMeasurementIdentitySupport.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAdsOnDeviceConversion.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/GoogleAdsOnDeviceConversion.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/FirebaseAnalytics.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/FirebaseAnalytics.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/FirebaseFirestoreInternal.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/FirebaseFirestoreInternal.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/absl.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/absl.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/grpc.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/grpc.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/grpcpp.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/grpcpp.xcframework-ios-simulator.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/openssl_grpc.xcframework-ios.signature\nrm -f \"${CONFIGURATION_BUILD_DIR}\"/openssl_grpc.xcframework-ios-simulator.signature\n";
 		};
+		D6748CD61F6D3F25D94ECEE0 /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/moneykeeper/moneykeeper.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-moneykeeper/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-moneykeeper/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-moneykeeper/expo-configure-project.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -405,6 +449,7 @@
 				C713EDB82F100DDD004C35DE /* AppDelegate.swift in Sources */,
 				C713EDBA2F100DDD004C35DE /* SceneDelegate.swift in Sources */,
 				C768770F29A6563D0041AB2B /* wmelon.swift in Sources */,
+				F79DD06E74C7EB6EF332CA6D /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -441,7 +486,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited)";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
@@ -468,7 +513,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited)";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
@@ -502,7 +547,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited)";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = org.native.moneykeeper;
 				PRODUCT_NAME = moneykeeper;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -544,7 +589,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				OTHER_SWIFT_FLAGS = "$(inherited)";
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = org.native.moneykeeper;
 				PRODUCT_NAME = moneykeeper;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
