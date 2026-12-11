@@ -1,4 +1,3 @@
-import { checkNotifications } from 'react-native-permissions';
 import type { Permission } from 'react-native-permissions';
 import { checkNativePermission, requestPermission } from './permission.client';
 
@@ -61,7 +60,3 @@ export function usePhotoLibAddOnlyPermission() {
   return requestPermission('photoLibraryAddOnly');
 }
 
-export async function checkNotification() {
-  const { status } = await checkNotifications();
-  return status;
-}

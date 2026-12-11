@@ -11,7 +11,6 @@ import { formatNumber } from 'core/utils/math';
 import { ArrowRight2, NotificationBing, Repeat } from 'iconsax-react-native';
 import { styles } from './styles';
 import { ROUTES } from 'app/navigation/constants/routes';
-import { notifeeService } from 'core/notifications/notifee.service';
 
 function FinancialStatement() {
   const { colors } = useCustomTheme();
@@ -39,7 +38,6 @@ function FinancialStatement() {
 
   const onHideMoney = () => {
     queryGetAllBalance();
-    notifeeService.getTriggerNotifications();
   };
 
   const onNavigateToScreen = (screenName: string) => {

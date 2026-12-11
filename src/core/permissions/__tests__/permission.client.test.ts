@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import { check, openSettings, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
-import { checkPermission, usePhotoLibAddOnlyPermission, checkNotification } from '..';
-import { checkNotifications } from 'react-native-permissions';
+import * as permissionCore from '..';
+import { checkPermission, usePhotoLibAddOnlyPermission } from '..';
 import type { PermissionCapability } from '../shared/permission.types';
 import { PermissionError } from '../shared/permission.error';
 import { getPermissionStatus, openPermissionSettings, requestPermission } from '../permission.client';
@@ -9,7 +9,6 @@ import { getPermissionStatus, openPermissionSettings, requestPermission } from '
 jest.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
 jest.mock('react-native-permissions', () => ({
   check: jest.fn(),
-  checkNotifications: jest.fn(),
   request: jest.fn(),
   openSettings: jest.fn(),
   PERMISSIONS: {
@@ -177,9 +176,16 @@ describe('Deprecated compatibility surface', () => {
     expect(requestMock).toHaveBeenCalledWith(PERMISSIONS.IOS.PHOTO_LIBRARY_ADD_ONLY);
   });
 
-  it('keeps the notification compatibility query unchanged for the parallel notification phase', async () => {
-    jest.mocked(checkNotifications).mockResolvedValue({ status: RESULTS.DENIED, settings: {} });
-    await expect(checkNotification()).resolves.toBe('denied');
+  it('does not expose notification permissions through the general Permission Core', async () => {
+    expect(permissionCore).not.toHaveProperty('checkNotification');
+    const invalid = 'notifications' as PermissionCapability;
+    await expect(getPermissionStatus(invalid)).rejects.toMatchObject({
+      code: 'INVALID_PERMISSION', operation: 'check',
+    });
+    await expect(requestPermission(invalid)).rejects.toMatchObject({
+      code: 'INVALID_PERMISSION', operation: 'request',
+    });
+    expect(checkMock).not.toHaveBeenCalled();
     expect(requestMock).not.toHaveBeenCalled();
   });
 });

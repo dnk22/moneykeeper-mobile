@@ -4,6 +4,7 @@ const LOG_EVENTS = [
   'account.delete.failed',
   'auth.session.failed',
   'contact.settings.openFailed',
+  'notification.operation.failed',
   'storage.hydration.failed',
   'storage.legacyPreference.removeFailed',
 ] as const;

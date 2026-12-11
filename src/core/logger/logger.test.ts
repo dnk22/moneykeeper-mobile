@@ -1,5 +1,6 @@
 import { FirebaseError } from '../firebase/shared/firebase.error';
 import { HttpError } from '../http/shared/http.error';
+import { PermissionError } from '../permissions/shared/permission.error';
 import { logger } from './index';
 import type { AuthSessionLogStage } from './index';
 
@@ -29,6 +30,20 @@ describe('Logger Core', () => {
     else Reflect.deleteProperty(globalThis, '__DEV__');
   });
 
+  it('projects scoped permission diagnostics without logging the native cause', () => {
+    const error = new PermissionError('SETTINGS_OPEN_FAILED', 'openSettings', new Error('CANARY_SECRET'));
+    logger.warn('contact.settings.openFailed', error);
+    expect(info.mock.calls).toEqual([
+      ['warn', 'contact.settings.openFailed', {
+        source: 'permission',
+        category: 'unknown',
+        code: 'SETTINGS_OPEN_FAILED',
+        operation: 'openSettings',
+      }],
+    ]);
+    expect(JSON.stringify(info.mock.calls)).not.toContain('CANARY_SECRET');
+  });
+
   it.each(LEVELS)('uses the neutral native console for DEV %s diagnostics', (level) => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const error = jest.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -44,6 +59,7 @@ describe('Logger Core', () => {
     'account.delete.failed',
     'auth.session.failed',
     'contact.settings.openFailed',
+    'notification.operation.failed',
     'storage.hydration.failed',
     'storage.legacyPreference.removeFailed',
   ] as const)('recognizes registered event %s without arbitrary message arguments', (event) => {

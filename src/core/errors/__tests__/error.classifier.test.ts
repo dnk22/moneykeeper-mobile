@@ -1,6 +1,8 @@
 import { DatabaseError, type DatabaseErrorCode } from '../../database/shared/database.error';
 import { FirebaseError } from '../../firebase/shared/firebase.error';
 import { HttpError, type HttpErrorCode } from '../../http/shared/http.error';
+import { NotificationError } from '../../notifications/shared/notification.error';
+import { PermissionError } from '../../permissions/shared/permission.error';
 import { StorageError, type StorageErrorCode } from '../../storage/shared/storage.error';
 import { inspectError } from '../index';
 
@@ -22,11 +24,70 @@ jest.mock('react-native-mmkv', () => {
 jest.mock('react-native-keychain', () => {
   throw new Error('The classifier must not import Keychain');
 });
+jest.mock('expo-notifications', () => {
+  throw new Error('The classifier must not import Expo Notifications');
+});
+
+jest.mock('react-native-permissions', () => {
+  throw new Error('The classifier must not import the native permission SDK');
+});
 
 const UNKNOWN = { source: 'unknown', category: 'unknown' };
 const PRIVATE_MESSAGE = 'synthetic-private@example.test';
 
 describe('scoped error classification', () => {
+  it.each([
+    ['INVALID_PERMISSION', 'check', 'validation'],
+    ['INVALID_RESPONSE', 'request', 'data-integrity'],
+    ['CHECK_FAILED', 'check', 'unknown'],
+    ['REQUEST_FAILED', 'request', 'unknown'],
+    ['SETTINGS_OPEN_FAILED', 'openSettings', 'unknown'],
+  ] as const)('projects only permission diagnostics for %s', (code, operation, category) => {
+    const error = new PermissionError(code, operation, new Error(PRIVATE_MESSAGE));
+    expect(inspectError(error)).toStrictEqual({ source: 'permission', code, operation, category });
+  });
+
+  it.each(['code', 'operation'] as const)('rejects unrecognized permission %s', (field) => {
+    const error = new PermissionError('CHECK_FAILED', 'check');
+    Object.defineProperty(error, field, { value: PRIVATE_MESSAGE });
+    expect(inspectError(error)).toStrictEqual(UNKNOWN);
+  });
+
+  it('never evaluates permission error accessors or raw cause', () => {
+    const getter = jest.fn(() => PRIVATE_MESSAGE);
+    const error = new PermissionError('CHECK_FAILED', 'check');
+    Object.defineProperty(error, 'operation', { get: getter });
+    Object.defineProperty(error, 'cause', { get: getter });
+    expect(inspectError(error)).toStrictEqual(UNKNOWN);
+    expect(getter).not.toHaveBeenCalled();
+  });
+
+  it('keeps permission and notification errors distinct', () => {
+    expect(inspectError(new PermissionError('INVALID_RESPONSE', 'request')).source).toBe('permission');
+    expect(inspectError(new NotificationError('PERMISSION_REQUEST_FAILED', 'requestPermission')).source)
+      .toBe('notification');
+  });
+
+  it.each([
+    ['INVALID_TRIGGER', 'schedule', 'validation'],
+    ['PERMISSION_DENIED', 'display', 'permission'],
+    ['CANCEL_FAILED', 'cancel', 'unknown'],
+  ] as const)('projects only notification diagnostics for %s', (code, operation, category) => {
+    const error = new NotificationError(code, operation, new Error(PRIVATE_MESSAGE));
+    expect(inspectError(error)).toEqual({ source: 'notification', code, operation, category });
+  });
+
+  it('rejects unknown notification metadata and never invokes accessors', () => {
+    const getter = jest.fn(() => PRIVATE_MESSAGE);
+    const error = new NotificationError('QUERY_FAILED', 'query');
+    Object.defineProperty(error, 'operation', { get: getter });
+    expect(inspectError(error)).toEqual(UNKNOWN);
+    expect(getter).not.toHaveBeenCalled();
+    const malformed = new NotificationError('QUERY_FAILED', 'query');
+    Object.defineProperty(malformed, 'code', { value: PRIVATE_MESSAGE });
+    expect(inspectError(malformed)).toEqual(UNKNOWN);
+  });
+
   const firebaseCases = [
     ['auth/email-already-in-use', 'validation'],
     ['auth/invalid-credential', 'authentication'],
