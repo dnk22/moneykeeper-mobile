@@ -1,6 +1,7 @@
 import { DatabaseError, type DatabaseErrorCode } from '../../database/shared/database.error';
 import { FirebaseError } from '../../firebase/shared/firebase.error';
 import { HttpError, type HttpErrorCode } from '../../http/shared/http.error';
+import { NotificationError } from '../../notifications/shared/notification.error';
 import { StorageError, type StorageErrorCode } from '../../storage/shared/storage.error';
 import { inspectError } from '../index';
 
@@ -22,11 +23,34 @@ jest.mock('react-native-mmkv', () => {
 jest.mock('react-native-keychain', () => {
   throw new Error('The classifier must not import Keychain');
 });
+jest.mock('expo-notifications', () => {
+  throw new Error('The classifier must not import Expo Notifications');
+});
 
 const UNKNOWN = { source: 'unknown', category: 'unknown' };
 const PRIVATE_MESSAGE = 'synthetic-private@example.test';
 
 describe('scoped error classification', () => {
+  it.each([
+    ['INVALID_TRIGGER', 'schedule', 'validation'],
+    ['PERMISSION_DENIED', 'display', 'permission'],
+    ['CANCEL_FAILED', 'cancel', 'unknown'],
+  ] as const)('projects only notification diagnostics for %s', (code, operation, category) => {
+    const error = new NotificationError(code, operation, new Error(PRIVATE_MESSAGE));
+    expect(inspectError(error)).toEqual({ source: 'notification', code, operation, category });
+  });
+
+  it('rejects unknown notification metadata and never invokes accessors', () => {
+    const getter = jest.fn(() => PRIVATE_MESSAGE);
+    const error = new NotificationError('QUERY_FAILED', 'query');
+    Object.defineProperty(error, 'operation', { get: getter });
+    expect(inspectError(error)).toEqual(UNKNOWN);
+    expect(getter).not.toHaveBeenCalled();
+    const malformed = new NotificationError('QUERY_FAILED', 'query');
+    Object.defineProperty(malformed, 'code', { value: PRIVATE_MESSAGE });
+    expect(inspectError(malformed)).toEqual(UNKNOWN);
+  });
+
   const firebaseCases = [
     ['auth/email-already-in-use', 'validation'],
     ['auth/invalid-credential', 'authentication'],

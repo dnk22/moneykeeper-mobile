@@ -44,6 +44,7 @@ describe('Logger Core', () => {
     'account.delete.failed',
     'auth.session.failed',
     'contact.settings.openFailed',
+    'notification.operation.failed',
     'storage.hydration.failed',
     'storage.legacyPreference.removeFailed',
   ] as const)('recognizes registered event %s without arbitrary message arguments', (event) => {

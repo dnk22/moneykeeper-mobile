@@ -70,4 +70,3 @@ export async function usePhotoLibPermission() {
 export async function usePhotoLibAddOnlyPermission() {
   return await request(photoLibAddOnly);
 }
-
