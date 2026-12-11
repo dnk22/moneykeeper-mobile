@@ -7,6 +7,11 @@ import {
   type NotificationErrorCode,
   type NotificationOperation,
 } from '../notifications/shared/notification.error';
+import {
+  PermissionError,
+  type PermissionErrorCode,
+  type PermissionOperation,
+} from '../permissions/shared/permission.error';
 import { StorageError, type StorageErrorCode } from '../storage/shared/storage.error';
 
 type ErrorCategory =
@@ -88,6 +93,20 @@ const HTTP_CATEGORIES = {
   INVALID_RESPONSE: 'data-integrity',
 } as const satisfies Record<HttpErrorCode, ErrorCategory>;
 
+const PERMISSION_CATEGORIES = {
+  INVALID_PERMISSION: 'validation',
+  INVALID_RESPONSE: 'data-integrity',
+  CHECK_FAILED: 'unknown',
+  REQUEST_FAILED: 'unknown',
+  SETTINGS_OPEN_FAILED: 'unknown',
+} as const satisfies Record<PermissionErrorCode, ErrorCategory>;
+
+const PERMISSION_OPERATIONS = [
+  'check',
+  'request',
+  'openSettings',
+] as const satisfies readonly PermissionOperation[];
+
 const NOTIFICATION_CATEGORIES = {
   INVALID_REQUEST: 'validation',
   INVALID_TRIGGER: 'validation',
@@ -159,17 +178,19 @@ type FirebaseService = keyof typeof FIREBASE_OPERATIONS;
 type FirebaseOperation = (typeof FIREBASE_OPERATIONS)[FirebaseService][number];
 
 export type SafeErrorDetails = Readonly<{
-  source: 'firebase' | 'database' | 'storage' | 'http' | 'notification' | 'unknown';
+  source: 'firebase' | 'database' | 'storage' | 'http' | 'notification' | 'permission' | 'unknown';
   category: ErrorCategory;
   code?:
     | keyof typeof FIREBASE_CATEGORIES
     | DatabaseErrorCode
     | StorageErrorCode
     | HttpErrorCode
-    | NotificationErrorCode;
+    | NotificationErrorCode
+    | PermissionErrorCode;
   operation?:
     | FirebaseOperation
     | NotificationOperation
+    | PermissionOperation
     | (typeof DATABASE_OPERATIONS)[number]
     | (typeof STORAGE_OPERATIONS)[number];
   service?: FirebaseService;
@@ -279,6 +300,13 @@ export function inspectError(error: unknown): SafeErrorDetails {
       case HttpError.prototype: {
         const code = readOwnData(error, 'code');
         return hasOwnKey(HTTP_CATEGORIES, code) ? inspectHttpError(error, code) : UNKNOWN_DETAILS;
+      }
+      case PermissionError.prototype: {
+        const code = readOwnData(error, 'code');
+        const operation = readOwnData(error, 'operation');
+        return hasOwnKey(PERMISSION_CATEGORIES, code) && hasValue(PERMISSION_OPERATIONS, operation)
+          ? { source: 'permission', category: PERMISSION_CATEGORIES[code], code, operation }
+          : UNKNOWN_DETAILS;
       }
       case NotificationError.prototype: {
         const code = readOwnData(error, 'code');

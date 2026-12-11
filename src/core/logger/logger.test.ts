@@ -1,5 +1,6 @@
 import { FirebaseError } from '../firebase/shared/firebase.error';
 import { HttpError } from '../http/shared/http.error';
+import { PermissionError } from '../permissions/shared/permission.error';
 import { logger } from './index';
 import type { AuthSessionLogStage } from './index';
 
@@ -27,6 +28,20 @@ describe('Logger Core', () => {
     jest.restoreAllMocks();
     if (DEV_FLAG) Object.defineProperty(globalThis, '__DEV__', DEV_FLAG);
     else Reflect.deleteProperty(globalThis, '__DEV__');
+  });
+
+  it('projects scoped permission diagnostics without logging the native cause', () => {
+    const error = new PermissionError('SETTINGS_OPEN_FAILED', 'openSettings', new Error('CANARY_SECRET'));
+    logger.warn('contact.settings.openFailed', error);
+    expect(info.mock.calls).toEqual([
+      ['warn', 'contact.settings.openFailed', {
+        source: 'permission',
+        category: 'unknown',
+        code: 'SETTINGS_OPEN_FAILED',
+        operation: 'openSettings',
+      }],
+    ]);
+    expect(JSON.stringify(info.mock.calls)).not.toContain('CANARY_SECRET');
   });
 
   it.each(LEVELS)('uses the neutral native console for DEV %s diagnostics', (level) => {
