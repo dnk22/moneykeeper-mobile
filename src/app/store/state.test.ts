@@ -74,20 +74,25 @@ it('rehydrates real settings JSON with new defaults and excludes PIN and actions
 });
 
 it('leaves malformed Zustand data recoverable without clearing unrelated storage', async () => {
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => undefined);
   try {
     setItem(MMKV_KEY.SETTINGS, '{');
     await useSettingsStore.persist.rehydrate();
     expect(useSettingsStore.persist.hasHydrated()).toBe(false);
+    expect(info).toHaveBeenCalledWith('warn', 'storage.hydration.failed', {
+      source: 'storage',
+      category: 'data-integrity',
+      code: 'INVALID_DATA',
+      operation: 'hydrate',
+    });
     expect(useSettingsStore.getState().settings).toBe(defaults);
-    expect(warn).toHaveBeenCalled();
   } finally {
     setItem(
       MMKV_KEY.SETTINGS,
       JSON.stringify({ version: 1, state: { settings: defaults, ownerId: null } }),
     );
     await useSettingsStore.persist.rehydrate();
-    warn.mockRestore();
+    info.mockRestore();
   }
 });
 
@@ -235,7 +240,7 @@ it.each([
     }),
   ],
 ])('protects auth bytes on %s until a valid record is rehydrated', async (_case, raw) => {
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => undefined);
   try {
     setItem(MMKV_KEY.AUTH, raw);
     setItem(MMKV_KEY.LEGACY_LEND_BORROW_ID, 'synthetic-legacy');
@@ -248,7 +253,12 @@ it.each([
     expect(useAuthStore.getState().localData).toBeNull();
     expect(getItem(MMKV_KEY.AUTH)).toBe(raw);
     expect(getItem(MMKV_KEY.LEGACY_LEND_BORROW_ID)).toBe('synthetic-legacy');
-    expect(warn).toHaveBeenCalledWith('MoneyKeeper could not verify local stored state.');
+    expect(info).toHaveBeenCalledWith('warn', 'storage.hydration.failed', {
+      source: 'storage',
+      category: 'data-integrity',
+      code: 'INVALID_DATA',
+      operation: 'hydrate',
+    });
 
     // A failed record disappearing is not recovery or a new install.
     removeItem(MMKV_KEY.AUTH);
@@ -260,13 +270,13 @@ it.each([
       JSON.stringify({ version: 1, state: { onboarding: null, localData: null } }),
     );
     await useAuthStore.persist.rehydrate();
-    warn.mockRestore();
+    info.mockRestore();
   }
   expect(isAuthStorageReady()).toBe(true);
 });
 
 it('scoped reset leaves corrupt noncritical preference bytes alone', async () => {
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => undefined);
   const corrupt = 'invalid-synthetic-settings';
   try {
     setItem(MMKV_KEY.SETTINGS, corrupt);
@@ -281,6 +291,6 @@ it('scoped reset leaves corrupt noncritical preference bytes alone', async () =>
       JSON.stringify({ version: 1, state: { settings: defaults, ownerId: null } }),
     );
     await useSettingsStore.persist.rehydrate();
-    warn.mockRestore();
+    info.mockRestore();
   }
 });

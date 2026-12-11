@@ -17,6 +17,7 @@ import {
 import { useTransactionStore } from 'modules/transaction/store';
 import { useFinancialStatementStore } from 'modules/report/store';
 import { MMKV_KEY, removeItem, StorageError } from 'core/storage';
+import { logger } from 'core/logger';
 
 function resetPreference(
   isReady: () => boolean,
@@ -77,6 +78,6 @@ export function resetUserState(retainedLocalData: LocalData | null = null) {
     if (!(error instanceof StorageError)) throw error;
     // This obsolete preference is not ownership evidence. An unconfirmed
     // removal must not make the app abandon a verified session.
-    if (__DEV__) console.warn('MoneyKeeper could not remove a legacy preference.');
+    logger.warn('storage.legacyPreference.removeFailed', error);
   }
 }

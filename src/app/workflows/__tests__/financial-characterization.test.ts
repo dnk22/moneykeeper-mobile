@@ -206,6 +206,26 @@ test.each([true, false])('account deletion preserves affected account order and 
   }
 });
 
+test('a rejected account delete preserves the original error even if its log sink fails', async () => {
+  const canary = 'SYNTHETIC_PRIVATE_ACCOUNT';
+  const original = new Error(canary);
+  when(accountLocalQuery.deleteAccountById).mockRejectedValueOnce(original);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => {
+    throw new Error('synthetic console failure');
+  });
+  try {
+    await expect(requestDeleteAccount(account.id)).rejects.toBe(original);
+    expect(info.mock.calls).toEqual([
+      ['error', 'account.delete.failed', { source: 'unknown', category: 'unknown' }],
+    ]);
+    expect(transactionLocalQuery.clearTransactionsForAccount).not.toHaveBeenCalled();
+    expect(accountsFb.deleteAccountById).not.toHaveBeenCalled();
+    expect(syncQueueLocalQuery.updateSyncQueueItem).not.toHaveBeenCalled();
+  } finally {
+    info.mockRestore();
+  }
+});
+
 test('a rejected local create or queue write propagates, stopping later balance effects', async () => {
   when(transactionLocalQuery.addNewTransaction).mockRejectedValueOnce(failure);
   await expect(updateTransaction({ data: transactionInput })).rejects.toBe(failure);

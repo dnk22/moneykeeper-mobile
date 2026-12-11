@@ -127,10 +127,10 @@ export function useAddTransactionFormLogic({
     if (transactionId) {
       deleteTransactionById(transactionId)
         .then(() => navigation.goBack())
-        .catch((err) =>
+        .catch(() =>
           showToast({
             type: 'error',
-            text2: err.message || 'Vui lòng thử lại.',
+            text2: 'Chưa xác nhận được kết quả xóa giao dịch.',
           }),
         );
     }

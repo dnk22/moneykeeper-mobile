@@ -34,7 +34,7 @@ export async function cancel(notificationId: string) {
 }
 
 export async function getAllTriggerNotifications() {
-  return await notifee.getTriggerNotificationIds().then((ids) => console.log(ids, 'list noti'));
+  await notifee.getTriggerNotificationIds();
 }
 
 export async function clearAllTriggerNotifications(name: string) {

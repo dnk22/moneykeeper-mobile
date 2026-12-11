@@ -39,33 +39,24 @@ function SignInScreen() {
     navigation.navigate(ROUTES.SIGN_UP);
   };
 
-  const onGoogleLogin = () => {
-    console.log('Login with Google');
-  };
-
-  const onAppleLogin = () => {
-    console.log('Login with Apple');
-  };
-
-  const onPhoneLogin = () => {
-    console.log('Login with Phone');
-  };
+  // These sign-in options remain display-only placeholders.
+  const onSocialLogin = () => undefined;
 
   const Methods = [
     {
       name: 'google',
       icon: <Google style={styles.socialIcon} color={colors.primary} variant="Bulk" />,
-      onPress: onGoogleLogin,
+      onPress: onSocialLogin,
     },
     {
       name: 'apple',
       icon: <Apple style={styles.socialIcon} color={colors.primary} variant="Bulk" />,
-      onPress: onAppleLogin,
+      onPress: onSocialLogin,
     },
     {
       name: 'phone',
       icon: <Messages2 style={styles.socialIcon} color={colors.primary} variant="Bulk" />,
-      onPress: onPhoneLogin,
+      onPress: onSocialLogin,
     },
   ];
 

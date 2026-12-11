@@ -112,7 +112,7 @@ it('keeps corrupt preference bytes while still allowing App session metadata in 
   mockValues.set(MMKV_KEY.ACCOUNTS, badAccounts);
   mockValues.set(MMKV_KEY.CATEGORIES, badCategories);
 
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  const info = jest.spyOn(console, 'info').mockImplementation(() => undefined);
   try {
     await Promise.all([
       useSettingsStore.persist.rehydrate(),
@@ -122,7 +122,7 @@ it('keeps corrupt preference bytes while still allowing App session metadata in 
     expect(isSettingsStorageReady() || isAccountStorageReady() || isCategoryStorageReady()).toBe(
       false,
     );
-    expect(warn).toHaveBeenCalledTimes(3);
+    expect(info).toHaveBeenCalledTimes(3);
 
     expect(() => useSettingsStore.getState().resetSettings()).toThrow(StorageError);
     expect(() => useAccountStore.persist.clearStorage()).toThrow(StorageError);
@@ -153,7 +153,7 @@ it('keeps corrupt preference bytes while still allowing App session metadata in 
     expect(mockValues.get(MMKV_KEY.ACCOUNTS)).toBe(badAccounts);
     expect(mockValues.get(MMKV_KEY.CATEGORIES)).toBe(badCategories);
   } finally {
-    warn.mockRestore();
+    info.mockRestore();
   }
 });
 

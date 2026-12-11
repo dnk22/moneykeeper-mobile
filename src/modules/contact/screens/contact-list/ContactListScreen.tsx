@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { logger } from 'core/logger';
 import debounce from 'lodash/debounce';
 import size from 'lodash/size';
 import { loadDeviceContacts } from '../../repositories/device/contact.repository';
@@ -49,7 +50,7 @@ function Contact({
       return;
     }
     loadDeviceContacts(text, setContactDataFromDevice, () => {
-      openSettings().catch(() => console.warn('cannot open settings'));
+      openSettings().catch(() => logger.warn('contact.settings.openFailed'));
     });
   };
 
